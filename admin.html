@@ -85,6 +85,14 @@
       color: #e2e8f0 !important;
       border-color: rgba(255,255,255,.1) !important;
     }
+    .delivery-toggle{display:inline-flex;align-items:center;gap:8px;cursor:pointer;user-select:none;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.55);font-size:11px;font-weight:750;transition:background .15s,border-color .15s}
+    .delivery-toggle input{width:15px;height:15px;margin:0;accent-color:#14784b;cursor:pointer}
+    .delivery-toggle.is-delivered{background:#def6ea;border-color:rgba(20,120,75,.25);color:#14784b}
+    .delivery-toggle.is-pending{background:#fff3d8;border-color:rgba(139,93,0,.22);color:#8b5d00}
+    .delivery-toggle.saving{opacity:.6;pointer-events:none}
+    :root[data-theme="dark"] .delivery-toggle{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12)}
+    :root[data-theme="dark"] .delivery-toggle.is-delivered{background:rgba(20,120,75,.25);border-color:rgba(78,224,155,.28);color:#4ee09b}
+    :root[data-theme="dark"] .delivery-toggle.is-pending{background:rgba(255,180,40,.18);border-color:rgba(255,209,102,.25);color:#ffd166}
     :root[data-theme="dark"] #close-email-modal {
       color: #e2e8f0;
     }
@@ -110,7 +118,7 @@
       <div class="stats" style="grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));">
         <article class="stat glass"><div class="stat-label">Gross paid</div><div id="revenue" class="stat-value">—</div><div class="stat-note">Captured UPI orders</div></article>
         <article class="stat glass"><div class="stat-label">Keychains sold</div><div id="units-sold" class="stat-value">—</div><div class="stat-note">Paid pieces total</div></article>
-        <article class="stat glass"><div class="stat-label">Paid orders</div><div id="paid" class="stat-value">—</div><div class="stat-note">Ready to fulfil</div></article>
+        <article class="stat glass"><div class="stat-label">Paid orders</div><div id="paid" class="stat-value">—</div><div id="paid-note" class="stat-note">Ready to fulfil</div></article>
         <article class="stat glass"><div class="stat-label">Awaiting payment</div><div id="pending" class="stat-value">—</div><div class="stat-note">Pending checkout</div></article>
         <article class="stat glass"><div class="stat-label">All orders</div><div id="total" class="stat-value">—</div><div class="stat-note">Across all statuses</div></article>
         <article class="stat glass"><div class="stat-label">Customer notes</div><div id="msg-count" class="stat-value">0</div><div class="stat-note">In website inbox</div></article>
@@ -189,13 +197,14 @@
         <div class="toolbar">
           <input id="search" class="input search" type="search" placeholder="Search name, email, phone, address or order ref">
           <select id="status-filter" class="input" aria-label="Filter by payment status"><option value="">Every status</option><option value="paid">Paid</option><option value="pending">Pending</option><option value="cancelled">Cancelled</option><option value="expired">Expired</option></select>
+          <select id="delivery-filter" class="input" aria-label="Filter by delivery status"><option value="">All delivery</option><option value="undelivered">Yet to deliver</option><option value="delivered">Delivered</option></select>
           <input id="from" class="input" type="date" aria-label="From date">
           <input id="to" class="input" type="date" aria-label="To date">
           <button id="apply" class="button">Filter</button>
           <button id="export" class="button primary">Download CSV</button>
         </div>
         <p id="app-error" class="error" style="padding:0 18px"></p>
-        <div class="table-wrap"><table><thead><tr><th>Order</th><th>Customer & shipping</th><th>Items</th><th>Amount</th><th>Status</th><th>Email confirmation</th><th>Payment reference</th></tr></thead><tbody id="rows"></tbody></table><div id="empty" class="empty hidden">No orders match these filters.</div></div>
+        <div class="table-wrap"><table><thead><tr><th>Order</th><th>Customer & shipping</th><th>Items</th><th>Amount</th><th>Status</th><th>Delivered</th><th>Email confirmation</th><th>Payment reference</th></tr></thead><tbody id="rows"></tbody></table><div id="empty" class="empty hidden">No orders match these filters.</div></div>
         <div class="pager"><span id="page-label">—</span><div><button id="prev" class="button">← Previous</button> <button id="next" class="button">Next →</button></div></div>
       </section>
     </section>
@@ -249,6 +258,60 @@
         const amount=cell("td",money(order.amount_rupees));amount.style.fontWeight="800";
         const state=cell("td","","");state.append(cell("span",order.status,"status "+order.status));
 
+        const deliveryCol=cell("td","","");
+        if(order.status==="paid"){
+          const isDelivered=Boolean(order.delivered);
+          const wrap=document.createElement("label");
+          wrap.className="delivery-toggle "+(isDelivered?"is-delivered":"is-pending");
+          const cb=document.createElement("input");
+          cb.type="checkbox";
+          cb.checked=isDelivered;
+          cb.setAttribute("aria-label","Mark order "+order.order_ref+" as delivered");
+          const labelText=document.createElement("span");
+          labelText.textContent=isDelivered?"Delivered":"To deliver";
+          wrap.append(cb,labelText);
+          deliveryCol.append(wrap);
+          const timeNote=cell("small",isDelivered&&order.delivered_at?new Date(order.delivered_at).toLocaleString("en-IN"):"");
+          if(!timeNote.textContent) timeNote.classList.add("hidden");
+          deliveryCol.append(timeNote);
+          cb.addEventListener("change",async()=>{
+            const nextState=cb.checked;
+            wrap.classList.add("saving");
+            cb.disabled=true;
+            $("app-error").textContent="";
+            try{
+              const {data}=await request("/api/admin/orders",{
+                method:"PATCH",
+                headers:{"Content-Type":"application/json"},
+                body:JSON.stringify({orderRef:order.order_ref,delivered:nextState})
+              });
+              order.delivered=data.delivered?1:0;
+              order.delivered_at=data.deliveredAt;
+              wrap.classList.toggle("is-delivered",data.delivered);
+              wrap.classList.toggle("is-pending",!data.delivered);
+              labelText.textContent=data.delivered?"Delivered":"To deliver";
+              if(data.delivered&&data.deliveredAt){
+                timeNote.textContent=new Date(data.deliveredAt).toLocaleString("en-IN");
+                timeNote.classList.remove("hidden");
+              }else{
+                timeNote.textContent="";
+                timeNote.classList.add("hidden");
+              }
+              if($("paid-note")) $("paid-note").textContent=data.deliveredCount+" delivered · "+data.undeliveredCount+" to deliver";
+              if(activeFilters.delivery) await load();
+            }catch(err){
+              cb.checked=!nextState;
+              $("app-error").textContent=err.message;
+            }finally{
+              wrap.classList.remove("saving");
+              cb.disabled=false;
+            }
+          });
+        }else{
+          const dash=cell("span","—","");dash.style.color="var(--muted)";
+          deliveryCol.append(dash);
+        }
+
         const emailCol=cell("td","","");
         if((order.status==="paid" && order.email_sent) || (order.status==="pending" && order.pending_followup_sent)){
           const tag=cell("span","✓ Sent","status");
@@ -295,7 +358,7 @@
         }
 
         const payment=cell("td",order.razorpay_payment_id||"—","");payment.style.fontFamily="ui-monospace,monospace";payment.style.fontSize="11px";payment.style.overflowWrap="anywhere";
-        for(const c of [ref,who,items,amount,state,emailCol,payment])tr.append(c);rows.append(tr);
+        for(const c of [ref,who,items,amount,state,deliveryCol,emailCol,payment])tr.append(c);rows.append(tr);
       }
       $("page-label").textContent=total+" matching orders · page "+page;
       $("prev").disabled=page<=1;$("next").disabled=orders.length<100;
@@ -416,17 +479,17 @@
       $("app").classList.add("loading");$("app-error").textContent="";
       try{
         const {data}=await request("/api/admin/orders?"+queryString(activeFilters,{page}));
-        $("revenue").textContent=money(data.summary.revenueRupees);$("paid").textContent=data.summary.paid;
+        $("revenue").textContent=money(data.summary.revenueRupees);$("paid").textContent=data.summary.paid;if($("paid-note"))$("paid-note").textContent=(data.summary.delivered||0)+" delivered · "+(data.summary.undelivered||0)+" to deliver";
         $("pending").textContent=data.summary.pending;$("total").textContent=data.summary.total;
         drawChart(data.daily);drawDesigns(data.designBreakdown);drawOrders(data.orders,data.totalFiltered);await Promise.all([loadCustomers(), loadMessages()]);
       }catch(error){$("app-error").textContent=error.message;if(error.message==="Admin access required.")lock();}
       finally{$("app").classList.remove("loading");}
     }
-    function applyFilters(){activeFilters={q:$("search").value.trim(),status:$("status-filter").value,from:$("from").value,to:$("to").value};page=1;load();}
+    function applyFilters(){activeFilters={q:$("search").value.trim(),status:$("status-filter").value,delivery:$("delivery-filter").value,from:$("from").value,to:$("to").value};page=1;load();}
     function unlock(value){token=value;sessionStorage.setItem("hickey-admin-token",token);$("login").classList.add("hidden");$("app").classList.remove("hidden");load();}
     function lock(){token="";sessionStorage.removeItem("hickey-admin-token");$("app").classList.add("hidden");$("login").classList.remove("hidden");$("token").value="";}
     $("login-form").addEventListener("submit",async e=>{e.preventDefault();const value=$("token").value.trim();token=value;try{await request("/api/admin/orders?page=1");sessionStorage.setItem("hickey-admin-token",token);$("login").classList.add("hidden");$("app").classList.remove("hidden");load();}catch(error){token="";$("login-error").textContent=error.message;}});
-    $("apply").addEventListener("click",applyFilters);$("search").addEventListener("keydown",e=>{if(e.key==="Enter")applyFilters();});
+    $("apply").addEventListener("click",applyFilters);$("delivery-filter").addEventListener("change",applyFilters);$("search").addEventListener("keydown",e=>{if(e.key==="Enter")applyFilters();});
     let autoPendingChecked = false;
     async function checkAutoPendingFollowup() {
       if (autoPendingChecked) return;
