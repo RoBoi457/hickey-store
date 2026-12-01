@@ -52,6 +52,7 @@ OUT_DIR = REPO / "assets" / "product-gallery"
 MANIFEST = REPO / "product-gallery.js"
 IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".webp", ".avif", ".gif"}
 SLIDE_LABELS = {1: "Sticker", 2: "On a product", 3: "In a pack"}
+SLIDE_SLUGS = {1: "sticker", 2: "product", 3: "pack"}
 
 
 def normalize(text: str) -> str:
@@ -163,30 +164,30 @@ def import_drive(url: str) -> None:
         known, aliases = load_catalog()
         found = collect_product_folders(download_dir, known, aliases)
 
-    if not found:
-        sys.exit(
-            "No product folders found. Name each folder with its product ID, "
-            "for example 'stk-01' or 'kathor-clock', and put the three photos inside."
-        )
+        if not found:
+            sys.exit(
+                "No product folders found. Name each folder with its product ID, "
+                "for example 'stk-01' or 'kathor-clock', and put the three photos inside."
+            )
 
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
-    for product_id, images in sorted(found.items()):
-        target = OUT_DIR / product_id
-        target.mkdir(parents=True, exist_ok=True)
-        for old in target.iterdir():
-            if old.is_file() and re.match(r"^\d+-", old.name):
-                old.unlink()
+        OUT_DIR.mkdir(parents=True, exist_ok=True)
+        for product_id, images in sorted(found.items()):
+            target = OUT_DIR / product_id
+            target.mkdir(parents=True, exist_ok=True)
+            for old in target.iterdir():
+                if old.is_file() and re.match(r"^\d+-", old.name):
+                    old.unlink()
 
-        ordered = sorted(images, key=slide_rank)
-        used_ranks: dict[int, int] = {}
-        for image in ordered:
-            rank, _ = slide_rank(image)
-            used_ranks[rank] = used_ranks.get(rank, 0) + 1
-            suffix = "" if used_ranks[rank] == 1 else f"-{used_ranks[rank]}"
-            prefix = rank if rank < 10 else 10 + used_ranks[rank]
-            destination = target / f"{prefix}-{label_for(image, rank).lower().replace(' ', '-')}{suffix}{image.suffix.lower()}"
-            shutil.copy2(image, destination)
-        print(f"  {product_id}: {len(ordered)} photo(s)")
+            ordered = sorted(images, key=slide_rank)
+            used_ranks: dict[int, int] = {}
+            for image in ordered:
+                rank, _ = slide_rank(image)
+                used_ranks[rank] = used_ranks.get(rank, 0) + 1
+                suffix = "" if used_ranks[rank] == 1 else f"-{used_ranks[rank]}"
+                slug = SLIDE_SLUGS.get(rank) or normalize(label_for(image, rank))
+                destination = target / f"{rank}-{slug}{suffix}{image.suffix.lower()}"
+                shutil.copy2(image, destination)
+            print(f"  {product_id}: {len(ordered)} photo(s)")
 
     rebuild_manifest()
 
