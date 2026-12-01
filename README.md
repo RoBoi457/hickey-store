@@ -6,6 +6,18 @@ A responsive storefront with a 13-design keychain collection, interactive FAQ, p
 
 Open `index.html` locally to explore the storefront. Checkout requires the deployed Pages Functions, Razorpay account configuration, and D1 database; it does not work from a `file://` preview.
 
+## Product photo carousels
+
+Clicking a product opens a carousel. Stickers show three generated views by default: the flat sticker, the sticker on a laptop, and a pack on a notebook. Real photos replace those generated views when a product has a gallery entry.
+
+Keep photos in one shared Google Drive folder, with a subfolder per product ID (`stk-01`, `kathor-clock`, and so on). Inside each product folder use `1-sticker`, `2-product`, and `3-pack` files. Share the parent folder as **Anyone with the link → Viewer**, then import it:
+
+```bash
+python3 tools/import-drive-gallery.py --url "https://drive.google.com/drive/folders/FOLDER_ID"
+```
+
+The script copies photos into `assets/product-gallery/<product-id>/` and regenerates `product-gallery.js`. See `assets/product-gallery/README.md` for the full folder layout and manual workflow.
+
 ## Cloudflare Pages setup
 
 The repository is connected to Cloudflare Pages on `main`; with automatic deployments enabled, a push to `main` publishes the website and its Pages Functions. The current static site uses no build step: leave the build command blank and set the output directory to `.`.

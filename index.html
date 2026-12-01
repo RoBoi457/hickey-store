@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=1795803600">
+    <link rel="stylesheet" href="styles.css?v=1796090000">
     <script>
       try {
         if (localStorage.getItem("hickey-theme") === "dark") {
@@ -21,9 +21,10 @@
 
     <script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
     <script src="https://accounts.google.com/gsi/client" async defer></script>
-    <script src="stickers-catalog.js?v=1795803600" defer></script>
-    <script src="auth-client.js?v=1795803600" defer></script>
-    <script src="script.js?v=1795803600" defer></script>
+    <script src="stickers-catalog.js?v=1796090000" defer></script>
+    <script src="product-gallery.js?v=1796090000" defer></script>
+    <script src="auth-client.js?v=1796090000" defer></script>
+    <script src="script.js?v=1796090000" defer></script>
   </head>
   <body>
     <div class="page-glow" aria-hidden="true"></div>
@@ -327,7 +328,14 @@
     <div class="product-preview-layer" id="product-preview-layer" aria-hidden="true">
       <section class="product-preview" role="dialog" aria-modal="true" aria-labelledby="preview-title">
         <button class="icon-button preview-close" id="close-product-preview" aria-label="Close product preview">×</button>
-        <div class="preview-photo"><img id="preview-image" src="" alt=""></div>
+        <div class="preview-photo">
+          <div class="preview-carousel" id="preview-carousel">
+            <div class="preview-track" id="preview-track"></div>
+            <button class="preview-arrow preview-arrow-prev" id="preview-prev" type="button" aria-label="Previous photo" hidden>‹</button>
+            <button class="preview-arrow preview-arrow-next" id="preview-next" type="button" aria-label="Next photo" hidden>›</button>
+            <div class="preview-dots" id="preview-dots" aria-label="Product photos" hidden></div>
+          </div>
+        </div>
         <div class="preview-copy">
           <span class="eyebrow" id="preview-eyebrow">A LITTLE CAMPUS LEGEND</span>
           <h2 id="preview-title"></h2>

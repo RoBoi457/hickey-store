@@ -27,6 +27,78 @@ if (window.HickeyStickers && Array.isArray(window.HickeyStickers.items)) {
   }
 }
 
+const DEFAULT_GALLERY_LABELS = ["Sticker", "On a product", "In a pack"];
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (character) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[character]));
+}
+
+function featuredPackFor(product) {
+  const packs = (window.HickeyStickers && Array.isArray(window.HickeyStickers.featuredPacks)) ? window.HickeyStickers.featuredPacks : [];
+  return packs.find((pack) => Array.isArray(pack.stickerIds) && pack.stickerIds.includes(product.id)) || null;
+}
+
+function packMatesFor(product) {
+  const items = (window.HickeyStickers && Array.isArray(window.HickeyStickers.items)) ? window.HickeyStickers.items : [];
+  const featured = featuredPackFor(product);
+  if (featured) {
+    const designs = featured.stickerIds
+      .map((id) => (id === product.id ? product : items.find((item) => item.id === id)))
+      .filter(Boolean)
+      .slice(0, 5);
+    if (designs.length) return designs;
+  }
+  const mates = items.filter((item) => item.pack === product.pack && item.id !== product.id);
+  const designs = [product, ...mates].slice(0, 5);
+  while (designs.length < 5) designs.push(product);
+  return designs;
+}
+
+function laptopMockupMarkup(product) {
+  return '<div class="mockup mockup-laptop" aria-hidden="true">' +
+    '<div class="mockup-laptop-lid">' +
+      '<div class="mockup-laptop-screen"><img src="' + escapeHtml(product.image) + '" alt="" draggable="false"></div>' +
+    '</div>' +
+  '</div>';
+}
+
+function packMockupMarkup(product) {
+  const stickers = packMatesFor(product).map((design, index) =>
+    '<img class="mockup-pack-sticker mockup-pack-sticker-' + (index + 1) + '" src="' + escapeHtml(design.image) + '" alt="" draggable="false">'
+  ).join("");
+  return '<div class="mockup mockup-pack" aria-hidden="true">' +
+    '<div class="mockup-notebook">' + stickers + '</div>' +
+  '</div>';
+}
+
+function galleryEntriesFor(product) {
+  const configured = window.HICKEY_GALLERIES && window.HICKEY_GALLERIES[product.id];
+  if (Array.isArray(configured) && configured.length) {
+    return configured.map((entry, index) => {
+      if (typeof entry === "string") {
+        return { src: entry, label: DEFAULT_GALLERY_LABELS[index] || "" };
+      }
+      if (!entry || !entry.src) return null;
+      return { src: entry.src, label: entry.label || DEFAULT_GALLERY_LABELS[index] || "" };
+    }).filter(Boolean);
+  }
+  if (product.category === "sticker") {
+    const featured = featuredPackFor(product);
+    return [
+      { src: product.image, label: "Sticker" },
+      { html: laptopMockupMarkup(product), label: "On a laptop" },
+      { html: packMockupMarkup(product), label: featured ? "In the " + featured.title + " pack" : "In a pack" }
+    ];
+  }
+  return [{ src: product.image, label: "" }];
+}
+
 document.documentElement.classList.add("motion-ready");
 
 const STORAGE_KEY = "hickey-basket-v1";
@@ -50,6 +122,9 @@ let toastTimer;
 let lastScrollY = window.scrollY;
 let previewProductId = null;
 let previewReturnFocus = null;
+let previewGallery = [];
+let previewGalleryIndex = 0;
+let galleryPointerStart = null;
 let contactType = "suggestion";
 let contactReturnFocus = null;
 let pendingSlotIndex = null;
@@ -367,10 +442,6 @@ function toggleCustomPackDesign(id, preferredSlot = pendingSlotIndex) {
   addCustomPackDesign(id, preferredSlot);
 }
 
-function escapeHtml(value) {
-  return String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
-}
-
 function updatePackSlotHint() {
   const hint = document.getElementById("pack-slot-hint");
   const text = document.getElementById("pack-slot-hint-text");
@@ -583,6 +654,60 @@ function changeQuantity(id, difference) {
   saveBasket();
 }
 
+function renderPreviewGallery(product, altText) {
+  const track = document.getElementById("preview-track");
+  const dots = document.getElementById("preview-dots");
+  const prev = document.getElementById("preview-prev");
+  const next = document.getElementById("preview-next");
+  if (!track) return;
+  previewGallery = galleryEntriesFor(product);
+  previewGalleryIndex = 0;
+  track.innerHTML = previewGallery.map((entry, index) => {
+    const hidden = index === 0 ? "false" : "true";
+    const label = entry.label ? '<figcaption class="preview-slide-label">' + escapeHtml(entry.label) + '</figcaption>' : "";
+    if (entry.html) {
+      return '<figure class="preview-slide preview-mockup-slide" aria-hidden="' + hidden + '">' + entry.html + label + '</figure>';
+    }
+    return '<figure class="preview-slide" aria-hidden="' + hidden + '">' +
+      '<img src="' + escapeHtml(entry.src || "") + '" alt="' + escapeHtml(altText + (entry.label ? " — " + entry.label : "")) + '" draggable="false" ' + (index === 0 ? 'decoding="async"' : 'loading="lazy" decoding="async"') + '>' + label +
+      '</figure>';
+  }).join("");
+  const multiple = previewGallery.length > 1;
+  if (prev) prev.hidden = !multiple;
+  if (next) next.hidden = !multiple;
+  if (dots) {
+    dots.hidden = !multiple;
+    dots.innerHTML = multiple ? previewGallery.map((entry, index) =>
+      '<button type="button" class="preview-dot' + (index === 0 ? " is-active" : "") + '" data-gallery-index="' + index + '" aria-label="Show ' + escapeHtml(entry.label || ("photo " + (index + 1))) + '"' + (index === 0 ? ' aria-current="true"' : "") + '></button>'
+    ).join("") : "";
+  }
+  setPreviewSlide(0, false);
+}
+
+function setPreviewSlide(index, animate = true) {
+  const track = document.getElementById("preview-track");
+  if (!track || !previewGallery.length) return;
+  const nextIndex = ((index % previewGallery.length) + previewGallery.length) % previewGallery.length;
+  previewGalleryIndex = nextIndex;
+  track.style.transition = animate ? "transform .45s cubic-bezier(.2,.8,.2,1)" : "none";
+  track.style.transform = "translateX(-" + (nextIndex * 100) + "%)";
+  Array.from(track.children).forEach((slide, slideIndex) => {
+    slide.setAttribute("aria-hidden", slideIndex === nextIndex ? "false" : "true");
+  });
+  document.querySelectorAll("#preview-dots .preview-dot").forEach((dot, dotIndex) => {
+    dot.classList.toggle("is-active", dotIndex === nextIndex);
+    if (dotIndex === nextIndex) dot.setAttribute("aria-current", "true");
+    else dot.removeAttribute("aria-current");
+  });
+  [nextIndex + 1, nextIndex - 1].forEach((neighbor) => {
+    const entry = previewGallery[(neighbor + previewGallery.length) % previewGallery.length];
+    if (entry && entry.src) {
+      const image = new Image();
+      image.src = entry.src;
+    }
+  });
+}
+
 function openProductPreview(card) {
   const id = card.dataset.productId;
   const product = PRODUCTS[id];
@@ -592,8 +717,7 @@ function openProductPreview(card) {
   const isSticker = product.category === "sticker";
   const isPack = product.category === "sticker-pack";
   const image = card.querySelector(".product-photo img");
-  document.getElementById("preview-image").src = product.image;
-  document.getElementById("preview-image").alt = image?.alt || product.name;
+  renderPreviewGallery(product, image?.alt || product.name);
   const eyebrowEl = document.getElementById("preview-eyebrow");
   if (eyebrowEl) {
     eyebrowEl.textContent = isSticker
@@ -1112,6 +1236,36 @@ document.getElementById("preview-minus").addEventListener("click", () => {
 });
 document.getElementById("preview-plus").addEventListener("click", () => {
   if (previewProductId) addToBasket(previewProductId);
+});
+document.getElementById("preview-prev").addEventListener("click", () => setPreviewSlide(previewGalleryIndex - 1));
+document.getElementById("preview-next").addEventListener("click", () => setPreviewSlide(previewGalleryIndex + 1));
+document.getElementById("preview-dots").addEventListener("click", (event) => {
+  const dot = event.target.closest("[data-gallery-index]");
+  if (dot) setPreviewSlide(Number(dot.dataset.galleryIndex));
+});
+const previewCarousel = document.getElementById("preview-carousel");
+previewCarousel.addEventListener("pointerdown", (event) => {
+  if (previewGallery.length < 2 || event.target.closest("button")) return;
+  galleryPointerStart = { x: event.clientX, y: event.clientY };
+});
+previewCarousel.addEventListener("pointerup", (event) => {
+  if (!galleryPointerStart) return;
+  const dx = event.clientX - galleryPointerStart.x;
+  const dy = event.clientY - galleryPointerStart.y;
+  galleryPointerStart = null;
+  if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+  setPreviewSlide(previewGalleryIndex + (dx < 0 ? 1 : -1));
+});
+previewCarousel.addEventListener("pointercancel", () => { galleryPointerStart = null; });
+document.addEventListener("keydown", (event) => {
+  if (!productPreviewLayer.classList.contains("is-open") || previewGallery.length < 2) return;
+  if (event.key === "ArrowLeft") {
+    event.preventDefault();
+    setPreviewSlide(previewGalleryIndex - 1);
+  } else if (event.key === "ArrowRight") {
+    event.preventDefault();
+    setPreviewSlide(previewGalleryIndex + 1);
+  }
 });
 
 const faqItems = Array.from(document.querySelectorAll(".faq-item"));
