@@ -1022,7 +1022,21 @@ function setActiveCollection(nextCollection, options = {}) {
   if (activeCollection === "stickers" || activeCollection === "all") {
     if (previous !== activeCollection || !shuffledPackOrder.length) {
       randomizeStickerOrder();
-      renderStickerPackFilters();
+      (function syncDynamicCatalogCounts() {
+  const stickerCount = (window.HickeyStickers?.items || []).length;
+  const packCount = (window.HickeyStickers?.featuredPacks || []).length;
+  const keychainCount = document.querySelectorAll("#panel-keychains .product-card").length || 14;
+  const stickersTabCount = document.querySelector('[data-collection-tab="stickers"] .tab-count');
+  const allTabCount = document.querySelector('[data-collection-tab="all"] .tab-count');
+  const packHeadCount = document.querySelector(".featured-pack-count");
+  if (stickersTabCount) stickersTabCount.textContent = String(stickerCount + packCount);
+  if (allTabCount) allTabCount.textContent = String(keychainCount + stickerCount + packCount);
+  if (packHeadCount) {
+    const packPrice = window.HickeyStickers?.featuredPacks?.[0]?.price || window.HickeyStickers?.customPack?.price || 129;
+    packHeadCount.textContent = packCount + (packCount === 1 ? " pack" : " packs") + " · " + rupees.format(packPrice) + " each";
+  }
+})();
+renderStickerPackFilters();
     }
     renderStickers({ direction: "up" });
     positionPackIndicator(false);
@@ -1038,7 +1052,7 @@ function renderStickerPackFilters() {
   const packs = getOrderedFilterPacks();
   if (!wrap || !packs.length) return;
   wrap.innerHTML = '<span class="pack-pill-indicator" aria-hidden="true"></span>' + packs.map((pack) => {
-    const count = pack === "All" ? allItems.length : (pack === CUSTOM_PACK_FILTER ? 5 : (shuffledByPack.get(pack)?.length || 0));
+    const count = pack === "All" ? allItems.length : (pack === CUSTOM_PACK_FILTER ? (window.HickeyStickers?.featuredPacks?.length || 0) : (shuffledByPack.get(pack)?.length || 0));
     const isActive = pack === activeStickerPack;
     const pillClass = pack === CUSTOM_PACK_FILTER ? " pack-pill-custom" : "";
     return '<button class="pack-pill' + pillClass + (isActive ? ' is-active' : '') + '" type="button" role="tab" data-pack="' + pack + '" aria-selected="' + isActive + '">' + pack + ' <span>' + count + '</span></button>';
