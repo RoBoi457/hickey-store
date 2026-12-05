@@ -83,28 +83,82 @@ def extract_folder_id(url_or_id: str) -> str:
     return text
 
 
+FOLDER_MIME = "application/vnd.google-apps.folder"
+
+
+def _list_public_drive_folder(folder_id: str) -> list[tuple[str, str, str]]:
+    """Return [(id, name, mime_type), ...] for a publicly shared Google Drive folder."""
+    import urllib.request
+
+    url = f"https://drive.google.com/drive/folders/{folder_id}"
+    req = urllib.request.Request(
+        url,
+        headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"},
+    )
+    html = urllib.request.urlopen(req, timeout=30).read().decode("utf-8", errors="ignore")
+    # Match window['_DRIVE_ivd'] = '...'; handling escaped single quotes inside the string
+    m = re.search(r"window\['_DRIVE_ivd'\]\s*=\s*'((?:\\.|[^'\\])*)';", html)
+    if not m:
+        print(f"  [debug] _DRIVE_ivd not found for folder {folder_id}")
+        return []
+    raw = re.sub(r"\\x([0-9a-fA-F]{2})", lambda x: chr(int(x.group(1), 16)), m.group(1))
+    raw = raw.replace("\\/", "/").replace("\\'", "'")
+    try:
+        data = json.loads(raw)
+    except Exception as exc:
+        print(f"  [debug] JSON parse error for folder {folder_id}: {exc}")
+        return []
+    entries = data[0] if isinstance(data, list) and data and isinstance(data[0], list) else []
+    items: list[tuple[str, str, str]] = []
+    for entry in entries:
+        if isinstance(entry, list) and len(entry) >= 4:
+            fid, name, mime = entry[0], entry[2], entry[3]
+            if isinstance(fid, str) and isinstance(name, str) and isinstance(mime, str):
+                items.append((fid, name, mime))
+    return items
+
+
+def _safe_dirname(name: str) -> str:
+    return re.sub(r'[\\/:*?"<>|]+', " - ", name).strip() or "item"
+
+
 def download_drive_folder(url_or_id: str, dest: Path) -> Path:
     import gdown
 
-    folder_id = extract_folder_id(url_or_id)
-    drive_url = f"https://drive.google.com/drive/folders/{folder_id}"
-    print(f"Downloading Google Drive folder: {drive_url}")
-    gdown.download_folder(
-        url=drive_url,
-        output=str(dest),
-        quiet=False,
-        use_cookies=False,
-        remaining_ok=True,
-    )
-    # If gdown placed a single wrapper directory inside dest, unwrap it if needed.
-    subdirs = [p for p in dest.iterdir() if p.is_dir() and not p.name.startswith(".")]
-    if len(subdirs) == 1:
-        nested = [p for p in subdirs[0].iterdir() if p.is_dir() and not p.name.startswith(".")]
-        if nested and any(
-            any(c.is_dir() for c in child.iterdir() if not c.name.startswith("."))
-            for child in nested
-        ):
-            return subdirs[0]
+    root_id = extract_folder_id(url_or_id)
+    print(f"Scanning Google Drive root folder: {root_id}")
+    cat_entries = [e for e in _list_public_drive_folder(root_id) if e[2] == FOLDER_MIME]
+
+    if not cat_entries:
+        # Fallback to gdown folder download if Drive HTML format changes
+        drive_url = f"https://drive.google.com/drive/folders/{root_id}"
+        gdown.download_folder(url=drive_url, output=str(dest), quiet=False, use_cookies=False, remaining_ok=True)
+        return dest
+
+    # Preserve exact original category/design names (including slashes like "TV Shows/Movies")
+    # by writing a small .display_name marker inside each sanitized directory.
+    for cat_id, cat_name, _ in cat_entries:
+        cat_dir = dest / _safe_dirname(cat_name)
+        cat_dir.mkdir(parents=True, exist_ok=True)
+        (cat_dir / ".display_name").write_text(cat_name.strip(), encoding="utf-8")
+
+        design_entries = [e for e in _list_public_drive_folder(cat_id) if e[2] == FOLDER_MIME]
+        print(f"  Category '{cat_name}': {len(design_entries)} design folder(s)")
+        for design_id, design_name, _ in design_entries:
+            design_dir = cat_dir / _safe_dirname(design_name)
+            design_dir.mkdir(parents=True, exist_ok=True)
+            (design_dir / ".display_name").write_text(design_name.strip(), encoding="utf-8")
+
+            file_entries = [e for e in _list_public_drive_folder(design_id) if e[2] != FOLDER_MIME]
+            for file_id, file_name, _ in file_entries:
+                ext = Path(file_name).suffix.lower()
+                if ext not in IMAGE_EXTS:
+                    continue
+                out_path = design_dir / _safe_dirname(file_name)
+                try:
+                    gdown.download(id=file_id, output=str(out_path), quiet=True, fuzzy=True)
+                except Exception as exc:
+                    print(f"    Warning: failed to download {cat_name}/{design_name}/{file_name}: {exc}")
     return dest
 
 
@@ -174,7 +228,7 @@ def build_catalogs(root_dir: Path, sticker_price: int, pack_price: int) -> None:
     galleries: dict[str, list[dict]] = {}
 
     for cat_dir in category_dirs:
-        cat_name = cat_dir.name.strip()
+        cat_name = (cat_dir / ".display_name").read_text(encoding="utf-8").strip() if (cat_dir / ".display_name").exists() else cat_dir.name.strip()
         is_packs_folder = cat_name.lower() in {"packs", "pack", "sticker packs"}
         cat_slug = slugify(cat_name)
 
@@ -195,7 +249,7 @@ def build_catalogs(root_dir: Path, sticker_price: int, pack_price: int) -> None:
                 print(f"Skipping design folder with no images: {cat_name}/{design_dir.name}")
                 continue
 
-            raw_name = design_dir.name.strip()
+            raw_name = (design_dir / ".display_name").read_text(encoding="utf-8").strip() if (design_dir / ".display_name").exists() else design_dir.name.strip()
             default_p = pack_price if is_packs_folder else sticker_price
             title, price = parse_name_and_price(raw_name, default_p)
             design_slug = slugify(title)
