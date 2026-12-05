@@ -156,7 +156,7 @@ def download_drive_folder(url_or_id: str, dest: Path) -> Path:
                     continue
                 out_path = design_dir / _safe_dirname(file_name)
                 try:
-                    gdown.download(id=file_id, output=str(out_path), quiet=True, fuzzy=True)
+                    gdown.download(id=file_id, output=str(out_path), quiet=True)
                 except Exception as exc:
                     print(f"    Warning: failed to download {cat_name}/{design_name}/{file_name}: {exc}")
     return dest
