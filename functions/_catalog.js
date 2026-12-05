@@ -17,6 +17,26 @@ export const KEYCHAIN_CATALOG = {
 
 export const STICKER_ENTRIES = [
   [
+    "stk-anime-daaaaamn",
+    "Daaaaamn",
+    29
+  ],
+  [
+    "stk-anime-naruto",
+    "Naruto",
+    29
+  ],
+  [
+    "stk-anime-ok",
+    "Ok",
+    29
+  ],
+  [
+    "stk-brands-aaj-tak",
+    "Aaj Tak",
+    29
+  ],
+  [
     "stk-brands-fedup",
     "FedUp",
     29
@@ -27,8 +47,23 @@ export const STICKER_ENTRIES = [
     29
   ],
   [
+    "stk-cartoons-charizard",
+    "Charizard",
+    29
+  ],
+  [
     "stk-cartoons-crychuu",
     "Crychuu",
+    29
+  ],
+  [
+    "stk-cartoons-fix-it",
+    "Fix it?",
+    29
+  ],
+  [
+    "stk-cartoons-motu",
+    "Motu",
     29
   ],
   [
@@ -42,13 +77,28 @@ export const STICKER_ENTRIES = [
     29
   ],
   [
+    "stk-cartoons-pizza-bear",
+    "Pizza Bear",
+    29
+  ],
+  [
+    "stk-cartoons-shy-shinchan",
+    "Shy Shinchan",
+    29
+  ],
+  [
     "stk-cartoons-sleeping-bear",
     "Sleeping Bear",
     29
   ],
   [
-    "stk-characters-deadpool",
-    "Deadpool",
+    "stk-characters-dr-house",
+    "Dr. House",
+    29
+  ],
+  [
+    "stk-characters-ross",
+    "Ross",
     29
   ],
   [
@@ -62,8 +112,18 @@ export const STICKER_ENTRIES = [
     29
   ],
   [
+    "stk-featured-cfa",
+    "CFA",
+    29
+  ],
+  [
     "stk-featured-fuckterus",
     "Fuckterus",
+    29
+  ],
+  [
+    "stk-featured-glorious-purpose",
+    "Glorious Purpose",
     29
   ],
   [
@@ -74,6 +134,11 @@ export const STICKER_ENTRIES = [
   [
     "stk-featured-na-i-m-good",
     "Na I'm Good",
+    29
+  ],
+  [
+    "stk-featured-no-internet",
+    "No Internet",
     29
   ],
   [
@@ -92,8 +157,58 @@ export const STICKER_ENTRIES = [
     29
   ],
   [
+    "stk-girlie-pop-cute-but-psycho",
+    "Cute but Psycho",
+    29
+  ],
+  [
+    "stk-girlie-pop-diva",
+    "Diva",
+    29
+  ],
+  [
+    "stk-girlie-pop-kaleshi-aurat",
+    "Kaleshi Aurat",
+    29
+  ],
+  [
     "stk-girlie-pop-star",
     "Star",
+    29
+  ],
+  [
+    "stk-music-arijit-singh",
+    "Arijit Singh",
+    29
+  ],
+  [
+    "stk-music-closer",
+    "Closer",
+    29
+  ],
+  [
+    "stk-music-creep",
+    "Creep",
+    29
+  ],
+  [
+    "stk-superheroes-batman",
+    "Batman",
+    29
+  ],
+  [
+    "stk-superheroes-deadpool",
+    "Deadpool",
+    29
+  ],
+  [
+    "stk-tv-shows-movies-the-hound",
+    "The Hound",
+    29
+  ],
+  [
+    "stk-tv-shows-movies-win-or-die",
+    "Win or Die",
     29
   ]
 ];

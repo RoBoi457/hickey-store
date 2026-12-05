@@ -2,6 +2,90 @@
 (() => {
   const STICKERS = [
   {
+    "id": "stk-anime-daaaaamn",
+    "title": "Daaaaamn",
+    "name": "Daaaaamn Sticker",
+    "price": 29,
+    "pack": "Anime",
+    "description": "Die-cut waterproof matte vinyl sticker.",
+    "badge": "",
+    "category": "sticker",
+    "image": "assets/stickers/anime/daaaaamn/01-daaaaaamn-sticker-laptop-mockup.webp",
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "Anime"
+      }
+    ]
+  },
+  {
+    "id": "stk-anime-naruto",
+    "title": "Naruto",
+    "name": "Naruto Sticker",
+    "price": 29,
+    "pack": "Anime",
+    "description": "Die-cut waterproof matte vinyl sticker.",
+    "badge": "",
+    "category": "sticker",
+    "image": "assets/stickers/anime/naruto/01-backside.webp",
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "Anime"
+      }
+    ]
+  },
+  {
+    "id": "stk-anime-ok",
+    "title": "Ok",
+    "name": "Ok Sticker",
+    "price": 29,
+    "pack": "Anime",
+    "description": "Die-cut waterproof matte vinyl sticker.",
+    "badge": "",
+    "category": "sticker",
+    "image": "assets/stickers/anime/ok/01-file-00000000a3a88211842023725b3012ca.webp",
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "Anime"
+      }
+    ]
+  },
+  {
+    "id": "stk-brands-aaj-tak",
+    "title": "Aaj Tak",
+    "name": "Aaj Tak Sticker",
+    "price": 29,
+    "pack": "Brands",
+    "description": "Die-cut waterproof matte vinyl sticker.",
+    "badge": "",
+    "category": "sticker",
+    "image": "assets/stickers/brands/aaj-tak/01-aaj-tak.webp",
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "Brands"
+      }
+    ]
+  },
+  {
     "id": "stk-brands-fedup",
     "title": "FedUp",
     "name": "FedUp Sticker",
@@ -44,6 +128,27 @@
     ]
   },
   {
+    "id": "stk-cartoons-charizard",
+    "title": "Charizard",
+    "name": "Charizard Sticker",
+    "price": 29,
+    "pack": "Cartoons",
+    "description": "Die-cut waterproof matte vinyl sticker.",
+    "badge": "",
+    "category": "sticker",
+    "image": "assets/stickers/cartoons/charizard/01-charizard-sticker-laptop-mockup.webp",
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "Cartoons"
+      }
+    ]
+  },
+  {
     "id": "stk-cartoons-crychuu",
     "title": "Crychuu",
     "name": "Crychuu Sticker",
@@ -53,6 +158,48 @@
     "badge": "",
     "category": "sticker",
     "image": "assets/stickers/cartoons/crychuu/01-4.webp",
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "Cartoons"
+      }
+    ]
+  },
+  {
+    "id": "stk-cartoons-fix-it",
+    "title": "Fix it?",
+    "name": "Fix it? Sticker",
+    "price": 29,
+    "pack": "Cartoons",
+    "description": "Die-cut waterproof matte vinyl sticker.",
+    "badge": "",
+    "category": "sticker",
+    "image": "assets/stickers/cartoons/fix-it/01-builder-sticker-laptop-mockup.webp",
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "Cartoons"
+      }
+    ]
+  },
+  {
+    "id": "stk-cartoons-motu",
+    "title": "Motu",
+    "name": "Motu Sticker",
+    "price": 29,
+    "pack": "Cartoons",
+    "description": "Die-cut waterproof matte vinyl sticker.",
+    "badge": "",
+    "category": "sticker",
+    "image": "assets/stickers/cartoons/motu/01-2-inch-cartoon-mustache-sticker-mockup.webp",
     "specs": [
       {
         "label": "Material",
@@ -107,6 +254,48 @@
     ]
   },
   {
+    "id": "stk-cartoons-pizza-bear",
+    "title": "Pizza Bear",
+    "name": "Pizza Bear Sticker",
+    "price": 29,
+    "pack": "Cartoons",
+    "description": "Die-cut waterproof matte vinyl sticker.",
+    "badge": "",
+    "category": "sticker",
+    "image": "assets/stickers/cartoons/pizza-bear/01-file-00000000af1882118fc8c00bf56a3731.webp",
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "Cartoons"
+      }
+    ]
+  },
+  {
+    "id": "stk-cartoons-shy-shinchan",
+    "title": "Shy Shinchan",
+    "name": "Shy Shinchan Sticker",
+    "price": 29,
+    "pack": "Cartoons",
+    "description": "Die-cut waterproof matte vinyl sticker.",
+    "badge": "",
+    "category": "sticker",
+    "image": "assets/stickers/cartoons/shy-shinchan/01-2-2-inch-cartoon-sticker-laptop-mockup.webp",
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "Cartoons"
+      }
+    ]
+  },
+  {
     "id": "stk-cartoons-sleeping-bear",
     "title": "Sleeping Bear",
     "name": "Sleeping Bear Sticker",
@@ -128,15 +317,36 @@
     ]
   },
   {
-    "id": "stk-characters-deadpool",
-    "title": "Deadpool",
-    "name": "Deadpool Sticker",
+    "id": "stk-characters-dr-house",
+    "title": "Dr. House",
+    "name": "Dr. House Sticker",
     "price": 29,
     "pack": "Characters",
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/characters/deadpool/01-6b348ed66155d124dd220b082a57dcff.webp",
+    "image": "assets/stickers/characters/dr-house/01-bearded-portrait-sticker-laptop-mockup.webp",
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "Characters"
+      }
+    ]
+  },
+  {
+    "id": "stk-characters-ross",
+    "title": "Ross",
+    "name": "Ross Sticker",
+    "price": 29,
+    "pack": "Characters",
+    "description": "Die-cut waterproof matte vinyl sticker.",
+    "badge": "",
+    "category": "sticker",
+    "image": "assets/stickers/characters/ross/01-2-2-inch-ross-sticker-mockup.webp",
     "specs": [
       {
         "label": "Material",
@@ -191,6 +401,27 @@
     ]
   },
   {
+    "id": "stk-featured-cfa",
+    "title": "CFA",
+    "name": "CFA Sticker",
+    "price": 29,
+    "pack": "Featured",
+    "description": "Die-cut waterproof matte vinyl sticker.",
+    "badge": "",
+    "category": "sticker",
+    "image": "assets/stickers/featured/cfa/01-cfa.webp",
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "Featured"
+      }
+    ]
+  },
+  {
     "id": "stk-featured-fuckterus",
     "title": "Fuckterus",
     "name": "Fuckterus Sticker",
@@ -200,6 +431,27 @@
     "badge": "",
     "category": "sticker",
     "image": "assets/stickers/featured/fuckterus/01-02.webp",
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "Featured"
+      }
+    ]
+  },
+  {
+    "id": "stk-featured-glorious-purpose",
+    "title": "Glorious Purpose",
+    "name": "Glorious Purpose Sticker",
+    "price": 29,
+    "pack": "Featured",
+    "description": "Die-cut waterproof matte vinyl sticker.",
+    "badge": "",
+    "category": "sticker",
+    "image": "assets/stickers/featured/glorious-purpose/01-file-00000000bef882119ff0975aa3beaa12.webp",
     "specs": [
       {
         "label": "Material",
@@ -242,6 +494,27 @@
     "badge": "",
     "category": "sticker",
     "image": "assets/stickers/featured/na-i-m-good/01-08.webp",
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "Featured"
+      }
+    ]
+  },
+  {
+    "id": "stk-featured-no-internet",
+    "title": "No Internet",
+    "name": "No Internet Sticker",
+    "price": 29,
+    "pack": "Featured",
+    "description": "Die-cut waterproof matte vinyl sticker.",
+    "badge": "",
+    "category": "sticker",
+    "image": "assets/stickers/featured/no-internet/01-file-00000000fb3c8211a562963190bf0304.webp",
     "specs": [
       {
         "label": "Material",
@@ -317,6 +590,69 @@
     ]
   },
   {
+    "id": "stk-girlie-pop-cute-but-psycho",
+    "title": "Cute but Psycho",
+    "name": "Cute but Psycho Sticker",
+    "price": 29,
+    "pack": "Girlie Pop",
+    "description": "Die-cut waterproof matte vinyl sticker.",
+    "badge": "",
+    "category": "sticker",
+    "image": "assets/stickers/girlie-pop/cute-but-psycho/01-cute-but-psyco.webp",
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "Girlie Pop"
+      }
+    ]
+  },
+  {
+    "id": "stk-girlie-pop-diva",
+    "title": "Diva",
+    "name": "Diva Sticker",
+    "price": 29,
+    "pack": "Girlie Pop",
+    "description": "Die-cut waterproof matte vinyl sticker.",
+    "badge": "",
+    "category": "sticker",
+    "image": "assets/stickers/girlie-pop/diva/01-dial-separated.webp",
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "Girlie Pop"
+      }
+    ]
+  },
+  {
+    "id": "stk-girlie-pop-kaleshi-aurat",
+    "title": "Kaleshi Aurat",
+    "name": "Kaleshi Aurat Sticker",
+    "price": 29,
+    "pack": "Girlie Pop",
+    "description": "Die-cut waterproof matte vinyl sticker.",
+    "badge": "",
+    "category": "sticker",
+    "image": "assets/stickers/girlie-pop/kaleshi-aurat/01-file-00000000ee1082119381f31f7d15f890.webp",
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "Girlie Pop"
+      }
+    ]
+  },
+  {
     "id": "stk-girlie-pop-star",
     "title": "Star",
     "name": "Star Sticker",
@@ -336,6 +672,153 @@
         "value": "Girlie Pop"
       }
     ]
+  },
+  {
+    "id": "stk-music-arijit-singh",
+    "title": "Arijit Singh",
+    "name": "Arijit Singh Sticker",
+    "price": 29,
+    "pack": "Music",
+    "description": "Die-cut waterproof matte vinyl sticker.",
+    "badge": "",
+    "category": "sticker",
+    "image": "assets/stickers/music/arijit-singh/01-arijit-singh.webp",
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "Music"
+      }
+    ]
+  },
+  {
+    "id": "stk-music-closer",
+    "title": "Closer",
+    "name": "Closer Sticker",
+    "price": 29,
+    "pack": "Music",
+    "description": "Die-cut waterproof matte vinyl sticker.",
+    "badge": "",
+    "category": "sticker",
+    "image": "assets/stickers/music/closer/01-closer.webp",
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "Music"
+      }
+    ]
+  },
+  {
+    "id": "stk-music-creep",
+    "title": "Creep",
+    "name": "Creep Sticker",
+    "price": 29,
+    "pack": "Music",
+    "description": "Die-cut waterproof matte vinyl sticker.",
+    "badge": "",
+    "category": "sticker",
+    "image": "assets/stickers/music/creep/01-1e57f4ff-3cb5-4082-a0b2-a0b6b48e3ad3.webp",
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "Music"
+      }
+    ]
+  },
+  {
+    "id": "stk-superheroes-batman",
+    "title": "Batman",
+    "name": "Batman Sticker",
+    "price": 29,
+    "pack": "Superheroes",
+    "description": "Die-cut waterproof matte vinyl sticker.",
+    "badge": "",
+    "category": "sticker",
+    "image": "assets/stickers/superheroes/batman/01-4e03fa7f-802c-4b0f-a078-6ae5509e9321.webp",
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "Superheroes"
+      }
+    ]
+  },
+  {
+    "id": "stk-superheroes-deadpool",
+    "title": "Deadpool",
+    "name": "Deadpool Sticker",
+    "price": 29,
+    "pack": "Superheroes",
+    "description": "Die-cut waterproof matte vinyl sticker.",
+    "badge": "",
+    "category": "sticker",
+    "image": "assets/stickers/superheroes/deadpool/01-6b348ed66155d124dd220b082a57dcff.webp",
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "Superheroes"
+      }
+    ]
+  },
+  {
+    "id": "stk-tv-shows-movies-the-hound",
+    "title": "The Hound",
+    "name": "The Hound Sticker",
+    "price": 29,
+    "pack": "TV Shows/Movies",
+    "description": "Die-cut waterproof matte vinyl sticker.",
+    "badge": "",
+    "category": "sticker",
+    "image": "assets/stickers/tv-shows-movies/the-hound/01-file-0000000001a48211bf325d8531b932d3.webp",
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "TV Shows/Movies"
+      }
+    ]
+  },
+  {
+    "id": "stk-tv-shows-movies-win-or-die",
+    "title": "Win or Die",
+    "name": "Win or Die Sticker",
+    "price": 29,
+    "pack": "TV Shows/Movies",
+    "description": "Die-cut waterproof matte vinyl sticker.",
+    "badge": "",
+    "category": "sticker",
+    "image": "assets/stickers/tv-shows-movies/win-or-die/01-file-00000000c71082119bf74493d05d2210.webp",
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "TV Shows/Movies"
+      }
+    ]
   }
 ];
 
@@ -351,7 +834,7 @@
   "stickerIds": [],
   "badge": "CUSTOM",
   "category": "sticker-pack",
-  "image": "assets/stickers/brands/fedup/01-8.webp",
+  "image": "assets/stickers/anime/daaaaamn/01-daaaaaamn-sticker-laptop-mockup.webp",
   "specs": [
     {
       "label": "Contents",
@@ -366,7 +849,7 @@
 
   window.HickeyStickers = {
     items: STICKERS,
-    packs: ["All", "Brands", "Cartoons", "Characters", "Featured", "Girlie Pop"],
+    packs: ["All", "Anime", "Brands", "Cartoons", "Characters", "Featured", "Girlie Pop", "Music", "Superheroes", "TV Shows/Movies"],
     featuredPacks: FEATURED_PACKS,
     customPack: CUSTOM_PACK,
     customPackSize: 5
