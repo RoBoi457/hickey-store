@@ -162,12 +162,60 @@ def download_drive_folder(url_or_id: str, dest: Path) -> Path:
     return dest
 
 
+def pad_to_square_seamless(img: Image.Image) -> Image.Image:
+    """Pad non-square images to 1:1 by extending edge strips seamlessly without cropping."""
+    w, h = img.size
+    side = max(w, h)
+    if side == 0 or abs(w - h) / side <= 0.02:
+        return img
+
+    # If image has transparent corners, pad with full transparency
+    if img.mode == "RGBA":
+        alpha = img.getchannel("A")
+        corners = [
+            alpha.getpixel((0, 0)),
+            alpha.getpixel((w - 1, 0)),
+            alpha.getpixel((0, h - 1)),
+            alpha.getpixel((w - 1, h - 1)),
+        ]
+        if max(corners) < 16:
+            canvas = Image.new("RGBA", (side, side), (0, 0, 0, 0))
+            canvas.paste(img, ((side - w) // 2, (side - h) // 2))
+            return canvas
+
+    canvas = Image.new(img.mode, (side, side))
+    if w > h:
+        top_pad = (side - h) // 2
+        bottom_pad = side - h - top_pad
+        strip_h = min(2, h)
+        if top_pad > 0:
+            top_strip = img.crop((0, 0, w, strip_h)).resize((w, top_pad), Image.Resampling.BILINEAR)
+            canvas.paste(top_strip, (0, 0))
+        if bottom_pad > 0:
+            bottom_strip = img.crop((0, h - strip_h, w, h)).resize((w, bottom_pad), Image.Resampling.BILINEAR)
+            canvas.paste(bottom_strip, (0, top_pad + h))
+        canvas.paste(img, (0, top_pad))
+    else:
+        left_pad = (side - w) // 2
+        right_pad = side - w - left_pad
+        strip_w = min(2, w)
+        if left_pad > 0:
+            left_strip = img.crop((0, 0, strip_w, h)).resize((left_pad, h), Image.Resampling.BILINEAR)
+            canvas.paste(left_strip, (0, 0))
+        if right_pad > 0:
+            right_strip = img.crop((w - strip_w, 0, w, h)).resize((right_pad, h), Image.Resampling.BILINEAR)
+            canvas.paste(right_strip, (left_pad + w, 0))
+        canvas.paste(img, (left_pad, 0))
+    return canvas
+
+
 def optimize_image(src: Path, dest_without_ext: Path) -> Path:
-    """Convert & resize image to lightweight WebP (preserving transparency)."""
+    """Pad non-square mockups seamlessly to 1:1 and convert to lightweight WebP."""
     with Image.open(src) as img:
         img = ImageOps.exif_transpose(img)
         if img.mode not in ("RGB", "RGBA"):
             img = img.convert("RGBA" if "A" in img.getbands() else "RGB")
+        img = pad_to_square_seamless(img)
         if max(img.size) > MAX_EDGE_PX:
             img.thumbnail((MAX_EDGE_PX, MAX_EDGE_PX), Image.Resampling.LANCZOS)
         out_path = dest_without_ext.with_suffix(".webp")
