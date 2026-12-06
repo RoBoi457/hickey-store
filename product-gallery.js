@@ -24,9 +24,33 @@ window.HICKEY_GALLERIES = {
       "label": "Sticker"
     }
   ],
+  "stk-brands-bad-bull": [
+    {
+      "src": "assets/stickers/brands/bad-bull/01-hickey-laptop-sticker-inward-3.webp",
+      "label": "Sticker"
+    }
+  ],
   "stk-brands-fedup": [
     {
       "src": "assets/stickers/brands/fedup/01-8.webp",
+      "label": "Sticker"
+    }
+  ],
+  "stk-brands-github": [
+    {
+      "src": "assets/stickers/brands/github/01-hickey-laptop-sticker-inward-4.webp",
+      "label": "Sticker"
+    }
+  ],
+  "stk-brands-locked-in": [
+    {
+      "src": "assets/stickers/brands/locked-in/01-file-0000000015b48211add16004894f93d1.webp",
+      "label": "Sticker"
+    }
+  ],
+  "stk-brands-plsstop": [
+    {
+      "src": "assets/stickers/brands/plsstop/01-file-0000000019288211b44ca42cde76191d.webp",
       "label": "Sticker"
     }
   ],
@@ -48,15 +72,45 @@ window.HICKEY_GALLERIES = {
       "label": "Sticker"
     }
   ],
+  "stk-cartoons-doraemon": [
+    {
+      "src": "assets/stickers/cartoons/doraemon/01-hickey-laptop-sticker-inward-1.webp",
+      "label": "Sticker"
+    }
+  ],
   "stk-cartoons-fix-it": [
     {
       "src": "assets/stickers/cartoons/fix-it/01-builder-sticker-laptop-mockup.webp",
       "label": "Sticker"
     }
   ],
+  "stk-cartoons-fuck": [
+    {
+      "src": "assets/stickers/cartoons/fuck/01-hickey-laptop-sticker-inward-2.webp",
+      "label": "Sticker"
+    }
+  ],
+  "stk-cartoons-mitsy": [
+    {
+      "src": "assets/stickers/cartoons/mitsy/01-hickey-laptop-sticker-inward-6.webp",
+      "label": "Sticker"
+    }
+  ],
+  "stk-cartoons-monkey": [
+    {
+      "src": "assets/stickers/cartoons/monkey/01-file-00000000456c8208971d9be85f481063.webp",
+      "label": "Sticker"
+    }
+  ],
   "stk-cartoons-motu": [
     {
       "src": "assets/stickers/cartoons/motu/01-2-inch-cartoon-mustache-sticker-mockup.webp",
+      "label": "Sticker"
+    }
+  ],
+  "stk-cartoons-nanny": [
+    {
+      "src": "assets/stickers/cartoons/nanny/01-hickey-laptop-sticker-inward-5.webp",
       "label": "Sticker"
     }
   ],
@@ -94,6 +148,12 @@ window.HICKEY_GALLERIES = {
       "label": "Sticker"
     }
   ],
+  "stk-cartoons-unproducktive": [
+    {
+      "src": "assets/stickers/cartoons/unproducktive/01-file-0000000065108211a83c4eac909ca986.webp",
+      "label": "Sticker"
+    }
+  ],
   "stk-characters-dr-house": [
     {
       "src": "assets/stickers/characters/dr-house/01-bearded-portrait-sticker-laptop-mockup.webp",
@@ -103,6 +163,12 @@ window.HICKEY_GALLERIES = {
   "stk-characters-ross": [
     {
       "src": "assets/stickers/characters/ross/01-2-2-inch-ross-sticker-mockup.webp",
+      "label": "Sticker"
+    }
+  ],
+  "stk-characters-tyler-durden": [
+    {
+      "src": "assets/stickers/characters/tyler-durden/01-gritty-portrait-sticker-laptop-mockup.webp",
       "label": "Sticker"
     }
   ],
@@ -120,17 +186,15 @@ window.HICKEY_GALLERIES = {
     {
       "src": "assets/stickers/featured/avoid-injury/01-06.webp",
       "label": "Sticker"
+    },
+    {
+      "src": "assets/stickers/featured/avoid-injury/02-file-00000000915c8211b2bd705c6e243374-1.webp",
+      "label": "On a product"
     }
   ],
   "stk-featured-cfa": [
     {
       "src": "assets/stickers/featured/cfa/01-cfa.webp",
-      "label": "Sticker"
-    }
-  ],
-  "stk-featured-fuckterus": [
-    {
-      "src": "assets/stickers/featured/fuckterus/01-02.webp",
       "label": "Sticker"
     }
   ],
@@ -144,6 +208,10 @@ window.HICKEY_GALLERIES = {
     {
       "src": "assets/stickers/featured/i-saw-that/01-09.webp",
       "label": "Sticker"
+    },
+    {
+      "src": "assets/stickers/featured/i-saw-that/02-i-saw-that.webp",
+      "label": "On a product"
     }
   ],
   "stk-featured-na-i-m-good": [
@@ -192,9 +260,21 @@ window.HICKEY_GALLERIES = {
       "label": "Sticker"
     }
   ],
+  "stk-girlie-pop-fuckterus": [
+    {
+      "src": "assets/stickers/girlie-pop/fuckterus/01-02.webp",
+      "label": "Sticker"
+    }
+  ],
   "stk-girlie-pop-kaleshi-aurat": [
     {
       "src": "assets/stickers/girlie-pop/kaleshi-aurat/01-file-00000000ee1082119381f31f7d15f890.webp",
+      "label": "Sticker"
+    }
+  ],
+  "stk-girlie-pop-main-character": [
+    {
+      "src": "assets/stickers/girlie-pop/main-character/01-file-0000000052748211b8a0710fc064ad01.webp",
       "label": "Sticker"
     }
   ],
@@ -222,6 +302,12 @@ window.HICKEY_GALLERIES = {
       "label": "Sticker"
     }
   ],
+  "stk-music-husn": [
+    {
+      "src": "assets/stickers/music/husn/01-husn.webp",
+      "label": "Sticker"
+    }
+  ],
   "stk-superheroes-batman": [
     {
       "src": "assets/stickers/superheroes/batman/01-4e03fa7f-802c-4b0f-a078-6ae5509e9321.webp",
@@ -234,9 +320,39 @@ window.HICKEY_GALLERIES = {
       "label": "Sticker"
     }
   ],
+  "stk-tv-shows-movies-feminist": [
+    {
+      "src": "assets/stickers/tv-shows-movies/feminist/01-file-000000008e008211b9a3694b7b7379dd.webp",
+      "label": "Sticker"
+    }
+  ],
+  "stk-tv-shows-movies-i-wish-i-could": [
+    {
+      "src": "assets/stickers/tv-shows-movies/i-wish-i-could/01-file-000000007ff0821184be5e9531e0bff6.webp",
+      "label": "Sticker"
+    }
+  ],
+  "stk-tv-shows-movies-jon-snow": [
+    {
+      "src": "assets/stickers/tv-shows-movies/jon-snow/01-file-000000007cd4821189e9d5fe5214fed0.webp",
+      "label": "Sticker"
+    }
+  ],
+  "stk-tv-shows-movies-stronghold": [
+    {
+      "src": "assets/stickers/tv-shows-movies/stronghold/01-file-000000006a948211a5efcec051485f77.webp",
+      "label": "Sticker"
+    }
+  ],
   "stk-tv-shows-movies-the-hound": [
     {
       "src": "assets/stickers/tv-shows-movies/the-hound/01-file-0000000001a48211bf325d8531b932d3.webp",
+      "label": "Sticker"
+    }
+  ],
+  "stk-tv-shows-movies-valar-morghulis": [
+    {
+      "src": "assets/stickers/tv-shows-movies/valar-morghulis/01-file-0000000092ec821192473daa7d446860.webp",
       "label": "Sticker"
     }
   ],

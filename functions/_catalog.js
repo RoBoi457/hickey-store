@@ -37,8 +37,28 @@ export const STICKER_ENTRIES = [
     29
   ],
   [
+    "stk-brands-bad-bull",
+    "Bad Bull",
+    29
+  ],
+  [
     "stk-brands-fedup",
     "FedUp",
+    29
+  ],
+  [
+    "stk-brands-github",
+    "GitHub",
+    29
+  ],
+  [
+    "stk-brands-locked-in",
+    "Locked In",
+    29
+  ],
+  [
+    "stk-brands-plsstop",
+    "plsstop",
     29
   ],
   [
@@ -57,13 +77,38 @@ export const STICKER_ENTRIES = [
     29
   ],
   [
+    "stk-cartoons-doraemon",
+    "Doraemon",
+    29
+  ],
+  [
     "stk-cartoons-fix-it",
     "Fix it?",
     29
   ],
   [
+    "stk-cartoons-fuck",
+    "Fuck",
+    29
+  ],
+  [
+    "stk-cartoons-mitsy",
+    "Mitsy",
+    29
+  ],
+  [
+    "stk-cartoons-monkey",
+    "Monkey",
+    29
+  ],
+  [
     "stk-cartoons-motu",
     "Motu",
+    29
+  ],
+  [
+    "stk-cartoons-nanny",
+    "Nanny",
     29
   ],
   [
@@ -92,6 +137,11 @@ export const STICKER_ENTRIES = [
     29
   ],
   [
+    "stk-cartoons-unproducktive",
+    "Unproducktive",
+    29
+  ],
+  [
     "stk-characters-dr-house",
     "Dr. House",
     29
@@ -99,6 +149,11 @@ export const STICKER_ENTRIES = [
   [
     "stk-characters-ross",
     "Ross",
+    29
+  ],
+  [
+    "stk-characters-tyler-durden",
+    "Tyler Durden",
     29
   ],
   [
@@ -114,11 +169,6 @@ export const STICKER_ENTRIES = [
   [
     "stk-featured-cfa",
     "CFA",
-    29
-  ],
-  [
-    "stk-featured-fuckterus",
-    "Fuckterus",
     29
   ],
   [
@@ -167,8 +217,18 @@ export const STICKER_ENTRIES = [
     29
   ],
   [
+    "stk-girlie-pop-fuckterus",
+    "Fuckterus",
+    29
+  ],
+  [
     "stk-girlie-pop-kaleshi-aurat",
     "Kaleshi Aurat",
+    29
+  ],
+  [
+    "stk-girlie-pop-main-character",
+    "Main Character",
     29
   ],
   [
@@ -192,6 +252,11 @@ export const STICKER_ENTRIES = [
     29
   ],
   [
+    "stk-music-husn",
+    "Husn",
+    29
+  ],
+  [
     "stk-superheroes-batman",
     "Batman",
     29
@@ -202,8 +267,33 @@ export const STICKER_ENTRIES = [
     29
   ],
   [
+    "stk-tv-shows-movies-feminist",
+    "Feminist",
+    29
+  ],
+  [
+    "stk-tv-shows-movies-i-wish-i-could",
+    "I wish I could",
+    29
+  ],
+  [
+    "stk-tv-shows-movies-jon-snow",
+    "Jon Snow",
+    29
+  ],
+  [
+    "stk-tv-shows-movies-stronghold",
+    "Stronghold",
+    29
+  ],
+  [
     "stk-tv-shows-movies-the-hound",
     "The Hound",
+    29
+  ],
+  [
+    "stk-tv-shows-movies-valar-morghulis",
+    "Valar Morghulis",
     29
   ],
   [
