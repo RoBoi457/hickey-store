@@ -729,7 +729,7 @@ function openProductPreview(card) {
   const sizeEl = document.getElementById("preview-spec-size");
   const matEl = document.getElementById("preview-spec-material");
   const noteEl = document.getElementById("preview-note");
-  if (sizeEl) sizeEl.textContent = isSticker ? "3 × 3 in (Die-Cut)" : (isPack ? CUSTOM_PACK_SIZE + " die-cut stickers" : "2.25cm radius");
+  if (sizeEl) sizeEl.textContent = isSticker ? "2 × 2 in (Die-Cut)" : (isPack ? CUSTOM_PACK_SIZE + " die-cut stickers" : "2.25cm radius");
   if (matEl) matEl.textContent = isSticker ? (product.badge === "Holo" ? "Holographic Vinyl" : "Waterproof Matte Vinyl") : (isPack ? "Waterproof Matte Vinyl" : "Acrylic");
   if (noteEl) {
     noteEl.textContent = isSticker
