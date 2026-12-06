@@ -10,7 +10,7 @@
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/anime/daaaaamn/01-daaaaaamn-sticker-laptop-mockup.webp",
+    "image": "assets/stickers/anime/daaaaamn/01-12.webp",
     "specs": [
       {
         "label": "Material",
@@ -149,6 +149,48 @@
     ]
   },
   {
+    "id": "stk-brands-godgpt",
+    "title": "GodGPT",
+    "name": "GodGPT Sticker",
+    "price": 29,
+    "pack": "Brands",
+    "description": "Die-cut waterproof matte vinyl sticker.",
+    "badge": "",
+    "category": "sticker",
+    "image": "assets/stickers/brands/godgpt/01-2026-12-06-223602.webp",
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "Brands"
+      }
+    ]
+  },
+  {
+    "id": "stk-brands-just-putitin",
+    "title": "Just Putitin",
+    "name": "Just Putitin Sticker",
+    "price": 29,
+    "pack": "Brands",
+    "description": "Die-cut waterproof matte vinyl sticker.",
+    "badge": "",
+    "category": "sticker",
+    "image": "assets/stickers/brands/just-putitin/01-2026-12-06-223647.webp",
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "Brands"
+      }
+    ]
+  },
+  {
     "id": "stk-brands-locked-in",
     "title": "Locked In",
     "name": "Locked In Sticker",
@@ -220,7 +262,7 @@
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/cartoons/charizard/01-charizard-sticker-laptop-mockup.webp",
+    "image": "assets/stickers/cartoons/charizard/01-2026-12-06-223721.webp",
     "specs": [
       {
         "label": "Material",
@@ -367,7 +409,7 @@
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/cartoons/motu/01-2-inch-cartoon-mustache-sticker-mockup.webp",
+    "image": "assets/stickers/cartoons/motu/01-1.webp",
     "specs": [
       {
         "label": "Material",
@@ -493,7 +535,7 @@
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/cartoons/sleeping-bear/01-02-sleeping-bear.webp",
+    "image": "assets/stickers/cartoons/sleeping-bear/01-2026-12-06-223337.webp",
     "specs": [
       {
         "label": "Material",
@@ -577,7 +619,7 @@
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/characters/tyler-durden/01-gritty-portrait-sticker-laptop-mockup.webp",
+    "image": "assets/stickers/characters/tyler-durden/01-1.webp",
     "specs": [
       {
         "label": "Material",
@@ -598,7 +640,7 @@
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/featured/aukat-me-raha-kar/01-01.webp",
+    "image": "assets/stickers/featured/aukat-me-raha-kar/01-2026-12-06-223321.webp",
     "specs": [
       {
         "label": "Material",
@@ -640,7 +682,7 @@
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/featured/cfa/01-cfa.webp",
+    "image": "assets/stickers/featured/cfa/01-2026-12-06-224123.webp",
     "specs": [
       {
         "label": "Material",
@@ -703,7 +745,7 @@
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/featured/na-i-m-good/01-08.webp",
+    "image": "assets/stickers/featured/na-i-m-good/01-2026-12-06-223513.webp",
     "specs": [
       {
         "label": "Material",
@@ -737,6 +779,27 @@
     ]
   },
   {
+    "id": "stk-featured-syllabus-ho-gaya",
+    "title": "Syllabus Ho Gaya?",
+    "name": "Syllabus Ho Gaya? Sticker",
+    "price": 29,
+    "pack": "Featured",
+    "description": "Die-cut waterproof matte vinyl sticker.",
+    "badge": "",
+    "category": "sticker",
+    "image": "assets/stickers/featured/syllabus-ho-gaya/01-2026-12-06-223535.webp",
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "Featured"
+      }
+    ]
+  },
+  {
     "id": "stk-featured-weirdly-free",
     "title": "Weirdly Free",
     "name": "Weirdly Free Sticker",
@@ -745,7 +808,7 @@
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/featured/weirdly-free/01-07.webp",
+    "image": "assets/stickers/featured/weirdly-free/01-2026-12-06-223503.webp",
     "specs": [
       {
         "label": "Material",
@@ -766,28 +829,7 @@
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/girlie-pop/bow/01-04.webp",
-    "specs": [
-      {
-        "label": "Material",
-        "value": "Waterproof matte vinyl"
-      },
-      {
-        "label": "Category",
-        "value": "Girlie Pop"
-      }
-    ]
-  },
-  {
-    "id": "stk-girlie-pop-butterfly",
-    "title": "Butterfly",
-    "name": "Butterfly Sticker",
-    "price": 29,
-    "pack": "Girlie Pop",
-    "description": "Die-cut waterproof matte vinyl sticker.",
-    "badge": "",
-    "category": "sticker",
-    "image": "assets/stickers/girlie-pop/butterfly/01-03.webp",
+    "image": "assets/stickers/girlie-pop/bow/01-1.webp",
     "specs": [
       {
         "label": "Material",
@@ -842,27 +884,6 @@
     ]
   },
   {
-    "id": "stk-girlie-pop-fuckterus",
-    "title": "Fuckterus",
-    "name": "Fuckterus Sticker",
-    "price": 29,
-    "pack": "Girlie Pop",
-    "description": "Die-cut waterproof matte vinyl sticker.",
-    "badge": "",
-    "category": "sticker",
-    "image": "assets/stickers/girlie-pop/fuckterus/01-02.webp",
-    "specs": [
-      {
-        "label": "Material",
-        "value": "Waterproof matte vinyl"
-      },
-      {
-        "label": "Category",
-        "value": "Girlie Pop"
-      }
-    ]
-  },
-  {
     "id": "stk-girlie-pop-kaleshi-aurat",
     "title": "Kaleshi Aurat",
     "name": "Kaleshi Aurat Sticker",
@@ -893,27 +914,6 @@
     "badge": "",
     "category": "sticker",
     "image": "assets/stickers/girlie-pop/main-character/01-file-0000000052748211b8a0710fc064ad01.webp",
-    "specs": [
-      {
-        "label": "Material",
-        "value": "Waterproof matte vinyl"
-      },
-      {
-        "label": "Category",
-        "value": "Girlie Pop"
-      }
-    ]
-  },
-  {
-    "id": "stk-girlie-pop-star",
-    "title": "Star",
-    "name": "Star Sticker",
-    "price": 29,
-    "pack": "Girlie Pop",
-    "description": "Die-cut waterproof matte vinyl sticker.",
-    "badge": "",
-    "category": "sticker",
-    "image": "assets/stickers/girlie-pop/star/01-05.webp",
     "specs": [
       {
         "label": "Material",
@@ -1019,27 +1019,6 @@
     "badge": "",
     "category": "sticker",
     "image": "assets/stickers/superheroes/batman/01-4e03fa7f-802c-4b0f-a078-6ae5509e9321.webp",
-    "specs": [
-      {
-        "label": "Material",
-        "value": "Waterproof matte vinyl"
-      },
-      {
-        "label": "Category",
-        "value": "Superheroes"
-      }
-    ]
-  },
-  {
-    "id": "stk-superheroes-deadpool",
-    "title": "Deadpool",
-    "name": "Deadpool Sticker",
-    "price": 29,
-    "pack": "Superheroes",
-    "description": "Die-cut waterproof matte vinyl sticker.",
-    "badge": "",
-    "category": "sticker",
-    "image": "assets/stickers/superheroes/deadpool/01-6b348ed66155d124dd220b082a57dcff.webp",
     "specs": [
       {
         "label": "Material",
@@ -1212,7 +1191,7 @@
   "stickerIds": [],
   "badge": "CUSTOM",
   "category": "sticker-pack",
-  "image": "assets/stickers/anime/daaaaamn/01-daaaaaamn-sticker-laptop-mockup.webp",
+  "image": "assets/stickers/anime/daaaaamn/01-12.webp",
   "specs": [
     {
       "label": "Contents",

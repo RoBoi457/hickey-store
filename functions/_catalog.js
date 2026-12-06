@@ -52,6 +52,16 @@ export const STICKER_ENTRIES = [
     29
   ],
   [
+    "stk-brands-godgpt",
+    "GodGPT",
+    29
+  ],
+  [
+    "stk-brands-just-putitin",
+    "Just Putitin",
+    29
+  ],
+  [
     "stk-brands-locked-in",
     "Locked In",
     29
@@ -192,6 +202,11 @@ export const STICKER_ENTRIES = [
     29
   ],
   [
+    "stk-featured-syllabus-ho-gaya",
+    "Syllabus Ho Gaya?",
+    29
+  ],
+  [
     "stk-featured-weirdly-free",
     "Weirdly Free",
     29
@@ -199,11 +214,6 @@ export const STICKER_ENTRIES = [
   [
     "stk-girlie-pop-bow",
     "Bow",
-    29
-  ],
-  [
-    "stk-girlie-pop-butterfly",
-    "Butterfly",
     29
   ],
   [
@@ -217,11 +227,6 @@ export const STICKER_ENTRIES = [
     29
   ],
   [
-    "stk-girlie-pop-fuckterus",
-    "Fuckterus",
-    29
-  ],
-  [
     "stk-girlie-pop-kaleshi-aurat",
     "Kaleshi Aurat",
     29
@@ -229,11 +234,6 @@ export const STICKER_ENTRIES = [
   [
     "stk-girlie-pop-main-character",
     "Main Character",
-    29
-  ],
-  [
-    "stk-girlie-pop-star",
-    "Star",
     29
   ],
   [
@@ -259,11 +259,6 @@ export const STICKER_ENTRIES = [
   [
     "stk-superheroes-batman",
     "Batman",
-    29
-  ],
-  [
-    "stk-superheroes-deadpool",
-    "Deadpool",
     29
   ],
   [

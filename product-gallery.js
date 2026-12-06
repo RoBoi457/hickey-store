@@ -2,8 +2,12 @@
 window.HICKEY_GALLERIES = {
   "stk-anime-daaaaamn": [
     {
-      "src": "assets/stickers/anime/daaaaamn/01-daaaaaamn-sticker-laptop-mockup.webp",
+      "src": "assets/stickers/anime/daaaaamn/01-12.webp",
       "label": "Sticker"
+    },
+    {
+      "src": "assets/stickers/anime/daaaaamn/02-daaaaaamn-sticker-laptop-mockup.webp",
+      "label": "On a product"
     }
   ],
   "stk-anime-naruto": [
@@ -42,6 +46,18 @@ window.HICKEY_GALLERIES = {
       "label": "Sticker"
     }
   ],
+  "stk-brands-godgpt": [
+    {
+      "src": "assets/stickers/brands/godgpt/01-2026-12-06-223602.webp",
+      "label": "Sticker"
+    }
+  ],
+  "stk-brands-just-putitin": [
+    {
+      "src": "assets/stickers/brands/just-putitin/01-2026-12-06-223647.webp",
+      "label": "Sticker"
+    }
+  ],
   "stk-brands-locked-in": [
     {
       "src": "assets/stickers/brands/locked-in/01-file-0000000015b48211add16004894f93d1.webp",
@@ -62,8 +78,12 @@ window.HICKEY_GALLERIES = {
   ],
   "stk-cartoons-charizard": [
     {
-      "src": "assets/stickers/cartoons/charizard/01-charizard-sticker-laptop-mockup.webp",
+      "src": "assets/stickers/cartoons/charizard/01-2026-12-06-223721.webp",
       "label": "Sticker"
+    },
+    {
+      "src": "assets/stickers/cartoons/charizard/02-charizard-sticker-laptop-mockup.webp",
+      "label": "On a product"
     }
   ],
   "stk-cartoons-crychuu": [
@@ -104,8 +124,12 @@ window.HICKEY_GALLERIES = {
   ],
   "stk-cartoons-motu": [
     {
-      "src": "assets/stickers/cartoons/motu/01-2-inch-cartoon-mustache-sticker-mockup.webp",
+      "src": "assets/stickers/cartoons/motu/01-1.webp",
       "label": "Sticker"
+    },
+    {
+      "src": "assets/stickers/cartoons/motu/02-2-inch-cartoon-mustache-sticker-mockup.webp",
+      "label": "On a product"
     }
   ],
   "stk-cartoons-nanny": [
@@ -144,7 +168,7 @@ window.HICKEY_GALLERIES = {
   ],
   "stk-cartoons-sleeping-bear": [
     {
-      "src": "assets/stickers/cartoons/sleeping-bear/01-02-sleeping-bear.webp",
+      "src": "assets/stickers/cartoons/sleeping-bear/01-2026-12-06-223337.webp",
       "label": "Sticker"
     }
   ],
@@ -168,13 +192,17 @@ window.HICKEY_GALLERIES = {
   ],
   "stk-characters-tyler-durden": [
     {
-      "src": "assets/stickers/characters/tyler-durden/01-gritty-portrait-sticker-laptop-mockup.webp",
+      "src": "assets/stickers/characters/tyler-durden/01-1.webp",
       "label": "Sticker"
+    },
+    {
+      "src": "assets/stickers/characters/tyler-durden/02-gritty-portrait-sticker-laptop-mockup.webp",
+      "label": "On a product"
     }
   ],
   "stk-featured-aukat-me-raha-kar": [
     {
-      "src": "assets/stickers/featured/aukat-me-raha-kar/01-01.webp",
+      "src": "assets/stickers/featured/aukat-me-raha-kar/01-2026-12-06-223321.webp",
       "label": "Sticker"
     },
     {
@@ -194,8 +222,12 @@ window.HICKEY_GALLERIES = {
   ],
   "stk-featured-cfa": [
     {
-      "src": "assets/stickers/featured/cfa/01-cfa.webp",
+      "src": "assets/stickers/featured/cfa/01-2026-12-06-224123.webp",
       "label": "Sticker"
+    },
+    {
+      "src": "assets/stickers/featured/cfa/02-cfa.webp",
+      "label": "On a product"
     }
   ],
   "stk-featured-glorious-purpose": [
@@ -216,7 +248,7 @@ window.HICKEY_GALLERIES = {
   ],
   "stk-featured-na-i-m-good": [
     {
-      "src": "assets/stickers/featured/na-i-m-good/01-08.webp",
+      "src": "assets/stickers/featured/na-i-m-good/01-2026-12-06-223513.webp",
       "label": "Sticker"
     },
     {
@@ -230,21 +262,21 @@ window.HICKEY_GALLERIES = {
       "label": "Sticker"
     }
   ],
+  "stk-featured-syllabus-ho-gaya": [
+    {
+      "src": "assets/stickers/featured/syllabus-ho-gaya/01-2026-12-06-223535.webp",
+      "label": "Sticker"
+    }
+  ],
   "stk-featured-weirdly-free": [
     {
-      "src": "assets/stickers/featured/weirdly-free/01-07.webp",
+      "src": "assets/stickers/featured/weirdly-free/01-2026-12-06-223503.webp",
       "label": "Sticker"
     }
   ],
   "stk-girlie-pop-bow": [
     {
-      "src": "assets/stickers/girlie-pop/bow/01-04.webp",
-      "label": "Sticker"
-    }
-  ],
-  "stk-girlie-pop-butterfly": [
-    {
-      "src": "assets/stickers/girlie-pop/butterfly/01-03.webp",
+      "src": "assets/stickers/girlie-pop/bow/01-1.webp",
       "label": "Sticker"
     }
   ],
@@ -260,12 +292,6 @@ window.HICKEY_GALLERIES = {
       "label": "Sticker"
     }
   ],
-  "stk-girlie-pop-fuckterus": [
-    {
-      "src": "assets/stickers/girlie-pop/fuckterus/01-02.webp",
-      "label": "Sticker"
-    }
-  ],
   "stk-girlie-pop-kaleshi-aurat": [
     {
       "src": "assets/stickers/girlie-pop/kaleshi-aurat/01-file-00000000ee1082119381f31f7d15f890.webp",
@@ -275,12 +301,6 @@ window.HICKEY_GALLERIES = {
   "stk-girlie-pop-main-character": [
     {
       "src": "assets/stickers/girlie-pop/main-character/01-file-0000000052748211b8a0710fc064ad01.webp",
-      "label": "Sticker"
-    }
-  ],
-  "stk-girlie-pop-star": [
-    {
-      "src": "assets/stickers/girlie-pop/star/01-05.webp",
       "label": "Sticker"
     }
   ],
@@ -311,12 +331,6 @@ window.HICKEY_GALLERIES = {
   "stk-superheroes-batman": [
     {
       "src": "assets/stickers/superheroes/batman/01-4e03fa7f-802c-4b0f-a078-6ae5509e9321.webp",
-      "label": "Sticker"
-    }
-  ],
-  "stk-superheroes-deadpool": [
-    {
-      "src": "assets/stickers/superheroes/deadpool/01-6b348ed66155d124dd220b082a57dcff.webp",
       "label": "Sticker"
     }
   ],
