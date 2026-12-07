@@ -1635,7 +1635,7 @@ html.motion-ready .faq-item.snap-tile.is-snapped {
   .sticker-card { border-radius: 20px; }
   .sticker-card::before { border-radius: 27px; inset: -6px; }
   .sticker-card::after { clip-path: inset(0 round 20px); }
-  .sticker-category-group.is-revealed .sticker-card:hover { transform: none; }
+  .sticker-category-group.is-revealed .sticker-card:hover { /* transform set by .sticker-card:hover rule */ }
   .sticker-stage { --sticker-radius: 20px; padding: 0; }
   .sticker-card .add-button { right: 8px; bottom: 8px; width: 36px; height: 36px; font-size: 20px; }
   .sticker-card .product-quantity { right: 8px; bottom: 8px; min-width: 96px; height: 36px; }
