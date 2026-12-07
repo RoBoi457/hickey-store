@@ -57,6 +57,11 @@ export const STICKER_ENTRIES = [
     29
   ],
   [
+    "stk-brands-hotmess",
+    "Hotmess",
+    29
+  ],
+  [
     "stk-brands-just-putitin",
     "Just Putitin",
     29
@@ -84,6 +89,11 @@ export const STICKER_ENTRIES = [
   [
     "stk-cartoons-3-bears",
     "3 Bears",
+    29
+  ],
+  [
+    "stk-cartoons-burger-buns",
+    "Burger Buns?",
     29
   ],
   [
@@ -147,6 +157,11 @@ export const STICKER_ENTRIES = [
     29
   ],
   [
+    "stk-cartoons-psyduck",
+    "Psyduck",
+    29
+  ],
+  [
     "stk-cartoons-robin",
     "Robin",
     29
@@ -159,6 +174,26 @@ export const STICKER_ENTRIES = [
   [
     "stk-cartoons-sleeping-bear",
     "Sleeping Bear",
+    29
+  ],
+  [
+    "stk-cartoons-sleepy-chan",
+    "Sleepy-chan",
+    29
+  ],
+  [
+    "stk-cartoons-squirtle",
+    "Squirtle",
+    29
+  ],
+  [
+    "stk-cartoons-tantrum-chan",
+    "Tantrum-Chan",
+    29
+  ],
+  [
+    "stk-cartoons-teen-titans-go",
+    "Teen Titans Go!",
     29
   ],
   [
@@ -237,6 +272,16 @@ export const STICKER_ENTRIES = [
     29
   ],
   [
+    "stk-featured-protein-sheikh",
+    "Protein Sheikh",
+    29
+  ],
+  [
+    "stk-featured-wanted",
+    "Wanted",
+    29
+  ],
+  [
     "stk-featured-weirdly-free",
     "Weirdly Free",
     29
@@ -267,6 +312,11 @@ export const STICKER_ENTRIES = [
     29
   ],
   [
+    "stk-music-ac-dc",
+    "AC DC",
+    29
+  ],
+  [
     "stk-music-arijit-singh",
     "Arijit Singh",
     29
@@ -289,6 +339,21 @@ export const STICKER_ENTRIES = [
   [
     "stk-music-night-changes",
     "Night Changes",
+    29
+  ],
+  [
+    "stk-music-pink-flyod",
+    "Pink Flyod",
+    29
+  ],
+  [
+    "stk-music-the-beetles",
+    "The Beetles",
+    29
+  ],
+  [
+    "stk-superheroes-batman",
+    "Batman",
     29
   ],
   [
