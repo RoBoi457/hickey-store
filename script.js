@@ -1109,26 +1109,29 @@ function observeStickerCategories(showcase) {
   const groups = Array.from(showcase.querySelectorAll(".sticker-category-group"));
   if (!groups.length) return;
 
-  // Immediate reveal for first group on page load (preserves original behavior)
-  requestAnimationFrame(() => {
-    requestAnimationFrame(() => groups[0]?.classList.add("is-revealed"));
-  });
+  if (!("IntersectionObserver" in window)) {
+    groups.forEach((group) => group.classList.add("is-revealed"));
+    return;
+  }
 
-  // New observer for scroll-triggered entrance animations
-  const sectionObserver = new IntersectionObserver((entries) => {
+  stickerCategoryObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
-        // Add entrance animation class when section enters viewport
-        entry.target.classList.add("st-category-visible");
-        sectionObserver.unobserve(entry.target);
+        entry.target.classList.add("is-revealed");
+        stickerCategoryObserver?.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.1, rootMargin: "0px 0px -80px 0px" });
+  }, { threshold: 0.04, rootMargin: "80px 0px -30px 0px" });
 
-  // Observe remaining groups for both is-revealed and scroll animations
-  for (let i = 1; i < groups.length; i++) {
-    sectionObserver.observe(groups[i]);
-  }
+  groups.forEach((group, idx) => {
+    if (idx === 0) {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => group.classList.add("is-revealed"));
+      });
+    } else {
+      stickerCategoryObserver.observe(group);
+    }
+  });
 }
 
 function renderStickers(options = {}) {
