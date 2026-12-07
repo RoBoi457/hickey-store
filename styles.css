@@ -1496,8 +1496,7 @@ html.motion-ready .faq-item.snap-tile.is-snapped {
   transform: translate3d(0, 28px, 0) scale(.955);
   will-change: transform, opacity;
   transition:
-    transform .58s cubic-bezier(.16, 1, .3, 1) calc(var(--card-i, 0) * 26ms),
-    opacity .44s ease-out calc(var(--card-i, 0) * 26ms),
+    transform .3s cubic-bezier(.16, 1, .3, 1),
     box-shadow .28s ease,
     border-color .28s ease;
 }
@@ -1512,8 +1511,13 @@ html.motion-ready .faq-item.snap-tile.is-snapped {
   transform: translate3d(0, 0, 0) scale(1);
 }
 .sticker-category-group.is-revealed .sticker-card:hover {
-  transition-delay: 0ms;
-  transform: translate3d(0, -6px, 0) scale(1.015);
+  transition: transform .16s cubic-bezier(.2,.8,.3,1), box-shadow .28s ease, border-color .28s ease;
+  transform:
+    perspective(900px)
+    translate3d(0, -7px, 0)
+    rotateX(calc(var(--tilt-y, 0) * -3.4deg))
+    rotateY(calc(var(--tilt-x, 0) * 4.2deg))
+    scale(1.02);
   border-color: rgba(255,255,255,.96);
   box-shadow: 0 24px 52px rgba(32,50,88,.13), inset 0 1.5px 0 rgba(255,255,255,1);
 }
@@ -1545,18 +1549,32 @@ html.motion-ready .faq-item.snap-tile.is-snapped {
   content: "";
   border-radius: inherit;
   background:
+    linear-gradient(115deg, transparent 40%, rgba(255,255,255,.62) 47%, rgba(255,255,255,.16) 53%, transparent 60%),
     linear-gradient(180deg, rgba(255,255,255,.16) 0%, transparent 13%, transparent 84%, rgba(18,26,43,.10) 100%),
     linear-gradient(90deg, rgba(255,255,255,.10) 0%, transparent 9%, transparent 91%, rgba(18,26,43,.07) 100%);
+  background-size: 260% 100%, auto, auto;
+  background-position: 0% 0, 0 0, 0 0;
   box-shadow:
     inset 0 0 0 1px rgba(255,255,255,.42),
     inset 0 0 24px rgba(18,26,43,.16),
     inset 0 0 56px rgba(18,26,43,.09);
 }
-.sticker-stage img { position: relative; z-index: 1; border-radius: inherit; object-fit: contain; filter: drop-shadow(0 8px 16px rgba(18,26,43,.11)); }
+.sticker-stage img { position: relative; z-index: 1; border-radius: inherit; object-fit: contain; filter: drop-shadow(0 8px 16px rgba(18,26,43,.11)); transition: transform .78s cubic-bezier(.16,1,.3,1); will-change: transform; }
 .sticker-card .sticker-badge,
 .sticker-card .add-button,
 .sticker-card .product-quantity { z-index: 4; }
 .sticker-card .add-button { right: 12px; bottom: 12px; width: 40px; height: 40px; font-size: 22px; }
+.sticker-card .add-button::after {
+  position: absolute;
+  inset: -5px;
+  pointer-events: none;
+  content: "";
+  border: 2px solid var(--cat-accent);
+  border-radius: 50%;
+  opacity: 0;
+  transform: scale(.6);
+  transition: opacity .3s ease, transform .5s cubic-bezier(.18,.9,.3,1.3);
+}
 .sticker-card .product-quantity { right: 12px; bottom: 12px; min-width: 106px; height: 40px; }
 .sticker-card .product-quantity button { min-width: 32px; font-size: 18px; }
 .sticker-card .product-quantity span { font-size: 13.5px; }
@@ -1591,6 +1609,8 @@ html.motion-ready .faq-item.snap-tile.is-snapped {
   .sticker-cat-count { display: none; }
   .sticker-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
   .sticker-card { border-radius: 20px; }
+  .sticker-card::before { border-radius: 27px; inset: -6px; }
+  .sticker-card::after { clip-path: inset(0 round 20px); }
   .sticker-category-group.is-revealed .sticker-card:hover { transform: none; }
   .sticker-stage { --sticker-radius: 20px; padding: 0; }
   .sticker-card .add-button { right: 8px; bottom: 8px; width: 36px; height: 36px; font-size: 20px; }
@@ -1606,7 +1626,11 @@ html.motion-ready .faq-item.snap-tile.is-snapped {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
+    animation: none !important;
   }
+  .sticker-card::before { animation: none !important; opacity: 0 !important; }
+  .sticker-card::after { animation: none !important; opacity: 0 !important; }
+  .sticker-card .add-button::after { transition: none !important; }
 }
 
 :root[data-theme="dark"] .collection-bar,
@@ -1683,45 +1707,99 @@ html.motion-ready .faq-item.snap-tile.is-snapped {
   background: linear-gradient(145deg, rgba(26,40,68,.62), rgba(14,22,40,.42) 55%, rgba(22,34,58,.54));
 }
 .sticker-card {
+  overflow: visible;
   border-color: rgba(255,255,255,.92);
   box-shadow:
     0 14px 34px rgba(32,50,88,.10),
-    0 0 0 1px rgba(255,255,255,.6),
-    0 0 22px rgba(255,255,255,.6),
-    0 0 50px rgba(70,175,255,.55),
-    0 0 96px rgba(190,95,255,.32),
-    0 0 136px rgba(255,80,175,.24),
     inset 0 1.5px 0 rgba(255,255,255,.96),
     inset 0 -1px 0 rgba(255,255,255,.42);
 }
 :root[data-theme="dark"] .sticker-card {
+  border-color: rgba(255,255,255,.2);
   box-shadow:
     0 18px 44px rgba(0,0,0,.46),
-    0 0 0 1px rgba(255,255,255,.14),
-    0 0 26px rgba(84,196,255,.6),
-    0 0 64px rgba(128,132,255,.44),
-    0 0 118px rgba(255,96,190,.3),
     inset 0 1.5px 0 rgba(255,255,255,.22),
     inset 0 -1px 0 rgba(255,255,255,.08);
+}
+/* Splash wave: an accent ring that bursts outward as each card pops in */
+.sticker-card::before {
+  position: absolute;
+  z-index: -1;
+  inset: -13px;
+  pointer-events: none;
+  content: "";
+  border: 3px solid color-mix(in srgb, var(--cat-accent, #ed2442) 62%, transparent);
+  border-radius: 39px;
+  box-shadow: 0 0 26px 4px color-mix(in srgb, var(--cat-accent, #ed2442) 30%, transparent);
+  filter: blur(3px);
+  opacity: 0;
+  transform: scale(.9);
+  transition: opacity .3s ease, transform .6s cubic-bezier(.18,.89,.3,1.2);
+}
+.sticker-category-group.is-revealed .sticker-card::before {
+  animation: sticker-splash-wave .85s cubic-bezier(.18,.9,.3,1) calc(var(--card-i, 0) * 34ms) 1;
+}
+@keyframes sticker-splash-wave {
+  0% { opacity: 0; transform: scale(.9); }
+  22% { opacity: .7; }
+  60% { opacity: .22; }
+  100% { opacity: 0; transform: scale(1.16); }
+}
+@keyframes sticker-card-pop {
+  0% { opacity: 0; transform: translate3d(0, 26px, 0) scale(.9) rotate(-1.2deg); }
+  62% { opacity: 1; transform: translate3d(0, -5px, 0) scale(1.022) rotate(.5deg); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+}
+.sticker-category-group.is-revealed .sticker-card {
+  animation: sticker-card-pop .62s cubic-bezier(.2,.9,.3,1.1) calc(var(--card-i, 0) * 34ms);
+}
+/* Light sweep across the card as it lands */
+.sticker-card::after {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+  border-radius: inherit;
+  background: linear-gradient(112deg, transparent 34%, rgba(255,255,255,.78) 46%, rgba(255,255,255,.2) 53%, transparent 64%);
+  clip-path: inset(0 round 24px);
+  opacity: 0;
+  transform: translateX(-130%) skewX(-6deg);
+}
+.sticker-category-group.is-revealed .sticker-card::after {
+  animation: sticker-card-sheen .95s ease-out calc(var(--card-i, 0) * 34ms + 140ms);
+}
+@keyframes sticker-card-sheen {
+  0% { opacity: 0; transform: translateX(-130%) skewX(-6deg); }
+  14% { opacity: .85; }
+  100% { opacity: 0; transform: translateX(130%) skewX(-6deg); }
+}
+@keyframes sticker-shine {
+  from { background-position: 0% 0, 0 0, 0 0; }
+  to { background-position: 100% 0, 0 0, 0 0; }
 }
 .sticker-category-group.is-revealed .sticker-card:hover {
   box-shadow:
     0 24px 52px rgba(32,50,88,.16),
-    0 0 0 1px rgba(255,255,255,.85),
-    0 0 26px rgba(255,255,255,.72),
-    0 0 58px rgba(86,182,255,.58),
-    0 0 108px rgba(188,110,255,.34),
-    0 0 150px rgba(255,96,182,.26),
     inset 0 1.5px 0 rgba(255,255,255,1);
 }
 :root[data-theme="dark"] .sticker-category-group.is-revealed .sticker-card:hover {
   box-shadow:
     0 26px 58px rgba(0,0,0,.5),
-    0 0 0 1px rgba(255,255,255,.22),
-    0 0 30px rgba(84,196,255,.62),
-    0 0 72px rgba(128,132,255,.44),
-    0 0 132px rgba(255,96,190,.3),
     inset 0 1.5px 0 rgba(255,255,255,.26);
+}
+@media (hover: hover) and (pointer: fine) {
+  .sticker-card:hover { will-change: transform; }
+  .sticker-card:hover .sticker-stage::after {
+    animation: sticker-shine .85s cubic-bezier(.2,.8,.2,1);
+  }
+  .sticker-card:hover .sticker-stage img {
+    transform: scale(1.07) rotate(-1.1deg);
+  }
+  .sticker-card .add-button:hover::after {
+    opacity: .8;
+    transform: scale(1.2);
+  }
 }
 :root[data-theme="dark"] .add-button,
 :root[data-theme="dark"] .product-quantity {

@@ -913,6 +913,36 @@ function bindProductGridEvents(gridElement) {
 bindProductGridEvents(document.getElementById("product-grid"));
 bindProductGridEvents(document.getElementById("sticker-showcase"));
 
+// --- Cursor-reactive tilt for sticker cards ---
+(function enableStickerTilt() {
+  const showcase = document.getElementById("sticker-showcase");
+  if (!showcase) return;
+  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let tiltCard = null;
+  const clearCard = (node) => {
+    if (!node) return;
+    node.style.removeProperty("--tilt-x");
+    node.style.removeProperty("--tilt-y");
+  };
+  const reset = () => {
+    clearCard(tiltCard);
+    tiltCard = null;
+  };
+  showcase.addEventListener("pointermove", (event) => {
+    const next = event.target.closest ? event.target.closest(".sticker-card") : null;
+    if (!next) { reset(); return; }
+    if (next !== tiltCard) { clearCard(tiltCard); tiltCard = next; }
+    const rect = next.getBoundingClientRect();
+    const x = Math.max(-1, Math.min(1, ((event.clientX - rect.left) / rect.width - 0.5) * 2));
+    const y = Math.max(-1, Math.min(1, ((event.clientY - rect.top) / rect.height - 0.5) * 2));
+    next.style.setProperty("--tilt-x", x.toFixed(3));
+    next.style.setProperty("--tilt-y", y.toFixed(3));
+  }, { passive: true });
+  showcase.addEventListener("pointerleave", reset);
+  window.addEventListener("pointercancel", reset, { passive: true });
+})();
+
 renderFeaturedPacks();
 renderCustomPackBuilder();
 renderPreviewCustomButton();
