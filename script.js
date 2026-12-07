@@ -99,6 +99,52 @@ function galleryEntriesFor(product) {
   return [{ src: product.image, label: "" }];
 }
 
+function cardGalleryUrlsFor(item) {
+  const configured = window.HICKEY_GALLERIES && window.HICKEY_GALLERIES[item.id];
+  if (Array.isArray(configured) && configured.length) {
+    const urls = configured
+      .map((entry) => (typeof entry === "string" ? entry : entry?.src))
+      .filter(Boolean);
+    if (urls.length) return urls;
+  }
+  return item.image ? [item.image] : [];
+}
+
+function renderCardMediaMarkup(item, altText) {
+  const urls = cardGalleryUrlsFor(item);
+  if (urls.length <= 1) {
+    return '<img src="' + escapeHtml(urls[0] || item.image || "") + '" alt="' + escapeHtml(altText) + '" loading="lazy">';
+  }
+  const slides = urls.map((src, idx) =>
+    '<div class="card-carousel-slide"><img src="' + escapeHtml(src) + '" alt="' + escapeHtml(altText + (idx > 0 ? " — photo " + (idx + 1) : "")) + '" loading="lazy" draggable="false"></div>'
+  ).join("");
+  const dots = urls.map((_, idx) =>
+    '<button type="button" class="card-carousel-dot' + (idx === 0 ? " is-active" : "") + '" data-card-dot="' + idx + '" aria-label="Show photo ' + (idx + 1) + '"></button>'
+  ).join("");
+  return '<div class="card-carousel" data-card-carousel data-slide-index="0" data-slide-count="' + urls.length + '">' +
+    '<div class="card-carousel-track">' + slides + '</div>' +
+    '<button type="button" class="card-carousel-arrow card-carousel-prev" data-card-prev aria-label="Previous photo">‹</button>' +
+    '<button type="button" class="card-carousel-arrow card-carousel-next" data-card-next aria-label="Next photo">›</button>' +
+    '<div class="card-carousel-dots" aria-label="Product photos">' + dots + '</div>' +
+  '</div>';
+}
+
+function setCardSlide(carousel, index, animate = true) {
+  if (!carousel) return;
+  const count = Number(carousel.dataset.slideCount || 0);
+  if (count <= 1) return;
+  const nextIndex = ((index % count) + count) % count;
+  carousel.dataset.slideIndex = String(nextIndex);
+  const track = carousel.querySelector(".card-carousel-track");
+  if (track) {
+    track.style.transition = animate ? "transform .32s cubic-bezier(.22,.8,.26,1)" : "none";
+    track.style.transform = "translate3d(-" + (nextIndex * 100) + "%, 0, 0)";
+  }
+  carousel.querySelectorAll(".card-carousel-dot").forEach((dot, idx) => {
+    dot.classList.toggle("is-active", idx === nextIndex);
+  });
+}
+
 document.documentElement.classList.add("motion-ready");
 
 const STORAGE_KEY = "hickey-basket-v1";
@@ -384,7 +430,7 @@ function renderFeaturedPacks() {
     '<article class="product-card featured-pack-card" style="--card-i:' + index + '" data-product-id="' + pack.id + '" tabindex="0" role="button" aria-haspopup="dialog" aria-label="View ' + pack.title + ' custom pack details">' +
       '<div class="product-photo featured-pack-stage">' +
         '<span class="badge sticker-badge">' + pack.badge + '</span>' +
-        '<img src="' + pack.image + '" alt="' + pack.title + ' five-sticker pack" loading="lazy">' +
+        '' + renderCardMediaMarkup(pack, pack.title + " five-sticker pack") + '' +
         '<button class="add-button pack-add-button" data-add="' + pack.id + '" aria-label="Add ' + pack.name + ' to your basket">+</button>' +
       '</div>' +
       '<div class="product-info pack-info">' +
@@ -718,6 +764,8 @@ function openProductPreview(card) {
   const isPack = product.category === "sticker-pack";
   const image = card.querySelector(".product-photo img");
   renderPreviewGallery(product, image?.alt || product.name);
+  const cardSlideIndex = Number(card.querySelector("[data-card-carousel]")?.dataset.slideIndex || 0);
+  if (cardSlideIndex > 0) setPreviewSlide(cardSlideIndex, false);
   const eyebrowEl = document.getElementById("preview-eyebrow");
   if (eyebrowEl) {
     eyebrowEl.textContent = isSticker
@@ -892,6 +940,30 @@ function bindProductGridEvents(gridElement) {
       }
       return;
     }
+    const cardPrev = event.target.closest("[data-card-prev]");
+    if (cardPrev) {
+      event.preventDefault();
+      event.stopPropagation();
+      const carousel = cardPrev.closest("[data-card-carousel]");
+      if (carousel) setCardSlide(carousel, Number(carousel.dataset.slideIndex || 0) - 1, true);
+      return;
+    }
+    const cardNext = event.target.closest("[data-card-next]");
+    if (cardNext) {
+      event.preventDefault();
+      event.stopPropagation();
+      const carousel = cardNext.closest("[data-card-carousel]");
+      if (carousel) setCardSlide(carousel, Number(carousel.dataset.slideIndex || 0) + 1, true);
+      return;
+    }
+    const cardDot = event.target.closest("[data-card-dot]");
+    if (cardDot) {
+      event.preventDefault();
+      event.stopPropagation();
+      const carousel = cardDot.closest("[data-card-carousel]");
+      if (carousel) setCardSlide(carousel, Number(cardDot.dataset.cardDot || 0), true);
+      return;
+    }
     const button = event.target.closest("[data-add]");
     if (button) {
       event.stopPropagation();
@@ -899,8 +971,67 @@ function bindProductGridEvents(gridElement) {
       return;
     }
     const card = event.target.closest(".product-card");
-    if (card) openProductPreview(card);
+    if (card) {
+      if (card.dataset.justSwiped === "1") return;
+      openProductPreview(card);
+    }
   });
+
+  // Touch swipe support on multi-photo cards (mobile)
+  let swipeState = null;
+  gridElement.addEventListener("touchstart", (event) => {
+    if (event.touches.length !== 1) return;
+    if (event.target.closest("button")) return;
+    const carousel = event.target.closest("[data-card-carousel]");
+    if (!carousel || Number(carousel.dataset.slideCount || 0) <= 1) return;
+    const touch = event.touches[0];
+    swipeState = {
+      carousel,
+      card: carousel.closest(".product-card"),
+      track: carousel.querySelector(".card-carousel-track"),
+      startX: touch.clientX,
+      startY: touch.clientY,
+      index: Number(carousel.dataset.slideIndex || 0),
+      count: Number(carousel.dataset.slideCount || 1),
+      dx: 0,
+      locked: null
+    };
+  }, { passive: true });
+
+  gridElement.addEventListener("touchmove", (event) => {
+    if (!swipeState || event.touches.length !== 1) return;
+    const touch = event.touches[0];
+    const dx = touch.clientX - swipeState.startX;
+    const dy = touch.clientY - swipeState.startY;
+    if (swipeState.locked === null) {
+      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+      swipeState.locked = Math.abs(dx) > Math.abs(dy) * 1.15 ? "x" : "y";
+    }
+    if (swipeState.locked !== "x") return;
+    event.preventDefault();
+    swipeState.dx = dx;
+    if (swipeState.track) {
+      swipeState.track.style.transition = "none";
+      swipeState.track.style.transform = "translate3d(calc(-" + (swipeState.index * 100) + "% + " + dx + "px), 0, 0)";
+    }
+  }, { passive: false });
+
+  function finishCardSwipe() {
+    if (!swipeState) return;
+    const { carousel, card, index, dx, locked } = swipeState;
+    swipeState = null;
+    if (locked !== "x") return;
+    const threshold = 34;
+    if (dx <= -threshold) setCardSlide(carousel, index + 1, true);
+    else if (dx >= threshold) setCardSlide(carousel, index - 1, true);
+    else setCardSlide(carousel, index, true);
+    if (card) {
+      card.dataset.justSwiped = "1";
+      setTimeout(() => { delete card.dataset.justSwiped; }, 350);
+    }
+  }
+  gridElement.addEventListener("touchend", finishCardSwipe, { passive: true });
+  gridElement.addEventListener("touchcancel", finishCardSwipe, { passive: true });
 
   gridElement.addEventListener("keydown", (event) => {
     const card = event.target.closest(".product-card");
@@ -1095,7 +1226,7 @@ function renderStickerCardMarkup(item, index) {
   const staggerIndex = Math.min(index, 14);
   return '<article class="product-card sticker-card" style="--card-i:' + staggerIndex + '" data-product-id="' + item.id + '" tabindex="0" role="button" aria-haspopup="dialog" aria-label="View ' + item.title + ' sticker details">' +
     '<div class="product-photo sticker-stage">' + badgeHtml +
-    '<img src="' + item.image + '" alt="' + item.title + ' die-cut vinyl sticker" loading="lazy">' +
+    '' + renderCardMediaMarkup(item, item.title + " die-cut vinyl sticker") + '' +
     '<button class="add-button sticker-add-trigger" data-sticker-add-trigger="' + item.id + '" aria-haspopup="menu" aria-expanded="false" aria-label="Choose how to add ' + item.name + '">+</button></div>' +
     '<div class="product-info sticker-info"><span class="sticker-pack-tag">' + item.pack + '</span><h3>' + item.title + '</h3><p>' + item.description + '</p><div class="product-price"><strong>' + rupees.format(item.price) + '</strong></div></div>' +
     '</article>';
