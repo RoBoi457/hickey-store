@@ -1751,7 +1751,12 @@ html.motion-ready .faq-item.snap-tile.is-snapped {
   100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
 }
 .sticker-category-group.is-revealed .sticker-card {
-  animation: sticker-card-pop .62s cubic-bezier(.2,.9,.3,1.1) calc(var(--card-i, 0) * 34ms);
+  animation: sticker-card-pop .5s cubic-bezier(.2,.9,.3,1.1) calc(var(--card-i, 0) * 24ms);
+}
+.sticker-category-group.is-revealed .sticker-card::before,
+.sticker-category-group.is-revealed .sticker-card::after {
+  animation: none !important;
+  opacity: 0 !important;
 }
 /* Light sweep across the card as it lands */
 .sticker-card::after {
@@ -1767,17 +1772,11 @@ html.motion-ready .faq-item.snap-tile.is-snapped {
   transform: translateX(-130%) skewX(-6deg);
 }
 .sticker-category-group.is-revealed .sticker-card::after {
-  animation: sticker-card-sheen .95s ease-out calc(var(--card-i, 0) * 34ms + 140ms);
+  animation: none !important;
+  opacity: 0 !important;
+  clip-path: inset(0 round 24px);
 }
-@keyframes sticker-card-sheen {
-  0% { opacity: 0; transform: translateX(-130%) skewX(-6deg); }
-  14% { opacity: .85; }
-  100% { opacity: 0; transform: translateX(130%) skewX(-6deg); }
-}
-@keyframes sticker-shine {
-  from { background-position: 0% 0, 0 0, 0 0; }
-  to { background-position: 100% 0, 0 0, 0 0; }
-}
+/* keyframes removed */
 .sticker-category-group.is-revealed .sticker-card:hover {
   box-shadow:
     0 24px 52px rgba(32,50,88,.16),
@@ -1789,16 +1788,10 @@ html.motion-ready .faq-item.snap-tile.is-snapped {
     inset 0 1.5px 0 rgba(255,255,255,.26);
 }
 @media (hover: hover) and (pointer: fine) {
-  .sticker-card:hover { will-change: transform; }
-  .sticker-card:hover .sticker-stage::after {
-    animation: sticker-shine .85s cubic-bezier(.2,.8,.2,1);
-  }
-  .sticker-card:hover .sticker-stage img {
-    transform: scale(1.07) rotate(-1.1deg);
-  }
-  .sticker-card .add-button:hover::after {
-    opacity: .8;
-    transform: scale(1.2);
+  .sticker-card:hover { will-change: box-shadow; }
+  .sticker-card:hover {
+    box-shadow: 0 12px 28px rgba(32,50,88,.08),
+                inset 0 1px 0 rgba(255,255,255,.6);
   }
 }
 :root[data-theme="dark"] .add-button,
