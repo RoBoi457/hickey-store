@@ -1753,24 +1753,6 @@ html.motion-ready .faq-item.snap-tile.is-snapped {
   animation: none !important;
   opacity: 0 !important;
 }
-/* Light sweep across the card as it lands */
-.sticker-card::after {
-  position: absolute;
-  z-index: 3;
-  inset: 0;
-  pointer-events: none;
-  content: "";
-  border-radius: inherit;
-  background: linear-gradient(112deg, transparent 34%, rgba(255,255,255,.78) 46%, rgba(255,255,255,.2) 53%, transparent 64%);
-  clip-path: inset(0 round 24px);
-  opacity: 0;
-  transform: translateX(-130%) skewX(-6deg);
-}
-.sticker-category-group.is-revealed .sticker-card::after {
-  animation: none !important;
-  opacity: 0 !important;
-  clip-path: inset(0 round 24px);
-}
 /* keyframes removed */
 .sticker-category-group.is-revealed .sticker-card:hover {
   box-shadow:
