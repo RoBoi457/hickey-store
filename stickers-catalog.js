@@ -262,7 +262,7 @@
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/cartoons/charizard/01-2026-12-06-223721.webp",
+    "image": "assets/stickers/cartoons/charizard/01-charizard-sticker-laptop-mockup.webp",
     "specs": [
       {
         "label": "Material",
@@ -661,7 +661,7 @@
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/featured/avoid-injury/01-06.webp",
+    "image": "assets/stickers/featured/avoid-injury/01-12.webp",
     "specs": [
       {
         "label": "Material",
@@ -716,6 +716,27 @@
     ]
   },
   {
+    "id": "stk-featured-i-need-more-space",
+    "title": "I Need More Space",
+    "name": "I Need More Space Sticker",
+    "price": 29,
+    "pack": "Featured",
+    "description": "Die-cut waterproof matte vinyl sticker.",
+    "badge": "",
+    "category": "sticker",
+    "image": "assets/stickers/featured/i-need-more-space/01-123.webp",
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "Featured"
+      }
+    ]
+  },
+  {
     "id": "stk-featured-i-saw-that",
     "title": "I saw that",
     "name": "I saw that Sticker",
@@ -724,7 +745,7 @@
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/featured/i-saw-that/01-09.webp",
+    "image": "assets/stickers/featured/i-saw-that/01-1.webp",
     "specs": [
       {
         "label": "Material",
@@ -767,27 +788,6 @@
     "badge": "",
     "category": "sticker",
     "image": "assets/stickers/featured/no-internet/01-file-00000000fb3c8211a562963190bf0304.webp",
-    "specs": [
-      {
-        "label": "Material",
-        "value": "Waterproof matte vinyl"
-      },
-      {
-        "label": "Category",
-        "value": "Featured"
-      }
-    ]
-  },
-  {
-    "id": "stk-featured-syllabus-ho-gaya",
-    "title": "Syllabus Ho Gaya?",
-    "name": "Syllabus Ho Gaya? Sticker",
-    "price": 29,
-    "pack": "Featured",
-    "description": "Die-cut waterproof matte vinyl sticker.",
-    "badge": "",
-    "category": "sticker",
-    "image": "assets/stickers/featured/syllabus-ho-gaya/01-2026-12-06-223535.webp",
     "specs": [
       {
         "label": "Material",
@@ -1019,6 +1019,27 @@
     "badge": "",
     "category": "sticker",
     "image": "assets/stickers/superheroes/batman/01-4e03fa7f-802c-4b0f-a078-6ae5509e9321.webp",
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "Superheroes"
+      }
+    ]
+  },
+  {
+    "id": "stk-superheroes-deadpool",
+    "title": "Deadpool",
+    "name": "Deadpool Sticker",
+    "price": 29,
+    "pack": "Superheroes",
+    "description": "Die-cut waterproof matte vinyl sticker.",
+    "badge": "",
+    "category": "sticker",
+    "image": "assets/stickers/superheroes/deadpool/01-6b348ed66155d124dd220b082a57dcff.webp",
     "specs": [
       {
         "label": "Material",

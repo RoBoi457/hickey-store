@@ -78,12 +78,8 @@ window.HICKEY_GALLERIES = {
   ],
   "stk-cartoons-charizard": [
     {
-      "src": "assets/stickers/cartoons/charizard/01-2026-12-06-223721.webp",
+      "src": "assets/stickers/cartoons/charizard/01-charizard-sticker-laptop-mockup.webp",
       "label": "Sticker"
-    },
-    {
-      "src": "assets/stickers/cartoons/charizard/02-charizard-sticker-laptop-mockup.webp",
-      "label": "On a product"
     }
   ],
   "stk-cartoons-crychuu": [
@@ -212,7 +208,7 @@ window.HICKEY_GALLERIES = {
   ],
   "stk-featured-avoid-injury": [
     {
-      "src": "assets/stickers/featured/avoid-injury/01-06.webp",
+      "src": "assets/stickers/featured/avoid-injury/01-12.webp",
       "label": "Sticker"
     },
     {
@@ -236,9 +232,15 @@ window.HICKEY_GALLERIES = {
       "label": "Sticker"
     }
   ],
+  "stk-featured-i-need-more-space": [
+    {
+      "src": "assets/stickers/featured/i-need-more-space/01-123.webp",
+      "label": "Sticker"
+    }
+  ],
   "stk-featured-i-saw-that": [
     {
-      "src": "assets/stickers/featured/i-saw-that/01-09.webp",
+      "src": "assets/stickers/featured/i-saw-that/01-1.webp",
       "label": "Sticker"
     },
     {
@@ -259,12 +261,6 @@ window.HICKEY_GALLERIES = {
   "stk-featured-no-internet": [
     {
       "src": "assets/stickers/featured/no-internet/01-file-00000000fb3c8211a562963190bf0304.webp",
-      "label": "Sticker"
-    }
-  ],
-  "stk-featured-syllabus-ho-gaya": [
-    {
-      "src": "assets/stickers/featured/syllabus-ho-gaya/01-2026-12-06-223535.webp",
       "label": "Sticker"
     }
   ],
@@ -331,6 +327,12 @@ window.HICKEY_GALLERIES = {
   "stk-superheroes-batman": [
     {
       "src": "assets/stickers/superheroes/batman/01-4e03fa7f-802c-4b0f-a078-6ae5509e9321.webp",
+      "label": "Sticker"
+    }
+  ],
+  "stk-superheroes-deadpool": [
+    {
+      "src": "assets/stickers/superheroes/deadpool/01-6b348ed66155d124dd220b082a57dcff.webp",
       "label": "Sticker"
     }
   ],

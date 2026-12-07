@@ -187,6 +187,11 @@ export const STICKER_ENTRIES = [
     29
   ],
   [
+    "stk-featured-i-need-more-space",
+    "I Need More Space",
+    29
+  ],
+  [
     "stk-featured-i-saw-that",
     "I saw that",
     29
@@ -199,11 +204,6 @@ export const STICKER_ENTRIES = [
   [
     "stk-featured-no-internet",
     "No Internet",
-    29
-  ],
-  [
-    "stk-featured-syllabus-ho-gaya",
-    "Syllabus Ho Gaya?",
     29
   ],
   [
@@ -259,6 +259,11 @@ export const STICKER_ENTRIES = [
   [
     "stk-superheroes-batman",
     "Batman",
+    29
+  ],
+  [
+    "stk-superheroes-deadpool",
+    "Deadpool",
     29
   ],
   [
