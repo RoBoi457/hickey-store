@@ -1561,16 +1561,16 @@ html.motion-ready .faq-item.snap-tile.is-snapped {
   content: "";
   border-radius: inherit;
   background-image:
-    radial-gradient(circle, rgba(255,255,255,.98) 0 .9px, transparent 1.9px),
-    radial-gradient(circle, rgba(104,154,216,.5) 0 .9px, transparent 2px),
-    radial-gradient(circle, rgba(210,116,168,.4) 0 .8px, transparent 1.9px),
-    radial-gradient(circle, rgba(146,190,238,.24) 0 2.4px, transparent 4.2px),
-    linear-gradient(155deg, rgba(255,255,255,.44), rgba(184,216,250,.2) 42%, rgba(255,198,228,.24));
-  background-size: 19px 19px, 27px 27px, 37px 37px, 53px 53px, 100% 100%;
+    radial-gradient(circle, rgba(255,255,255,.98) 0 1px, transparent 2px),
+    radial-gradient(circle, rgba(98,148,212,.58) 0 1px, transparent 2.1px),
+    radial-gradient(circle, rgba(208,110,164,.46) 0 .9px, transparent 2px),
+    radial-gradient(circle, rgba(140,186,236,.27) 0 2.6px, transparent 4.4px),
+    linear-gradient(155deg, rgba(255,255,255,.52), rgba(182,214,250,.26) 42%, rgba(255,195,226,.3));
+  background-size: 18px 18px, 25px 25px, 34px 34px, 51px 51px, 100% 100%;
   background-position: 0 0, 7px 11px, 15px 3px, 5px 24px, 0 0;
-  opacity: .96;
-  -webkit-mask-image: radial-gradient(ellipse at 50% 50%, transparent 56%, rgba(0,0,0,.04) 70%, rgba(0,0,0,.5) 86%, #000 100%);
-  mask-image: radial-gradient(ellipse at 50% 50%, transparent 56%, rgba(0,0,0,.04) 70%, rgba(0,0,0,.5) 86%, #000 100%);
+  opacity: 1;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 50%, transparent 46%, rgba(0,0,0,.05) 62%, rgba(0,0,0,.45) 84%, #000 100%);
+  mask-image: radial-gradient(ellipse at 50% 50%, transparent 46%, rgba(0,0,0,.05) 62%, rgba(0,0,0,.45) 84%, #000 100%);
 }
 :root[data-theme="dark"] .sticker-card::before { opacity: .78; }
 .sticker-card .sticker-badge,
