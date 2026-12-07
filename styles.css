@@ -1783,11 +1783,6 @@ html.motion-ready .faq-item.snap-tile.is-snapped {
     0 24px 52px rgba(32,50,88,.16),
     inset 0 1.5px 0 rgba(255,255,255,1);
 }
-:root[data-theme="dark"] .sticker-category-group.is-revealed .sticker-card:hover {
-  box-shadow:
-    0 26px 58px rgba(0,0,0,.5),
-    inset 0 1.5px 0 rgba(255,255,255,.26);
-}
 :root[data-theme="dark"] .add-button,
 :root[data-theme="dark"] .product-quantity {
   background: rgba(15,23,42,.82);
