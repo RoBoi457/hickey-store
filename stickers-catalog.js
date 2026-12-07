@@ -212,6 +212,48 @@
     ]
   },
   {
+    "id": "stk-brands-mcdonald-s",
+    "title": "McDonald's",
+    "name": "McDonald's Sticker",
+    "price": 29,
+    "pack": "Brands",
+    "description": "Die-cut waterproof matte vinyl sticker.",
+    "badge": "",
+    "category": "sticker",
+    "image": "assets/stickers/brands/mcdonald-s/01-mcd.webp",
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "Brands"
+      }
+    ]
+  },
+  {
+    "id": "stk-brands-only-gains",
+    "title": "Only Gains",
+    "name": "Only Gains Sticker",
+    "price": 29,
+    "pack": "Brands",
+    "description": "Die-cut waterproof matte vinyl sticker.",
+    "badge": "",
+    "category": "sticker",
+    "image": "assets/stickers/brands/only-gains/01-only-gains.webp",
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "Brands"
+      }
+    ]
+  },
+  {
     "id": "stk-brands-plsstop",
     "title": "plsstop",
     "name": "plsstop Sticker",
@@ -506,6 +548,27 @@
     ]
   },
   {
+    "id": "stk-cartoons-robin",
+    "title": "Robin",
+    "name": "Robin Sticker",
+    "price": 29,
+    "pack": "Cartoons",
+    "description": "Die-cut waterproof matte vinyl sticker.",
+    "badge": "",
+    "category": "sticker",
+    "image": "assets/stickers/cartoons/robin/01-laptop-robin-sticker-mockup-final-2.webp",
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "Cartoons"
+      }
+    ]
+  },
+  {
     "id": "stk-cartoons-shy-shinchan",
     "title": "Shy Shinchan",
     "name": "Shy Shinchan Sticker",
@@ -565,6 +628,27 @@
       {
         "label": "Category",
         "value": "Cartoons"
+      }
+    ]
+  },
+  {
+    "id": "stk-characters-american-psycho",
+    "title": "American Psycho",
+    "name": "American Psycho Sticker",
+    "price": 29,
+    "pack": "Characters",
+    "description": "Die-cut waterproof matte vinyl sticker.",
+    "badge": "",
+    "category": "sticker",
+    "image": "assets/stickers/characters/american-psycho/01-screaming-face-sticker-on-macbook.webp",
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "Characters"
       }
     ]
   },
@@ -758,6 +842,48 @@
     ]
   },
   {
+    "id": "stk-featured-it-izz-what-it-izz",
+    "title": "It izz what it izz",
+    "name": "It izz what it izz Sticker",
+    "price": 29,
+    "pack": "Featured",
+    "description": "Die-cut waterproof matte vinyl sticker.",
+    "badge": "",
+    "category": "sticker",
+    "image": "assets/stickers/featured/it-izz-what-it-izz/01-measurement-mockup-with-matching-laptop-sticker.webp",
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "Featured"
+      }
+    ]
+  },
+  {
+    "id": "stk-featured-mission-passed",
+    "title": "Mission Passed",
+    "name": "Mission Passed Sticker",
+    "price": 29,
+    "pack": "Featured",
+    "description": "Die-cut waterproof matte vinyl sticker.",
+    "badge": "",
+    "category": "sticker",
+    "image": "assets/stickers/featured/mission-passed/01-mission-passed-separated.webp",
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "Featured"
+      }
+    ]
+  },
+  {
     "id": "stk-featured-na-i-m-good",
     "title": "Na I'm Good",
     "name": "Na I'm Good Sticker",
@@ -934,7 +1060,7 @@
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/music/arijit-singh/01-arijit-singh.webp",
+    "image": "assets/stickers/music/arijit-singh/01-file-00000000c9a4821198e66c865b957fbf.webp",
     "specs": [
       {
         "label": "Material",
@@ -1010,15 +1136,15 @@
     ]
   },
   {
-    "id": "stk-superheroes-batman",
-    "title": "Batman",
-    "name": "Batman Sticker",
+    "id": "stk-music-night-changes",
+    "title": "Night Changes",
+    "name": "Night Changes Sticker",
     "price": 29,
-    "pack": "Superheroes",
+    "pack": "Music",
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/superheroes/batman/01-4e03fa7f-802c-4b0f-a078-6ae5509e9321.webp",
+    "image": "assets/stickers/music/night-changes/01-night-changes.webp",
     "specs": [
       {
         "label": "Material",
@@ -1026,7 +1152,7 @@
       },
       {
         "label": "Category",
-        "value": "Superheroes"
+        "value": "Music"
       }
     ]
   },
@@ -1048,6 +1174,48 @@
       {
         "label": "Category",
         "value": "Superheroes"
+      }
+    ]
+  },
+  {
+    "id": "stk-superheroes-middle-finger-man",
+    "title": "Middle Finger Man",
+    "name": "Middle Finger Man Sticker",
+    "price": 29,
+    "pack": "Superheroes",
+    "description": "Die-cut waterproof matte vinyl sticker.",
+    "badge": "",
+    "category": "sticker",
+    "image": "assets/stickers/superheroes/middle-finger-man/01-file-00000000b7b08211a95c9281a1c77580.webp",
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "Superheroes"
+      }
+    ]
+  },
+  {
+    "id": "stk-tv-shows-movies-central-perk",
+    "title": "Central Perk",
+    "name": "Central Perk Sticker",
+    "price": 29,
+    "pack": "TV Shows/Movies",
+    "description": "Die-cut waterproof matte vinyl sticker.",
+    "badge": "",
+    "category": "sticker",
+    "image": "assets/stickers/tv-shows-movies/central-perk/01-file-0000000045fc82118399ce72a31ea444.webp",
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "TV Shows/Movies"
       }
     ]
   },
@@ -1094,6 +1262,48 @@
     ]
   },
   {
+    "id": "stk-tv-shows-movies-i-ll-be-there-for-you",
+    "title": "I'll be There for You",
+    "name": "I'll be There for You Sticker",
+    "price": 29,
+    "pack": "TV Shows/Movies",
+    "description": "Die-cut waterproof matte vinyl sticker.",
+    "badge": "",
+    "category": "sticker",
+    "image": "assets/stickers/tv-shows-movies/i-ll-be-there-for-you/01-file-00000000a6f88211807830bd36a8e9b5.webp",
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "TV Shows/Movies"
+      }
+    ]
+  },
+  {
+    "id": "stk-tv-shows-movies-i-m-fine",
+    "title": "I'm Fine",
+    "name": "I'm Fine Sticker",
+    "price": 29,
+    "pack": "TV Shows/Movies",
+    "description": "Die-cut waterproof matte vinyl sticker.",
+    "badge": "",
+    "category": "sticker",
+    "image": "assets/stickers/tv-shows-movies/i-m-fine/01-file-000000000bfc821183110cba3f86a648.webp",
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "TV Shows/Movies"
+      }
+    ]
+  },
+  {
     "id": "stk-tv-shows-movies-jon-snow",
     "title": "Jon Snow",
     "name": "Jon Snow Sticker",
@@ -1103,6 +1313,48 @@
     "badge": "",
     "category": "sticker",
     "image": "assets/stickers/tv-shows-movies/jon-snow/01-file-000000007cd4821189e9d5fe5214fed0.webp",
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "TV Shows/Movies"
+      }
+    ]
+  },
+  {
+    "id": "stk-tv-shows-movies-my-eyes",
+    "title": "My Eyes",
+    "name": "My Eyes Sticker",
+    "price": 29,
+    "pack": "TV Shows/Movies",
+    "description": "Die-cut waterproof matte vinyl sticker.",
+    "badge": "",
+    "category": "sticker",
+    "image": "assets/stickers/tv-shows-movies/my-eyes/01-file-000000005ee0821190364469585a6904.webp",
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "TV Shows/Movies"
+      }
+    ]
+  },
+  {
+    "id": "stk-tv-shows-movies-real-world-sucks",
+    "title": "Real World Sucks",
+    "name": "Real World Sucks Sticker",
+    "price": 29,
+    "pack": "TV Shows/Movies",
+    "description": "Die-cut waterproof matte vinyl sticker.",
+    "badge": "",
+    "category": "sticker",
+    "image": "assets/stickers/tv-shows-movies/real-world-sucks/01-file-00000000b83882118a4b069d055fa6b1.webp",
     "specs": [
       {
         "label": "Material",

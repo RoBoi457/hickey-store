@@ -67,6 +67,16 @@ export const STICKER_ENTRIES = [
     29
   ],
   [
+    "stk-brands-mcdonald-s",
+    "McDonald's",
+    29
+  ],
+  [
+    "stk-brands-only-gains",
+    "Only Gains",
+    29
+  ],
+  [
     "stk-brands-plsstop",
     "plsstop",
     29
@@ -137,6 +147,11 @@ export const STICKER_ENTRIES = [
     29
   ],
   [
+    "stk-cartoons-robin",
+    "Robin",
+    29
+  ],
+  [
     "stk-cartoons-shy-shinchan",
     "Shy Shinchan",
     29
@@ -149,6 +164,11 @@ export const STICKER_ENTRIES = [
   [
     "stk-cartoons-unproducktive",
     "Unproducktive",
+    29
+  ],
+  [
+    "stk-characters-american-psycho",
+    "American Psycho",
     29
   ],
   [
@@ -194,6 +214,16 @@ export const STICKER_ENTRIES = [
   [
     "stk-featured-i-saw-that",
     "I saw that",
+    29
+  ],
+  [
+    "stk-featured-it-izz-what-it-izz",
+    "It izz what it izz",
+    29
+  ],
+  [
+    "stk-featured-mission-passed",
+    "Mission Passed",
     29
   ],
   [
@@ -257,13 +287,23 @@ export const STICKER_ENTRIES = [
     29
   ],
   [
-    "stk-superheroes-batman",
-    "Batman",
+    "stk-music-night-changes",
+    "Night Changes",
     29
   ],
   [
     "stk-superheroes-deadpool",
     "Deadpool",
+    29
+  ],
+  [
+    "stk-superheroes-middle-finger-man",
+    "Middle Finger Man",
+    29
+  ],
+  [
+    "stk-tv-shows-movies-central-perk",
+    "Central Perk",
     29
   ],
   [
@@ -277,8 +317,28 @@ export const STICKER_ENTRIES = [
     29
   ],
   [
+    "stk-tv-shows-movies-i-ll-be-there-for-you",
+    "I'll be There for You",
+    29
+  ],
+  [
+    "stk-tv-shows-movies-i-m-fine",
+    "I'm Fine",
+    29
+  ],
+  [
     "stk-tv-shows-movies-jon-snow",
     "Jon Snow",
+    29
+  ],
+  [
+    "stk-tv-shows-movies-my-eyes",
+    "My Eyes",
+    29
+  ],
+  [
+    "stk-tv-shows-movies-real-world-sucks",
+    "Real World Sucks",
     29
   ],
   [

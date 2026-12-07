@@ -64,6 +64,18 @@ window.HICKEY_GALLERIES = {
       "label": "Sticker"
     }
   ],
+  "stk-brands-mcdonald-s": [
+    {
+      "src": "assets/stickers/brands/mcdonald-s/01-mcd.webp",
+      "label": "Sticker"
+    }
+  ],
+  "stk-brands-only-gains": [
+    {
+      "src": "assets/stickers/brands/only-gains/01-only-gains.webp",
+      "label": "Sticker"
+    }
+  ],
   "stk-brands-plsstop": [
     {
       "src": "assets/stickers/brands/plsstop/01-file-0000000019288211b44ca42cde76191d.webp",
@@ -148,11 +160,21 @@ window.HICKEY_GALLERIES = {
     {
       "src": "assets/stickers/cartoons/pikachu/01-2-1.webp",
       "label": "Sticker"
+    },
+    {
+      "src": "assets/stickers/cartoons/pikachu/02-file-00000000652c8211bb55e11dc4e6bcba.webp",
+      "label": "On a product"
     }
   ],
   "stk-cartoons-pizza-bear": [
     {
       "src": "assets/stickers/cartoons/pizza-bear/01-file-00000000af1882118fc8c00bf56a3731.webp",
+      "label": "Sticker"
+    }
+  ],
+  "stk-cartoons-robin": [
+    {
+      "src": "assets/stickers/cartoons/robin/01-laptop-robin-sticker-mockup-final-2.webp",
       "label": "Sticker"
     }
   ],
@@ -171,6 +193,12 @@ window.HICKEY_GALLERIES = {
   "stk-cartoons-unproducktive": [
     {
       "src": "assets/stickers/cartoons/unproducktive/01-file-0000000065108211a83c4eac909ca986.webp",
+      "label": "Sticker"
+    }
+  ],
+  "stk-characters-american-psycho": [
+    {
+      "src": "assets/stickers/characters/american-psycho/01-screaming-face-sticker-on-macbook.webp",
       "label": "Sticker"
     }
   ],
@@ -248,6 +276,18 @@ window.HICKEY_GALLERIES = {
       "label": "On a product"
     }
   ],
+  "stk-featured-it-izz-what-it-izz": [
+    {
+      "src": "assets/stickers/featured/it-izz-what-it-izz/01-measurement-mockup-with-matching-laptop-sticker.webp",
+      "label": "Sticker"
+    }
+  ],
+  "stk-featured-mission-passed": [
+    {
+      "src": "assets/stickers/featured/mission-passed/01-mission-passed-separated.webp",
+      "label": "Sticker"
+    }
+  ],
   "stk-featured-na-i-m-good": [
     {
       "src": "assets/stickers/featured/na-i-m-good/01-2026-12-06-223513.webp",
@@ -302,7 +342,7 @@ window.HICKEY_GALLERIES = {
   ],
   "stk-music-arijit-singh": [
     {
-      "src": "assets/stickers/music/arijit-singh/01-arijit-singh.webp",
+      "src": "assets/stickers/music/arijit-singh/01-file-00000000c9a4821198e66c865b957fbf.webp",
       "label": "Sticker"
     }
   ],
@@ -324,15 +364,27 @@ window.HICKEY_GALLERIES = {
       "label": "Sticker"
     }
   ],
-  "stk-superheroes-batman": [
+  "stk-music-night-changes": [
     {
-      "src": "assets/stickers/superheroes/batman/01-4e03fa7f-802c-4b0f-a078-6ae5509e9321.webp",
+      "src": "assets/stickers/music/night-changes/01-night-changes.webp",
       "label": "Sticker"
     }
   ],
   "stk-superheroes-deadpool": [
     {
       "src": "assets/stickers/superheroes/deadpool/01-6b348ed66155d124dd220b082a57dcff.webp",
+      "label": "Sticker"
+    }
+  ],
+  "stk-superheroes-middle-finger-man": [
+    {
+      "src": "assets/stickers/superheroes/middle-finger-man/01-file-00000000b7b08211a95c9281a1c77580.webp",
+      "label": "Sticker"
+    }
+  ],
+  "stk-tv-shows-movies-central-perk": [
+    {
+      "src": "assets/stickers/tv-shows-movies/central-perk/01-file-0000000045fc82118399ce72a31ea444.webp",
       "label": "Sticker"
     }
   ],
@@ -348,9 +400,33 @@ window.HICKEY_GALLERIES = {
       "label": "Sticker"
     }
   ],
+  "stk-tv-shows-movies-i-ll-be-there-for-you": [
+    {
+      "src": "assets/stickers/tv-shows-movies/i-ll-be-there-for-you/01-file-00000000a6f88211807830bd36a8e9b5.webp",
+      "label": "Sticker"
+    }
+  ],
+  "stk-tv-shows-movies-i-m-fine": [
+    {
+      "src": "assets/stickers/tv-shows-movies/i-m-fine/01-file-000000000bfc821183110cba3f86a648.webp",
+      "label": "Sticker"
+    }
+  ],
   "stk-tv-shows-movies-jon-snow": [
     {
       "src": "assets/stickers/tv-shows-movies/jon-snow/01-file-000000007cd4821189e9d5fe5214fed0.webp",
+      "label": "Sticker"
+    }
+  ],
+  "stk-tv-shows-movies-my-eyes": [
+    {
+      "src": "assets/stickers/tv-shows-movies/my-eyes/01-file-000000005ee0821190364469585a6904.webp",
+      "label": "Sticker"
+    }
+  ],
+  "stk-tv-shows-movies-real-world-sucks": [
+    {
+      "src": "assets/stickers/tv-shows-movies/real-world-sucks/01-file-00000000b83882118a4b069d055fa6b1.webp",
       "label": "Sticker"
     }
   ],
