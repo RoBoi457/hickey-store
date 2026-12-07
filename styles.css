@@ -1518,15 +1518,16 @@ html.motion-ready .faq-item.snap-tile.is-snapped {
   box-shadow: 0 24px 52px rgba(32,50,88,.13), inset 0 1.5px 0 rgba(255,255,255,1);
 }
 .sticker-stage {
-  --sticker-edge: 16px;
   --sticker-radius: 24px;
   position: relative;
   aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: var(--sticker-radius) var(--sticker-radius) 0 0;
   background:
     radial-gradient(rgba(18,26,43,.06) 1px, transparent 1px) 0 0 / 16px 16px,
     linear-gradient(150deg, rgba(255,255,255,.34), rgba(232,243,255,.12));
   border-bottom: 1px solid rgba(255,255,255,.52);
-  padding: 14px;
+  padding: 0;
 }
 .sticker-stage::before {
   position: absolute;
@@ -1542,11 +1543,16 @@ html.motion-ready .faq-item.snap-tile.is-snapped {
   display: block;
   pointer-events: none;
   content: "";
-  border: var(--sticker-edge) solid rgba(255,255,255,.17);
-  border-radius: var(--sticker-radius) var(--sticker-radius) calc(var(--sticker-radius) - 6px) calc(var(--sticker-radius) - 6px);
-  box-shadow: inset 0 0 0 1px rgba(255,255,255,.34), inset 0 0 22px rgba(255,255,255,.09);
+  border-radius: inherit;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.16) 0%, transparent 13%, transparent 84%, rgba(18,26,43,.10) 100%),
+    linear-gradient(90deg, rgba(255,255,255,.10) 0%, transparent 9%, transparent 91%, rgba(18,26,43,.07) 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,.42),
+    inset 0 0 24px rgba(18,26,43,.16),
+    inset 0 0 56px rgba(18,26,43,.09);
 }
-.sticker-stage img { position: relative; z-index: 1; object-fit: contain; filter: drop-shadow(0 8px 16px rgba(18,26,43,.11)); }
+.sticker-stage img { position: relative; z-index: 1; border-radius: inherit; object-fit: contain; filter: drop-shadow(0 8px 16px rgba(18,26,43,.11)); }
 .sticker-card .sticker-badge,
 .sticker-card .add-button,
 .sticker-card .product-quantity { z-index: 4; }
@@ -1586,7 +1592,7 @@ html.motion-ready .faq-item.snap-tile.is-snapped {
   .sticker-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
   .sticker-card { border-radius: 20px; }
   .sticker-category-group.is-revealed .sticker-card:hover { transform: none; }
-  .sticker-stage { --sticker-edge: 12px; --sticker-radius: 20px; padding: 10px; }
+  .sticker-stage { --sticker-radius: 20px; padding: 0; }
   .sticker-card .add-button { right: 8px; bottom: 8px; width: 36px; height: 36px; font-size: 20px; }
   .sticker-card .product-quantity { right: 8px; bottom: 8px; min-width: 96px; height: 36px; }
   .sticker-info { padding: 11px 11px 13px; }
