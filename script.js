@@ -1109,7 +1109,12 @@ function observeStickerCategories(showcase) {
   const groups = Array.from(showcase.querySelectorAll(".sticker-category-group"));
   if (!groups.length) return;
 
-  // Create a new observer specifically for section entrance animations
+  // Immediate reveal for first group on page load (preserves original behavior)
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => groups[0]?.classList.add("is-revealed"));
+  });
+
+  // New observer for scroll-triggered entrance animations
   const sectionObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
@@ -1120,9 +1125,10 @@ function observeStickerCategories(showcase) {
     });
   }, { threshold: 0.1, rootMargin: "0px 0px -80px 0px" });
 
-  groups.forEach((group, idx) => {
-    sectionObserver.observe(group);
-  });
+  // Observe remaining groups for both is-revealed and scroll animations
+  for (let i = 1; i < groups.length; i++) {
+    sectionObserver.observe(groups[i]);
+  }
 }
 
 function renderStickers(options = {}) {
