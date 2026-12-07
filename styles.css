@@ -1788,16 +1788,10 @@ html.motion-ready .faq-item.snap-tile.is-snapped {
     0 26px 58px rgba(0,0,0,.5),
     inset 0 1.5px 0 rgba(255,255,255,.26);
 }
-@media (hover: hover) and (pointer: fine) {
-  .sticker-card:hover { will-change: box-shadow; }
-  .sticker-card:hover {
-    box-shadow: 0 12px 28px rgba(32,50,88,.08),
-                inset 0 1px 0 rgba(255,255,255,.6);
-  }
-}
 :root[data-theme="dark"] .add-button,
 :root[data-theme="dark"] .product-quantity {
   background: rgba(15,23,42,.82);
+}
 }
 /* Release permanent GPU layers once revealed & skip painting offscreen categories */
 .snap-tile.is-snapped,
