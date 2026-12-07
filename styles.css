@@ -1736,16 +1736,11 @@ html.motion-ready .faq-item.snap-tile.is-snapped {
   transform: scale(.9);
   transition: opacity .3s ease, transform .6s cubic-bezier(.18,.89,.3,1.2);
 }
-.sticker-category-group.is-revealed .sticker-card::before {
-  animation: sticker-splash-wave .85s cubic-bezier(.18,.9,.3,1) calc(var(--card-i, 0) * 34ms) 1;
+.sticker-category-group.is-revealed .sticker-card::before,
+.sticker-category-group.is-revealed .sticker-card::after {
+  animation: none !important;
+  opacity: 0 !important;
 }
-@keyframes sticker-splash-wave {
-  0% { opacity: 0; transform: scale(.9); }
-  22% { opacity: .7; }
-  60% { opacity: .22; }
-  100% { opacity: 0; transform: scale(1.16); }
-}
-@keyframes sticker-card-pop {
   0% { opacity: 0; transform: translate3d(0, 26px, 0) scale(.9) rotate(-1.2deg); }
   62% { opacity: 1; transform: translate3d(0, -5px, 0) scale(1.022) rotate(.5deg); }
   100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
