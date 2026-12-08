@@ -1415,11 +1415,11 @@ document.addEventListener("click", (event) => {
       // reveal the grid cards inside immediately so the fall animation plays
       group.classList.add("st-category-visible");
       requestAnimationFrame(() => {
-        const reveal = group.querySelector(".pack-card-reveal-inner");
+        const reveal = group.querySelector(".pack-card-reveal");
         if (reveal) reveal.style.maxHeight = reveal.scrollHeight + "px";
       });
     } else {
-      const reveal = group?.querySelector(".pack-card-reveal-inner");
+      const reveal = group?.querySelector(".pack-card-reveal");
       if (reveal) reveal.style.maxHeight = "0px";
     }
     return;
