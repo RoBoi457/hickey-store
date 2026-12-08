@@ -2418,60 +2418,6 @@ html.motion-ready .faq-item.snap-tile.is-snapped {
   filter: drop-shadow(0 12px 28px rgba(0,0,0,.55)) contrast(1.04) saturate(1.06);
 }
 
-/* Section entrance: cards slide in slow, smooth, graceful - first 200ms eased, end crisp */
-.sticker-category-group.st-category-visible .sticker-cat-head,
-.sticker-category-group.st-category-visible .sticker-grid {
-  animation: section-slide-in 3s cubic-bezier(.28,0,.42,1) forwards;
-}
-
-/* Head slides in from left - slow start, crisp end */
-.sticker-category-group.st-category-visible .sticker-cat-head {
-  animation: head-slide-in 3.5s cubic-bezier(.34,1.56,.64,1) forwards;
-}
-.sticker-category-group.st-category-visible .sticker-grid {
-  animation: grid-slide-in 3.5s cubic-bezier(.34,1.56,.64,1) .4s forwards;
-}
-
-/* Slide-in keyframes - slow start, crisp intentional end */
-@keyframes head-slide-in {
-  from {
-    transform: translate3d(-90px, 0, 0) scale(.8);
-    opacity: 0;
-  }
-  60% {
-    transform: translate3d(-20px, 0, 0) scale(.95);
-  }
-  to {
-    transform: translate3d(0, 0, 0) scale(1);
-    opacity: 1;
-  }
-}
-
-@keyframes grid-slide-in {
-  from {
-    transform: translate3d(90px, 0, 0) scale(.8);
-    opacity: 0;
-  }
-  60% {
-    transform: translate3d(20px, 0, 0) scale(.95);
-  }
-  to {
-    transform: translate3d(0, 0, 0) scale(1);
-    opacity: 1;
-  }
-}
-
-@keyframes section-slide-in {
-  from {
-    transform: translate3d(0, 20px, 0) scale(.98);
-    opacity: 0;
-  }
-  to {
-    transform: translate3d(0, 0, 0) scale(1);
-    opacity: 1;
-  }
-}
-
 /* Hover: slower, smoother lift and tilt */
 @media (hover: hover) and (pointer: fine) {
   .sticker-card:hover {
