@@ -1260,7 +1260,7 @@ function observeStickerCategories(showcase) {
         sectionObserver.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.05, rootMargin: "0px 0px -60px 0px" });
+  }, { threshold: 0, rootMargin: "0px 0px -80px 0px" });
 
   // Observe all groups for scroll animations
   groups.forEach((group, idx) => {
