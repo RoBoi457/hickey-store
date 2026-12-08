@@ -1325,10 +1325,50 @@ function renderStickers(options = {}) {
   const packsToShow = activeStickerPack === "All" ? shuffledPackOrder : [activeStickerPack];
 
   showcase.dataset.slideDir = direction;
+  const showAsCards = activeStickerPack === "All";
+  showcase.classList.toggle("is-pack-cards", showAsCards);
   showcase.innerHTML = packsToShow.map((pack, groupIndex) => {
     const items = shuffledByPack.get(pack) || [];
     const meta = STICKER_PACK_META[pack] || { subtitle: "Die-cut waterproof vinyl drops.", accent: "#ed2442" };
     const num = String(groupIndex + 1).padStart(2, "0");
+    const previews = items.slice(0, 4);
+    const previewFan = previews.map((item, i) => {
+      const rot = [-10, -3, 4, 11][i] || 0;
+      const y = [8, 0, 2, 10][i] || 0;
+      return '<span class="pack-preview-sticker" style="--pv-i:' + i + ';--pv-rot:' + rot + 'deg;--pv-y:' + y + 'px">' +
+        '<img src="' + escapeHtml(item.image || "") + '" alt="" loading="lazy" draggable="false">' +
+      '</span>';
+    }).join("");
+    const previewNames = previews.map((item) => '<span>' + escapeHtml(item.name || item.title) + '</span>').join("");
+
+    if (showAsCards) {
+      return '<section class="sticker-category-group sticker-pack-card" style="--cat-accent:' + meta.accent + '" data-category-group="' + pack + '">' +
+        '<button class="pack-card-hit" type="button" data-expand-pack="' + escapeHtml(pack) + '" aria-expanded="false" aria-controls="pack-grid-' + groupIndex + '">' +
+          '<span class="pack-card-top">' +
+            '<span class="pack-card-kicker"><span class="pack-card-num">' + num + '</span><span class="pack-card-label">STICKER DROP</span></span>' +
+            '<span class="pack-card-count">' + items.length + ' DESIGNS</span>' +
+          '</span>' +
+          '<span class="pack-card-body">' +
+            '<span class="pack-card-copy">' +
+              '<span class="pack-card-name">' + escapeHtml(pack) + '</span>' +
+              '<span class="pack-card-sub">' + escapeHtml(meta.subtitle) + '</span>' +
+              '<span class="pack-card-cta"><span class="pack-card-cta-dot" aria-hidden="true"></span>PEEK INSIDE <span class="pack-card-cta-arrow" aria-hidden="true">↘</span></span>' +
+            '</span>' +
+            '<span class="pack-card-preview" aria-hidden="true">' +
+              '<span class="pack-card-preview-stage">' + previewFan + '</span>' +
+            '</span>' +
+          '</span>' +
+          '<span class="pack-card-marquee" aria-hidden="true"><span>' + escapeHtml(pack.toUpperCase()) + ' • ' + escapeHtml(pack.toUpperCase()) + ' • ' + escapeHtml(pack.toUpperCase()) + ' • </span></span>' +
+        '</button>' +
+        '<div class="pack-card-reveal" id="pack-grid-' + groupIndex + '">' +
+          '<div class="pack-card-reveal-inner">' +
+            '<div class="pack-card-reveal-head"><span class="pack-card-reveal-title">Inside this drop</span><span class="pack-card-reveal-names">' + previewNames + '</span></div>' +
+            '<div class="sticker-grid">' + items.map((item, idx) => renderStickerCardMarkup(item, idx)).join("") + '</div>' +
+          '</div>' +
+        '</div>' +
+      '</section>';
+    }
+
     return '<section class="sticker-category-group" style="--cat-accent:' + meta.accent + '" data-category-group="' + pack + '">' +
       '<header class="sticker-cat-head">' +
         '<div class="sticker-cat-title-wrap">' +
@@ -1364,6 +1404,24 @@ document.addEventListener("click", (event) => {
     const next = switcher.dataset.switchCollection;
     if (switcher.tagName === "A") event.preventDefault();
     setActiveCollection(next, { scroll: true });
+    return;
+  }
+  const expandPack = event.target.closest("[data-expand-pack]");
+  if (expandPack) {
+    const group = expandPack.closest(".sticker-category-group");
+    const isOpen = group?.classList.toggle("is-open");
+    expandPack.setAttribute("aria-expanded", String(!!isOpen));
+    if (isOpen) {
+      // reveal the grid cards inside immediately so the fall animation plays
+      group.classList.add("st-category-visible");
+      requestAnimationFrame(() => {
+        const reveal = group.querySelector(".pack-card-reveal-inner");
+        if (reveal) reveal.style.maxHeight = reveal.scrollHeight + "px";
+      });
+    } else {
+      const reveal = group?.querySelector(".pack-card-reveal-inner");
+      if (reveal) reveal.style.maxHeight = "0px";
+    }
     return;
   }
   const packBtn = event.target.closest("[data-pack]");
