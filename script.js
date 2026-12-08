@@ -1240,6 +1240,12 @@ function observeStickerCategories(showcase) {
   const groups = Array.from(showcase.querySelectorAll(".sticker-category-group"));
   if (!groups.length) return;
 
+  // Fallback: if we can't observe, reveal everything immediately so cards never stay hidden.
+  if (!("IntersectionObserver" in window)) {
+    groups.forEach((group) => group.classList.add("is-revealed", "st-category-visible"));
+    return;
+  }
+
   // Immediate reveal for first group on page load (preserves original behavior)
   requestAnimationFrame(() => {
     requestAnimationFrame(() => groups[0]?.classList.add("is-revealed"));
