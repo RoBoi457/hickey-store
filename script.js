@@ -1185,8 +1185,33 @@ function packDoodleShapes(pack, accent) {
       shape + '</g></svg>'
     );
   }
+  // Loud spray anchors hugging both side panels so each card reads as a graffiti wall.
+  const sideHero = ["burst2", "spray", "star", "scribbleBig", "wavy", "zap"][packsSeedFor(pack)];
+  parts.push(
+    '<svg class="pack-doodle doodle-pop" viewBox="0 0 36 36" aria-hidden="true" focusable="false" ' +
+    'style="left:1.5%;top:36%;width:78px;height:78px;--dr:-16deg;animation-delay:1.1s">' +
+    '<g fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke">' + S[sideHero] + '</g></svg>'
+  );
+  parts.push(
+    '<svg class="pack-doodle doodle-ink" viewBox="0 0 36 36" aria-hidden="true" focusable="false" ' +
+    'style="left:92%;top:28%;width:68px;height:68px;--dr:12deg;animation-delay:2.2s">' +
+    '<g fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke">' + S[sideHero] + '</g></svg>'
+  );
   return '<span class="pack-card-doodle" style="--doodle-accent:' + accent + '" aria-hidden="true">' + parts.join("") + '</span>';
 }
+
+function packsSeedFor(pack) {
+  let seed = 7;
+  for (let i = 0; i < pack.length; i += 1) seed = (seed * 31 + pack.charCodeAt(i)) >>> 0;
+  return ["burst2", "spray", "star", "scribbleBig", "wavy", "zap"][seed % 6];
+}
+
+// Site-harmonious accent per real pack (navy/cream/yellow family, one loud note each).
+const PACK_ACCENTS = {
+  "Anime": "#45baf0", "Brands": "#f7c948", "Cartoons": "#ff7a59",
+  "Characters": "#a855f7", "Featured": "#10b981", "Girlie Pop": "#ff5d8f",
+  "Music": "#f59e0b", "Superheroes": "#ed2442", "TV Shows/Movies": "#7c5cff"
+};
 
 const CUSTOM_PACK_FILTER = "Custom Packs";
 
@@ -1410,7 +1435,7 @@ function renderStickers(options = {}) {
   showcase.classList.toggle("is-pack-cards", showAsCards);
   showcase.innerHTML = packsToShow.map((pack, groupIndex) => {
     const items = shuffledByPack.get(pack) || [];
-    const meta = STICKER_PACK_META[pack] || { subtitle: "Die-cut waterproof vinyl drops.", accent: "#ed2442" };
+    const meta = STICKER_PACK_META[pack] || { subtitle: "Die-cut waterproof vinyl drops.", accent: PACK_ACCENTS[pack] || "#ed2442" };
     const num = String(groupIndex + 1).padStart(2, "0");
     const previews = items.slice(0, 4);
     const previewFan = previews.map((item, i) => {
@@ -1468,6 +1493,22 @@ function renderStickers(options = {}) {
       '<div class="sticker-grid">' + items.map((item, idx) => renderStickerCardMarkup(item, idx)).join("") + '</div>' +
     '</section>';
   }).join("");
+
+  if (showAsCards) {
+    showcase.querySelectorAll(".sticker-pack-card").forEach((group) => {
+      group.classList.add("is-open");
+      const hit = group.querySelector("[data-expand-pack]");
+      if (hit) hit.setAttribute("aria-expanded", "true");
+      const reveal = group.querySelector(".pack-card-reveal");
+      if (reveal) {
+        // Default-open must paint instantly, not animate in from collapsed.
+        reveal.style.transition = "none";
+        reveal.style.maxHeight = reveal.scrollHeight + "px";
+        void reveal.offsetHeight;
+        reveal.style.transition = "";
+      }
+    });
+  }
 
   renderProductControls();
   observeStickerCategories(showcase);
