@@ -92,6 +92,11 @@ export const STICKER_ENTRIES = [
     15
   ],
   [
+    "stk-brands-tired",
+    "Tired",
+    15
+  ],
+  [
     "stk-cartoons-3-bears",
     "3 Bears",
     15
@@ -164,6 +169,11 @@ export const STICKER_ENTRIES = [
   [
     "stk-cartoons-no-idea",
     "No Idea",
+    15
+  ],
+  [
+    "stk-cartoons-no-puff-no-power",
+    "No Puff No Power",
     15
   ],
   [
@@ -274,6 +284,11 @@ export const STICKER_ENTRIES = [
   [
     "stk-featured-11-11",
     "11:11",
+    15
+  ],
+  [
+    "stk-featured-alexander",
+    "Alexander",
     15
   ],
   [
@@ -447,6 +462,51 @@ export const STICKER_ENTRIES = [
     15
   ],
   [
+    "stk-packs-to-sell-anime",
+    "Anime",
+    15
+  ],
+  [
+    "stk-packs-to-sell-brands",
+    "bRands",
+    15
+  ],
+  [
+    "stk-packs-to-sell-cartoon",
+    "Cartoon",
+    15
+  ],
+  [
+    "stk-packs-to-sell-featured",
+    "featured",
+    15
+  ],
+  [
+    "stk-packs-to-sell-girly-pop",
+    "girly pop",
+    15
+  ],
+  [
+    "stk-packs-to-sell-superheros",
+    "superheros",
+    15
+  ],
+  [
+    "stk-packs-to-show-pack-to-go-as-3rd-image-1",
+    "pack to go as 3rd image-1",
+    15
+  ],
+  [
+    "stk-packs-to-show-pack-to-go-as-3rd-image-2",
+    "pack to go as 3rd image-2",
+    15
+  ],
+  [
+    "stk-packs-to-show-pack-to-go-as-3rd-image-3",
+    "pack to go as 3rd image-3",
+    15
+  ],
+  [
     "stk-superheroes-bathman",
     "Bathman",
     15
@@ -527,6 +587,11 @@ export const STICKER_ENTRIES = [
     15
   ],
   [
+    "stk-tv-shows-movies-rachael",
+    "Rachael",
+    15
+  ],
+  [
     "stk-tv-shows-movies-real-world-sucks",
     "Real World Sucks",
     15
@@ -570,7 +635,7 @@ export const FEATURED_PACK_CATALOG = Object.fromEntries(
 export const CUSTOM_PACK_ID = "custom-pack";
 
 export const CUSTOM_PACK_CATALOG = {
-  [CUSTOM_PACK_ID]: { name: "Build Your Own Custom Sticker Pack", price: 129, category: "sticker-pack" }
+  [CUSTOM_PACK_ID]: { name: "Build Your Own Custom Sticker Pack", price: 99, category: "sticker-pack" }
 };
 
 export const CATALOG = {
