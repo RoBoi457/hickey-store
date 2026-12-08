@@ -19,412 +19,517 @@ export const STICKER_ENTRIES = [
   [
     "stk-anime-daaaaamn",
     "Daaaaamn",
-    29
+    15
+  ],
+  [
+    "stk-anime-go-die",
+    "Go Die",
+    15
   ],
   [
     "stk-anime-naruto",
     "Naruto",
-    29
+    15
   ],
   [
     "stk-anime-ok",
     "Ok",
-    29
+    15
   ],
   [
     "stk-brands-aaj-tak",
     "Aaj Tak",
-    29
+    15
   ],
   [
     "stk-brands-bad-bull",
     "Bad Bull",
-    29
+    15
   ],
   [
     "stk-brands-fedup",
     "FedUp",
-    29
+    15
   ],
   [
     "stk-brands-github",
     "GitHub",
-    29
+    15
   ],
   [
     "stk-brands-godgpt",
     "GodGPT",
-    29
+    15
   ],
   [
     "stk-brands-hotmess",
     "Hotmess",
-    29
+    15
   ],
   [
     "stk-brands-just-putitin",
     "Just Putitin",
-    29
+    15
   ],
   [
     "stk-brands-locked-in",
     "Locked In",
-    29
+    15
   ],
   [
     "stk-brands-mcdonald-s",
     "McDonald's",
-    29
+    15
   ],
   [
     "stk-brands-only-gains",
     "Only Gains",
-    29
+    15
   ],
   [
     "stk-brands-plsstop",
     "plsstop",
-    29
+    15
   ],
   [
     "stk-cartoons-3-bears",
     "3 Bears",
-    29
+    15
+  ],
+  [
+    "stk-cartoons-burger-bear",
+    "Burger Bear",
+    15
   ],
   [
     "stk-cartoons-burger-buns",
     "Burger Buns?",
-    29
+    15
   ],
   [
     "stk-cartoons-charizard",
     "Charizard",
-    29
+    15
   ],
   [
     "stk-cartoons-crychuu",
     "Crychuu",
-    29
+    15
   ],
   [
     "stk-cartoons-doraemon",
     "Doraemon",
-    29
+    15
   ],
   [
     "stk-cartoons-fix-it",
     "Fix it?",
-    29
+    15
   ],
   [
     "stk-cartoons-fuck",
     "Fuck",
-    29
+    15
+  ],
+  [
+    "stk-cartoons-hold-me-back-bear",
+    "Hold me back Bear",
+    15
+  ],
+  [
+    "stk-cartoons-killer-bear",
+    "Killer Bear",
+    15
   ],
   [
     "stk-cartoons-mitsy",
     "Mitsy",
-    29
+    15
   ],
   [
     "stk-cartoons-monkey",
     "Monkey",
-    29
+    15
   ],
   [
     "stk-cartoons-motu",
     "Motu",
-    29
+    15
   ],
   [
     "stk-cartoons-nanny",
     "Nanny",
-    29
+    15
   ],
   [
     "stk-cartoons-no-idea",
     "No Idea",
-    29
+    15
   ],
   [
     "stk-cartoons-pikachu",
     "Pikachu",
-    29
+    15
   ],
   [
     "stk-cartoons-pizza-bear",
     "Pizza Bear",
-    29
+    15
   ],
   [
     "stk-cartoons-psyduck",
     "Psyduck",
-    29
+    15
   ],
   [
-    "stk-cartoons-robin",
-    "Robin",
-    29
+    "stk-cartoons-scared-bear",
+    "Scared Bear",
+    15
   ],
   [
     "stk-cartoons-shy-shinchan",
     "Shy Shinchan",
-    29
+    15
   ],
   [
     "stk-cartoons-sleeping-bear",
     "Sleeping Bear",
-    29
+    15
   ],
   [
     "stk-cartoons-sleepy-chan",
     "Sleepy-chan",
-    29
+    15
   ],
   [
     "stk-cartoons-squirtle",
     "Squirtle",
-    29
+    15
   ],
   [
     "stk-cartoons-tantrum-chan",
     "Tantrum-Chan",
-    29
+    15
   ],
   [
     "stk-cartoons-teen-titans-go",
     "Teen Titans Go!",
-    29
+    15
   ],
   [
     "stk-cartoons-unproducktive",
     "Unproducktive",
-    29
+    15
+  ],
+  [
+    "stk-cartoons-we-bare-bears",
+    "We Bare Bears",
+    15
   ],
   [
     "stk-characters-american-psycho",
     "American Psycho",
-    29
+    15
   ],
   [
     "stk-characters-dr-house",
     "Dr. House",
-    29
+    15
+  ],
+  [
+    "stk-characters-godfather",
+    "Godfather",
+    15
+  ],
+  [
+    "stk-characters-jay-gatsby",
+    "Jay Gatsby",
+    15
+  ],
+  [
+    "stk-characters-joker",
+    "Joker",
+    15
   ],
   [
     "stk-characters-ross",
     "Ross",
-    29
+    15
+  ],
+  [
+    "stk-characters-thomas-shelby",
+    "Thomas Shelby",
+    15
   ],
   [
     "stk-characters-tyler-durden",
     "Tyler Durden",
-    29
+    15
+  ],
+  [
+    "stk-characters-walter-white",
+    "Walter White",
+    15
+  ],
+  [
+    "stk-featured-11-11",
+    "11:11",
+    15
   ],
   [
     "stk-featured-aukat-me-raha-kar",
     "Aukat Me Raha Kar",
-    29
+    15
   ],
   [
     "stk-featured-avoid-injury",
     "Avoid Injury",
-    29
+    15
   ],
   [
     "stk-featured-cfa",
     "CFA",
-    29
+    15
   ],
   [
     "stk-featured-glorious-purpose",
     "Glorious Purpose",
-    29
+    15
   ],
   [
     "stk-featured-i-need-more-space",
     "I Need More Space",
-    29
+    15
   ],
   [
     "stk-featured-i-saw-that",
     "I saw that",
-    29
+    15
   ],
   [
     "stk-featured-it-izz-what-it-izz",
     "It izz what it izz",
-    29
+    15
   ],
   [
     "stk-featured-mission-passed",
     "Mission Passed",
-    29
+    15
   ],
   [
     "stk-featured-na-i-m-good",
     "Na I'm Good",
-    29
+    15
   ],
   [
     "stk-featured-no-internet",
     "No Internet",
-    29
+    15
   ],
   [
     "stk-featured-protein-sheikh",
     "Protein Sheikh",
-    29
+    15
+  ],
+  [
+    "stk-featured-sexy-skull",
+    "Sexy Skull",
+    15
+  ],
+  [
+    "stk-featured-syllabus-ho-gaya",
+    "Syllabus Ho Gaya?",
+    15
   ],
   [
     "stk-featured-wanted",
     "Wanted",
-    29
+    15
   ],
   [
     "stk-featured-weirdly-free",
     "Weirdly Free",
-    29
+    15
   ],
   [
     "stk-girlie-pop-bow",
     "Bow",
-    29
+    15
+  ],
+  [
+    "stk-girlie-pop-butterfly",
+    "Butterfly",
+    15
   ],
   [
     "stk-girlie-pop-cute-but-psycho",
     "Cute but Psycho",
-    29
+    15
   ],
   [
     "stk-girlie-pop-diva",
     "Diva",
-    29
+    15
   ],
   [
     "stk-girlie-pop-kaleshi-aurat",
     "Kaleshi Aurat",
-    29
+    15
   ],
   [
     "stk-girlie-pop-main-character",
     "Main Character",
-    29
+    15
+  ],
+  [
+    "stk-girlie-pop-star",
+    "Star",
+    15
+  ],
+  [
+    "stk-girlie-pop-too-pretty",
+    "Too pretty",
+    15
   ],
   [
     "stk-music-ac-dc",
     "AC DC",
-    29
+    15
   ],
   [
     "stk-music-arijit-singh",
     "Arijit Singh",
-    29
+    15
   ],
   [
     "stk-music-closer",
     "Closer",
-    29
+    15
   ],
   [
     "stk-music-creep",
     "Creep",
-    29
+    15
   ],
   [
     "stk-music-husn",
     "Husn",
-    29
+    15
   ],
   [
     "stk-music-night-changes",
     "Night Changes",
-    29
+    15
   ],
   [
     "stk-music-pink-flyod",
     "Pink Flyod",
-    29
+    15
   ],
   [
     "stk-music-the-beetles",
     "The Beetles",
-    29
+    15
+  ],
+  [
+    "stk-superheroes-bathman",
+    "Bathman",
+    15
   ],
   [
     "stk-superheroes-batman",
     "Batman",
-    29
+    15
+  ],
+  [
+    "stk-superheroes-danger-man",
+    "Danger Man",
+    15
   ],
   [
     "stk-superheroes-deadpool",
     "Deadpool",
-    29
+    15
+  ],
+  [
+    "stk-superheroes-dr-doom",
+    "Dr. Doom",
+    15
   ],
   [
     "stk-superheroes-middle-finger-man",
     "Middle Finger Man",
-    29
+    15
+  ],
+  [
+    "stk-superheroes-spiderman",
+    "Spiderman",
+    15
+  ],
+  [
+    "stk-superheroes-spiderman-emblem",
+    "Spiderman Emblem",
+    15
   ],
   [
     "stk-tv-shows-movies-central-perk",
     "Central Perk",
-    29
+    15
   ],
   [
     "stk-tv-shows-movies-feminist",
     "Feminist",
-    29
+    15
   ],
   [
     "stk-tv-shows-movies-i-wish-i-could",
     "I wish I could",
-    29
+    15
   ],
   [
     "stk-tv-shows-movies-i-ll-be-there-for-you",
     "I'll be There for You",
-    29
+    15
   ],
   [
     "stk-tv-shows-movies-i-m-fine",
     "I'm Fine",
-    29
+    15
   ],
   [
     "stk-tv-shows-movies-jon-snow",
     "Jon Snow",
-    29
+    15
   ],
   [
     "stk-tv-shows-movies-my-eyes",
     "My Eyes",
-    29
+    15
   ],
   [
     "stk-tv-shows-movies-real-world-sucks",
     "Real World Sucks",
-    29
+    15
   ],
   [
     "stk-tv-shows-movies-stronghold",
     "Stronghold",
-    29
+    15
   ],
   [
     "stk-tv-shows-movies-the-hound",
     "The Hound",
-    29
+    15
   ],
   [
     "stk-tv-shows-movies-valar-morghulis",
     "Valar Morghulis",
-    29
+    15
   ],
   [
     "stk-tv-shows-movies-win-or-die",
     "Win or Die",
-    29
+    15
   ]
 ];
 
