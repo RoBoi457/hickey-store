@@ -2991,194 +2991,193 @@ html.motion-ready .sticker-category-group.st-category-visible .sticker-card {
   color: rgba(17,24,39,.78) !important;
 }
 
-/* --- Hickey Editorial Glass Category Banner (replaces graffiti ribbon) --- */
+/* --- Refined Vibrant Category Ribbon (keeps vibrant energy, fits Hickey theme) --- */
 .pack-card-hit {
-  gap: 8px;
-  padding: 20px 26px 24px;
-  border: 1px solid rgba(255,255,255,.90);
-  border-radius: 28px;
+  gap: 10px;
+  padding: 0;
+  border: 1.5px solid color-mix(in srgb, var(--cat-accent, #ed2442) 32%, rgba(255,255,255,.88));
+  border-radius: 26px;
   background:
-    radial-gradient(ellipse 52% 95% at 100% 50%, color-mix(in srgb, var(--cat-accent, #ed2442) 18%, transparent) 0%, transparent 72%),
-    radial-gradient(ellipse 40% 80% at 6% 10%, color-mix(in srgb, var(--cat-accent, #45baf0) 11%, transparent) 0%, transparent 68%),
-    linear-gradient(135deg, rgba(255,255,255,.84), rgba(244,248,255,.64));
+    radial-gradient(circle at 0% 45%, color-mix(in srgb, var(--cat-accent, #ed2442) 34%, transparent) 0%, transparent 46%),
+    radial-gradient(circle at 100% 35%, color-mix(in srgb, var(--cat-accent, #ed2442) 38%, transparent) 0%, transparent 50%),
+    radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--cat-accent, #121a2b) 16%, transparent) 1px, transparent 1.5px) 0 0 / 14px 14px,
+    linear-gradient(135deg, color-mix(in srgb, var(--cat-paper, #fffdf3) 82%, #ffffff), color-mix(in srgb, var(--cat-accent, #ed2442) 10%, #ffffff));
   color: var(--ink);
-  box-shadow: 0 18px 46px rgba(32,50,88,.08), inset 0 1.5px 0 rgba(255,255,255,.98);
+  box-shadow: 0 18px 44px color-mix(in srgb, var(--cat-accent, #121a2b) 20%, rgba(18,26,43,.10)), inset 0 1.5px 0 rgba(255,255,255,.92);
   transform: none;
-  backdrop-filter: blur(18px) saturate(135%);
-  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  overflow: hidden;
   transition: transform .32s cubic-bezier(.22,.8,.26,1), box-shadow .32s ease, border-color .25s ease;
 }
 .pack-card-hit::before {
-  background: linear-gradient(125deg, rgba(255,255,255,.45) 0%, rgba(255,255,255,0) 48%);
-  opacity: .7;
+  background: linear-gradient(118deg, rgba(255,255,255,.45) 0%, rgba(255,255,255,0) 45%);
+  opacity: .55;
 }
 .pack-card-hit:hover,
 .pack-card-hit:focus-visible {
-  transform: translateY(-3px);
-  border-color: rgba(255,255,255,1);
-  box-shadow: 0 24px 56px rgba(32,50,88,.13), inset 0 1.5px 0 rgba(255,255,255,1);
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--cat-accent, #ed2442) 55%, rgba(255,255,255,.95));
+  box-shadow: 0 24px 56px color-mix(in srgb, var(--cat-accent, #121a2b) 28%, rgba(18,26,43,.14)), inset 0 1.5px 0 rgba(255,255,255,1);
 }
-.pack-card-doodle,
-.pack-card-marquee,
-.pack-preview-tape,
-.pack-preview-meta {
-  display: none !important;
+/* Keep doodles playful & vibrant, but softer and without jarring jitter */
+.pack-card-doodle {
+  display: block !important;
+  opacity: .38;
+  inset: 22px 0 18px;
 }
+.pack-doodle.title-glyph {
+  opacity: .55;
+  filter: none;
+}
+.pack-card-hit:hover .pack-doodle {
+  animation: none;
+  transform: rotate(calc(var(--dr, 0deg) + 3deg)) scale(calc(var(--ds, 1) * 1.05));
+}
+/* Sleek vibrant top accent bar */
 .pack-card-top {
-  padding: 0;
-  border-bottom: 0;
-  background: transparent;
-  color: var(--muted);
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: .16em;
-}
-.pack-card-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 5px 12px 5px 7px;
-  border: 1px solid rgba(18,26,43,.08);
-  border-radius: 999px;
-  background: rgba(255,255,255,.72);
-  color: var(--ink);
-}
-.pack-card-num {
-  width: 20px;
-  height: 20px;
-  border: 0;
-  border-radius: 50%;
-  background: var(--cat-accent, var(--red));
+  padding: 6px 18px;
+  border-bottom: 1px solid rgba(255,255,255,.22);
+  background: linear-gradient(90deg, var(--cat-accent, #ed2442), color-mix(in srgb, var(--cat-accent, #ed2442) 78%, #121a2b));
   color: #ffffff;
   font-size: 10px;
   font-weight: 800;
+  letter-spacing: .16em;
 }
-.pack-card-label {
-  color: var(--muted);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: .14em;
+.pack-card-num {
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid rgba(255,255,255,.85);
+  border-radius: 50%;
+  background: rgba(255,255,255,.16);
+  color: #ffffff;
+  font-size: 9px;
 }
 .pack-card-count {
-  padding: 5px 12px;
+  padding: 2px 10px;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--cat-accent, var(--red)) 12%, rgba(255,255,255,.75));
-  color: var(--ink);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: .06em;
+  background: rgba(255,255,255,.20);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .08em;
 }
 .pack-card-body {
   grid-template-columns: minmax(0, 1.05fr) minmax(240px, .95fr);
-  gap: 20px;
-  padding: 10px 4px 2px;
+  gap: 18px;
+  padding: 18px 26px 12px;
 }
 .pack-card-copy {
   gap: 8px;
 }
+/* Punchy editorial title with subtle vibrant accent pop (no messy 3-layer black shadow) */
 .pack-card-name {
   max-width: none;
   font-family: var(--serif);
-  font-size: clamp(1.9rem, 3.4vw, 2.95rem);
-  font-weight: 500;
+  font-size: clamp(2.1rem, 3.8vw, 3.35rem);
+  font-weight: 700;
   letter-spacing: -.03em;
-  line-height: 1.06;
+  line-height: 1.03;
   text-transform: none;
-  color: var(--ink);
+  color: #121a2b;
   transform: none;
-  text-shadow: none;
+  text-shadow: 0 2px 0 color-mix(in srgb, var(--cat-accent, #ed2442) 38%, transparent);
 }
 .pack-card-sub {
-  max-width: 38ch;
-  color: var(--muted);
+  max-width: 36ch;
+  color: rgba(18,26,43,.74);
   font-size: 14px;
-  font-weight: 500;
-  line-height: 1.5;
+  font-weight: 600;
+  line-height: 1.45;
 }
+/* Clean rounded sticker fan (keep playful tilt & subtle name pill, drop yellow tape & harsh black outline) */
 .pack-card-preview {
-  min-height: 165px;
-  max-width: 520px;
-  aspect-ratio: 16 / 7.5;
+  min-height: 175px;
+  max-width: 560px;
+  aspect-ratio: 16 / 8;
 }
 .pack-preview-sticker {
-  width: 36%;
-  transition: transform .42s cubic-bezier(.22,.8,.26,1);
+  width: 39%;
+  transition: transform .4s cubic-bezier(.22,.8,.26,1);
 }
 .pack-preview-paper {
   padding: 6px;
-  border: 1px solid rgba(255,255,255,.95);
+  border: 1.5px solid rgba(255,255,255,.95);
   border-radius: 16px;
-  background: rgba(255,255,255,.92);
-  box-shadow: 0 12px 28px rgba(18,26,43,.13);
-  overflow: hidden;
+  background: rgba(255,255,255,.96);
+  box-shadow: 0 12px 26px rgba(18,26,43,.16);
+  overflow: visible;
 }
 .pack-preview-paper img {
   border-radius: 11px;
   background: #ffffff;
 }
-.pack-card-hit:hover .pack-preview-sticker:nth-child(1) { transform: translate(-50%,-50%) rotate(calc(var(--pv-rot) - 6deg)) translateY(calc(var(--pv-y) - 10px)) scale(1.06); }
-.pack-card-hit:hover .pack-preview-sticker:nth-child(2) { transform: translate(-50%,-50%) rotate(calc(var(--pv-rot) + 4deg)) translateY(calc(var(--pv-y) - 14px)) scale(1.08); }
-.pack-card-hit:hover .pack-preview-sticker:nth-child(3) { transform: translate(-50%,-50%) rotate(calc(var(--pv-rot) - 4deg)) translateY(calc(var(--pv-y) - 12px)) scale(1.08); }
-.pack-card-hit:hover .pack-preview-sticker:nth-child(4) { transform: translate(-50%,-50%) rotate(calc(var(--pv-rot) + 6deg)) translateY(calc(var(--pv-y) - 10px)) scale(1.06); }
+.pack-preview-tape {
+  display: none !important;
+}
+.pack-preview-meta {
+  display: inline-flex !important;
+  left: 8px;
+  bottom: -9px;
+  height: 20px;
+  padding: 0 8px;
+  transform: none;
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 999px;
+  background: var(--cat-accent, #ed2442);
+  color: #ffffff;
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  box-shadow: 0 6px 14px rgba(18,26,43,.18);
+}
+.pack-preview-idx {
+  color: rgba(255,255,255,.82);
+}
+.pack-card-hit:hover .pack-preview-sticker:nth-child(1) { transform: translate(-50%,-50%) rotate(calc(var(--pv-rot) - 7deg)) translateY(calc(var(--pv-y) - 14px)) scale(1.08); }
+.pack-card-hit:hover .pack-preview-sticker:nth-child(2) { transform: translate(-50%,-50%) rotate(calc(var(--pv-rot) + 5deg)) translateY(calc(var(--pv-y) - 20px)) scale(1.10); }
+.pack-card-hit:hover .pack-preview-sticker:nth-child(3) { transform: translate(-50%,-50%) rotate(calc(var(--pv-rot) - 5deg)) translateY(calc(var(--pv-y) - 16px)) scale(1.10); }
+.pack-card-hit:hover .pack-preview-sticker:nth-child(4) { transform: translate(-50%,-50%) rotate(calc(var(--pv-rot) + 7deg)) translateY(calc(var(--pv-y) - 12px)) scale(1.08); }
+
+/* Keep sleek vibrant bottom marquee strip, flush inside the rounded card */
+.pack-card-marquee {
+  display: block !important;
+  margin: 0;
+  padding: 5px 0;
+  transform: none;
+  border-top: 1px solid rgba(255,255,255,.22);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--cat-accent, #ed2442) 86%, #121a2b), var(--cat-accent, #ed2442));
+  color: #ffffff;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .22em;
+}
 
 /* Dark mode harmony */
 :root[data-theme="dark"] .pack-card-hit {
-  border-color: rgba(255,255,255,.14);
+  border-color: color-mix(in srgb, var(--cat-accent, #ed2442) 45%, rgba(255,255,255,.16));
   background:
-    radial-gradient(ellipse 52% 95% at 100% 50%, color-mix(in srgb, var(--cat-accent, #ed2442) 24%, transparent) 0%, transparent 72%),
-    radial-gradient(ellipse 40% 80% at 6% 10%, color-mix(in srgb, var(--cat-accent, #45baf0) 14%, transparent) 0%, transparent 68%),
-    linear-gradient(135deg, rgba(22,33,55,.82), rgba(13,20,36,.72));
+    radial-gradient(circle at 0% 45%, color-mix(in srgb, var(--cat-accent, #ed2442) 34%, transparent) 0%, transparent 48%),
+    radial-gradient(circle at 100% 35%, color-mix(in srgb, var(--cat-accent, #ed2442) 40%, transparent) 0%, transparent 52%),
+    radial-gradient(circle at 1px 1px, rgba(255,255,255,.08) 1px, transparent 1.5px) 0 0 / 14px 14px,
+    linear-gradient(135deg, rgba(22,32,54,.92), rgba(14,20,36,.88));
   color: #f4f7ff;
-  box-shadow: 0 20px 52px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.12);
-}
-:root[data-theme="dark"] .pack-card-hit:hover,
-:root[data-theme="dark"] .pack-card-hit:focus-visible {
-  border-color: rgba(255,255,255,.24);
-  box-shadow: 0 26px 60px rgba(0,0,0,.52), inset 0 1px 0 rgba(255,255,255,.16);
-}
-:root[data-theme="dark"] .pack-card-kicker {
-  border-color: rgba(255,255,255,.12);
-  background: rgba(255,255,255,.07);
-  color: #f4f7ff;
-}
-:root[data-theme="dark"] .pack-card-label {
-  color: rgba(240,244,252,.72);
-}
-:root[data-theme="dark"] .pack-card-count {
-  background: color-mix(in srgb, var(--cat-accent, #ed2442) 24%, rgba(255,255,255,.08));
-  color: #f4f7ff;
+  box-shadow: 0 20px 52px rgba(0,0,0,.48), inset 0 1px 0 rgba(255,255,255,.14);
 }
 :root[data-theme="dark"] .pack-card-name {
-  color: #f4f7ff;
+  color: #ffffff;
+  text-shadow: 0 2px 14px color-mix(in srgb, var(--cat-accent, #ed2442) 45%, transparent);
 }
 :root[data-theme="dark"] .pack-card-sub {
-  color: #9aa5b9;
+  color: rgba(240,244,252,.78);
 }
-:root[data-theme="dark"] .pack-preview-paper {
-  border-color: rgba(255,255,255,.18);
-  background: rgba(255,255,255,.94);
-  box-shadow: 0 14px 32px rgba(0,0,0,.45);
+:root[data-theme="dark"] .doodle-ink {
+  stroke: rgba(255,255,255,.24);
 }
 
 @media (max-width: 760px) {
-  .pack-card-hit {
-    padding: 16px 16px 18px;
-    border-radius: 22px;
-  }
-  .pack-card-body {
-    grid-template-columns: 1fr;
-    gap: 14px;
-    padding: 8px 2px 0;
-  }
-  .pack-card-preview {
-    min-height: 120px;
-    aspect-ratio: 16 / 7;
-  }
-  .pack-preview-paper {
-    padding: 4px;
-    border-radius: 12px;
-  }
-  .pack-preview-paper img {
-    border-radius: 8px;
-  }
+  .pack-card-hit { border-radius: 20px; }
+  .pack-card-top { padding: 5px 14px; }
+  .pack-card-body { grid-template-columns: 1fr; gap: 12px; padding: 14px 16px 10px; }
+  .pack-card-preview { min-height: 128px; aspect-ratio: 16 / 7.5; }
+  .pack-preview-paper { padding: 4px; border-radius: 12px; }
+  .pack-preview-paper img { border-radius: 8px; }
 }

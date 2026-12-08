@@ -265,7 +265,7 @@ function extractImagePanelTone(img) {
 }
 
 function applyCardPanelTone(card, slideIndex) {
-  if (!card) return;
+  if (!card || (!card.classList.contains("sticker-card") && !card.classList.contains("featured-pack-card"))) return;
   const info = card.querySelector(".product-info");
   if (!info) return;
   const slides = card.querySelectorAll(".card-carousel-slide img");
@@ -287,7 +287,7 @@ function applyCardPanelTone(card, slideIndex) {
 
 function paintCardPanelsIn(container) {
   if (!container) return;
-  container.querySelectorAll(".product-card").forEach((card) => applyCardPanelTone(card));
+  container.querySelectorAll(".sticker-card, .featured-pack-card").forEach((card) => applyCardPanelTone(card));
 }
 
 document.documentElement.classList.add("motion-ready");
@@ -1188,7 +1188,6 @@ function bindProductGridEvents(gridElement) {
 }
 
 bindProductGridEvents(document.getElementById("product-grid"));
-paintCardPanelsIn(document.getElementById("product-grid"));
 bindProductGridEvents(document.getElementById("sticker-showcase"));
 
 // --- Cursor-reactive tilt for sticker cards ---
