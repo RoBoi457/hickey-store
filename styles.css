@@ -1559,7 +1559,11 @@ html.motion-ready .faq-item.snap-tile.is-snapped {
 .sticker-showcase[data-slide-dir="left"] .sticker-card {
   transform: translate3d(-46px, 16px, 0) scale(.955);
 }
-.sticker-category-group.is-revealed .sticker-card {
+/* Settled state for both the first (is-revealed) group and every
+   scroll-triggered (st-category-visible) group. Keeping this explicit also
+   neutralises any leftover pack-switch slide offsets once the cards land. */
+.sticker-category-group.is-revealed .sticker-card,
+.sticker-category-group.st-category-visible .sticker-card {
   opacity: 1;
   transform: translate3d(0, 0, 0) scale(1);
 }
@@ -1570,19 +1574,20 @@ html.motion-ready .faq-item.snap-tile.is-snapped {
    `backwards` only, so once settled the normal hover transform takes over. */
 html.motion-ready .sticker-category-group:not(.is-revealed):not(.st-category-visible) .sticker-card {
   opacity: 0;
-  transform: translate3d(0, -26px, 0) scale(.965);
+  transform: translate3d(0, -22px, 0) scale(.97);
+  will-change: auto;
 }
 html.motion-ready .sticker-category-group.is-revealed .sticker-card,
 html.motion-ready .sticker-category-group.st-category-visible .sticker-card {
-  animation: sticker-card-settle .62s cubic-bezier(.16, 1, .3, 1) backwards;
-  animation-delay: calc(var(--card-i, 0) * 40ms);
+  animation: sticker-card-settle .58s cubic-bezier(.16, 1, .3, 1) backwards;
+  animation-delay: calc(min(var(--card-i, 0), 10) * 32ms);
 }
 @keyframes sticker-card-settle {
   0% {
     opacity: 0;
-    transform: translate3d(0, -26px, 0) scale(.965);
+    transform: translate3d(0, -22px, 0) scale(.97);
   }
-  55% {
+  60% {
     opacity: 1;
   }
   100% {
@@ -1590,7 +1595,8 @@ html.motion-ready .sticker-category-group.st-category-visible .sticker-card {
     transform: translate3d(0, 0, 0) scale(1);
   }
 }
-.sticker-category-group.is-revealed .sticker-card:hover {
+.sticker-category-group.is-revealed .sticker-card:hover,
+.sticker-category-group.st-category-visible .sticker-card:hover {
   transition: transform .16s cubic-bezier(.2,.8,.3,1), box-shadow .28s ease, border-color .28s ease;
   transform:
     perspective(900px)
@@ -1801,7 +1807,8 @@ html.motion-ready .sticker-category-group.st-category-visible .sticker-card {
     inset 0 1.5px 0 rgba(255,255,255,.22),
     inset 0 -1px 0 rgba(255,255,255,.08);
 }
-.sticker-category-group.is-revealed .sticker-card:hover {
+.sticker-category-group.is-revealed .sticker-card:hover,
+.sticker-category-group.st-category-visible .sticker-card:hover {
   box-shadow:
     0 24px 52px rgba(32,50,88,.16),
     inset 0 1.5px 0 rgba(255,255,255,1);
@@ -1813,8 +1820,11 @@ html.motion-ready .sticker-category-group.st-category-visible .sticker-card {
 /* Release permanent GPU layers once revealed & skip painting offscreen categories */
 .snap-tile.is-snapped,
 .sticker-category-group.is-revealed .sticker-cat-head,
+.sticker-category-group.st-category-visible .sticker-cat-head,
 .sticker-category-group.is-revealed .sticker-cat-line,
-.sticker-category-group.is-revealed .sticker-card {
+.sticker-category-group.st-category-visible .sticker-cat-line,
+.sticker-category-group.is-revealed .sticker-card,
+.sticker-category-group.st-category-visible .sticker-card {
   will-change: auto;
 }
 .sticker-category-group {
