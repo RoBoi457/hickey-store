@@ -1114,6 +1114,8 @@ let activeStickerPack = "All";
 let shuffledPackOrder = [];
 let shuffledByPack = new Map();
 let stickerCategoryObserver = null;
+let stickerRevealFrame = 0;
+let stickerRevealHandler = null;
 
 function shuffleArray(items) {
   const arr = items.slice();
@@ -1237,8 +1239,20 @@ function observeStickerCategories(showcase) {
     stickerCategoryObserver.disconnect();
     stickerCategoryObserver = null;
   }
+  if (stickerRevealHandler) {
+    window.removeEventListener("scroll", stickerRevealHandler);
+    stickerRevealHandler = null;
+  }
+  if (stickerRevealFrame) {
+    cancelAnimationFrame(stickerRevealFrame);
+    stickerRevealFrame = 0;
+  }
+
   const groups = Array.from(showcase.querySelectorAll(".sticker-category-group"));
   if (!groups.length) return;
+
+  const isShown = () => showcase.getClientRects().length > 0;
+  const isOpen = (group) => group.classList.contains("is-revealed") || group.classList.contains("st-category-visible");
 
   // Fallback: if we can't observe, reveal everything immediately so cards never stay hidden.
   if (!("IntersectionObserver" in window)) {
@@ -1254,19 +1268,47 @@ function observeStickerCategories(showcase) {
   // New observer for scroll-triggered entrance animations
   const sectionObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
-      if (entry.isIntersecting) {
+      if (entry.isIntersecting && !isOpen(entry.target)) {
         // Add entrance animation class when section enters viewport
         entry.target.classList.add("st-category-visible");
         sectionObserver.unobserve(entry.target);
       }
     });
   }, { threshold: 0, rootMargin: "0px 0px -80px 0px" });
+  stickerCategoryObserver = sectionObserver;
 
   // Observe all groups for scroll animations
   groups.forEach((group, idx) => {
     if (idx === 0) return; // first group already revealed immediately
     sectionObserver.observe(group);
   });
+
+  // Safety net for fast flings, anchor jumps and End/Home: an observer can
+  // miss a section that crosses the viewport between frames, which would leave
+  // its cards hidden. This cheap rAF-throttled check reveals anything already
+  // at or above the same trigger line the observer uses.
+  const revealPassed = () => {
+    stickerRevealFrame = 0;
+    if (!isShown()) return;
+    const triggerLine = window.innerHeight - 80;
+    groups.forEach((group) => {
+      if (isOpen(group)) return;
+      if (group.getBoundingClientRect().top < triggerLine) {
+        group.classList.add("st-category-visible");
+        sectionObserver.unobserve(group);
+      }
+    });
+    if (groups.every(isOpen)) {
+      window.removeEventListener("scroll", onStickerScroll);
+      stickerRevealHandler = null;
+    }
+  };
+  const onStickerScroll = () => {
+    if (!stickerRevealFrame) stickerRevealFrame = requestAnimationFrame(revealPassed);
+  };
+  stickerRevealHandler = onStickerScroll;
+  window.addEventListener("scroll", onStickerScroll, { passive: true });
+  stickerRevealFrame = requestAnimationFrame(revealPassed);
 }
 
 function renderStickers(options = {}) {
