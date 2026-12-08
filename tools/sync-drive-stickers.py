@@ -14,29 +14,37 @@ Expected Google Drive folder structure (shared as Anyone with the link -> Viewer
           2.jpg
         Design Name 2 [39]/         <- optional price override in INR
           photo.png
-      Category B/
-        ...
 
-Running this script downloads the folder tree, optimizes images into
-`assets/stickers/<category-slug>/<design-slug>/`, and regenerates:
-  - stickers-catalog.js
-  - product-gallery.js
-  - functions/_catalog.js (preserving KEYCHAIN_CATALOG)
-  - index.html cache-busting query versions
+Features:
+  - Detects images by MIME type OR file extension (supports PNG, JPG, JPEG, WEBP,
+    AVIF, GIF, BMP, TIFF, JFIF, HEIC/HEIF, and even extensionless renamed Drive files)
+  - Never overwrites duplicate filenames inside the same Drive folder (uses Drive file ID)
+  - Retries transient Drive throttling with backoff + direct usercontent fallback
+  - Supports optional GOOGLE_DRIVE_API_KEY env var for >50 designs inside one category
+  - Pads non-square mockups seamlessly to 1:1 without cropping and converts to WebP
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import shutil
-import sys
 import tempfile
 import time
+import urllib.parse
+import urllib.request
 from pathlib import Path
 
 from PIL import Image, ImageOps
+
+try:
+    import pillow_heif  # type: ignore
+
+    pillow_heif.register_heif_opener()
+except Exception:
+    pass
 
 REPO = Path(__file__).resolve().parent.parent
 OUT_DIR = REPO / "assets" / "stickers"
@@ -45,9 +53,23 @@ GALLERY_PATH = REPO / "product-gallery.js"
 SERVER_CATALOG_PATH = REPO / "functions" / "_catalog.js"
 INDEX_HTML_PATH = REPO / "index.html"
 
-IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".webp", ".avif", ".gif"}
+IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".jfif", ".webp", ".avif", ".gif", ".bmp", ".tif", ".tiff", ".heic", ".heif"}
+MIME_TO_EXT = {
+    "image/png": ".png",
+    "image/jpeg": ".jpg",
+    "image/jpg": ".jpg",
+    "image/webp": ".webp",
+    "image/gif": ".gif",
+    "image/avif": ".avif",
+    "image/bmp": ".bmp",
+    "image/tiff": ".tiff",
+    "image/heic": ".heic",
+    "image/heif": ".heif",
+}
+FOLDER_MIME = "application/vnd.google-apps.folder"
 MAX_EDGE_PX = 1600
 WEBP_QUALITY = 84
+USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
 
 
 def slugify(text: str) -> str:
@@ -57,6 +79,11 @@ def slugify(text: str) -> str:
 
 def natural_sort_key(path: Path) -> list:
     parts = re.split(r"(\d+)", path.name.lower())
+    return [int(p) if p.isdigit() else p for p in parts]
+
+
+def natural_name_key(name: str) -> list:
+    parts = re.split(r"(\d+)", name.lower())
     return [int(p) if p.isdigit() else p for p in parts]
 
 
@@ -83,82 +110,217 @@ def extract_folder_id(url_or_id: str) -> str:
     return text
 
 
-FOLDER_MIME = "application/vnd.google-apps.folder"
+def _list_drive_folder_api(folder_id: str, api_key: str) -> list[tuple[str, str, str]]:
+    """List ALL children of a public Drive folder with full pagination via Drive API v3."""
+    items: list[tuple[str, str, str]] = []
+    page_token = ""
+    while True:
+        params = {
+            "q": f"'{folder_id}' in parents and trashed = false",
+            "fields": "nextPageToken,files(id,name,mimeType)",
+            "pageSize": "1000",
+            "key": api_key,
+            "supportsAllDrives": "true",
+            "includeItemsFromAllDrives": "true",
+        }
+        if page_token:
+            params["pageToken"] = page_token
+        url = "https://www.googleapis.com/drive/v3/files?" + urllib.parse.urlencode(params)
+        req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+        data = json.loads(urllib.request.urlopen(req, timeout=30).read().decode("utf-8"))
+        for f in data.get("files", []):
+            fid, name, mime = f.get("id"), f.get("name"), f.get("mimeType")
+            if isinstance(fid, str) and isinstance(name, str) and isinstance(mime, str):
+                items.append((fid, name, mime))
+        page_token = data.get("nextPageToken") or ""
+        if not page_token:
+            break
+    return items
 
 
 def _list_public_drive_folder(folder_id: str) -> list[tuple[str, str, str]]:
-    """Return [(id, name, mime_type), ...] for a publicly shared Google Drive folder."""
-    import urllib.request
+    """Return [(id, name, mime_type), ...] for a publicly shared Google Drive folder with retries."""
+    api_key = os.environ.get("GOOGLE_DRIVE_API_KEY", "").strip()
+    if api_key:
+        for attempt in range(3):
+            try:
+                return _list_drive_folder_api(folder_id, api_key)
+            except Exception as exc:
+                if attempt == 2:
+                    print(f"  [warn] Drive API failed for {folder_id} ({exc}); falling back to public HTML parser.")
+                else:
+                    time.sleep(1.0 * (attempt + 1))
 
     url = f"https://drive.google.com/drive/folders/{folder_id}"
-    req = urllib.request.Request(
-        url,
-        headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"},
-    )
-    html = urllib.request.urlopen(req, timeout=30).read().decode("utf-8", errors="ignore")
-    # Match window['_DRIVE_ivd'] = '...'; handling escaped single quotes inside the string
-    m = re.search(r"window\['_DRIVE_ivd'\]\s*=\s*'((?:\\.|[^'\\])*)';", html)
-    if not m:
-        print(f"  [debug] _DRIVE_ivd not found for folder {folder_id}")
-        return []
-    raw = re.sub(r"\\x([0-9a-fA-F]{2})", lambda x: chr(int(x.group(1), 16)), m.group(1))
-    raw = raw.replace("\\/", "/").replace("\\'", "'")
-    try:
-        data = json.loads(raw)
-    except Exception as exc:
-        print(f"  [debug] JSON parse error for folder {folder_id}: {exc}")
-        return []
-    entries = data[0] if isinstance(data, list) and data and isinstance(data[0], list) else []
-    items: list[tuple[str, str, str]] = []
-    for entry in entries:
-        if isinstance(entry, list) and len(entry) >= 4:
-            fid, name, mime = entry[0], entry[2], entry[3]
-            if isinstance(fid, str) and isinstance(name, str) and isinstance(mime, str):
-                items.append((fid, name, mime))
-    return items
+    last_err: Exception | None = None
+    for attempt in range(3):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+            html = urllib.request.urlopen(req, timeout=30).read().decode("utf-8", errors="ignore")
+            m = re.search(r"window\['_DRIVE_ivd'\]\s*=\s*'((?:\\.|[^'\\])*)';", html)
+            if not m:
+                if attempt < 2:
+                    time.sleep(1.0 * (attempt + 1))
+                    continue
+                print(f"  [warn] _DRIVE_ivd not found for folder {folder_id}")
+                return []
+            raw = re.sub(r"\\x([0-9a-fA-F]{2})", lambda x: chr(int(x.group(1), 16)), m.group(1))
+            raw = raw.replace("\\/", "/").replace("\\'", "'")
+            data = json.loads(raw)
+            entries = data[0] if isinstance(data, list) and data and isinstance(data[0], list) else []
+            items: list[tuple[str, str, str]] = []
+            for entry in entries:
+                if isinstance(entry, list) and len(entry) >= 4:
+                    fid, name, mime = entry[0], entry[2], entry[3]
+                    if isinstance(fid, str) and isinstance(name, str) and isinstance(mime, str):
+                        items.append((fid, name, mime))
+            if len(items) >= 50:
+                print(
+                    f"  [notice] Folder {folder_id} returned {len(items)} items via public HTML (Drive caps HTML at 50/folder). "
+                    "Add GOOGLE_DRIVE_API_KEY repo secret if this folder has >50 items."
+                )
+            return items
+        except Exception as exc:
+            last_err = exc
+            time.sleep(1.2 * (attempt + 1))
+    print(f"  [warn] Could not list folder {folder_id}: {last_err}")
+    return []
 
 
 def _safe_dirname(name: str) -> str:
     return re.sub(r'[\\/:*?"<>|]+', " - ", name).strip() or "item"
 
 
-def download_drive_folder(url_or_id: str, dest: Path) -> Path:
+def _is_valid_image_file(path: Path) -> bool:
+    if not path.exists() or path.stat().st_size < 64:
+        return False
+    try:
+        with Image.open(path) as im:
+            im.verify()
+        return True
+    except Exception:
+        return False
+
+
+def _download_single_file(file_id: str, out_path: Path) -> bool:
+    """Download a public Drive file with retries and direct usercontent fallback."""
     import gdown
 
+    direct_urls = [
+        f"https://drive.usercontent.google.com/download?id={file_id}&export=download&confirm=t",
+        f"https://drive.google.com/uc?export=download&id={file_id}",
+    ]
+
+    for attempt in range(3):
+        # 1. Try direct HTTP download first (fast, avoids gdown rate-limit quirks)
+        for dl_url in direct_urls:
+            try:
+                req = urllib.request.Request(dl_url, headers={"User-Agent": USER_AGENT})
+                with urllib.request.urlopen(req, timeout=30) as resp:
+                    ctype = (resp.headers.get("Content-Type") or "").lower()
+                    if "text/html" not in ctype:
+                        out_path.write_bytes(resp.read())
+                        if _is_valid_image_file(out_path):
+                            return True
+            except Exception:
+                pass
+
+        # 2. Fallback to gdown
+        try:
+            if out_path.exists():
+                out_path.unlink()
+            gdown.download(id=file_id, output=str(out_path), quiet=True)
+            if _is_valid_image_file(out_path):
+                return True
+        except Exception:
+            pass
+
+        if attempt < 2:
+            time.sleep(1.2 * (attempt + 1))
+
+    if out_path.exists():
+        out_path.unlink()
+    return False
+
+
+def _is_image_entry(file_name: str, mime: str) -> bool:
+    ext = Path(file_name).suffix.lower()
+    if ext in IMAGE_EXTS:
+        return True
+    if mime.lower().startswith("image/"):
+        return True
+    return False
+
+
+def _ensure_image_ext(file_name: str, mime: str) -> str:
+    safe = _safe_dirname(file_name)
+    ext = Path(safe).suffix.lower()
+    if ext in IMAGE_EXTS:
+        return safe
+    inferred = MIME_TO_EXT.get(mime.lower(), ".png")
+    return safe + inferred
+
+
+def download_drive_folder(url_or_id: str, dest: Path) -> Path:
     root_id = extract_folder_id(url_or_id)
     print(f"Scanning Google Drive root folder: {root_id}")
     cat_entries = [e for e in _list_public_drive_folder(root_id) if e[2] == FOLDER_MIME]
 
     if not cat_entries:
-        # Fallback to gdown folder download if Drive HTML format changes
-        drive_url = f"https://drive.google.com/drive/folders/{root_id}"
-        gdown.download_folder(url=drive_url, output=str(dest), quiet=False, use_cookies=False, remaining_ok=True)
-        return dest
+        raise RuntimeError(f"No category folders found inside Google Drive folder {root_id}")
 
-    # Preserve exact original category/design names (including slashes like "TV Shows/Movies")
-    # by writing a small .display_name marker inside each sanitized directory.
-    for cat_id, cat_name, _ in cat_entries:
+    failed_downloads: list[str] = []
+
+    for cat_id, cat_name, _ in sorted(cat_entries, key=lambda x: natural_name_key(x[1])):
         cat_dir = dest / _safe_dirname(cat_name)
         cat_dir.mkdir(parents=True, exist_ok=True)
         (cat_dir / ".display_name").write_text(cat_name.strip(), encoding="utf-8")
 
-        design_entries = [e for e in _list_public_drive_folder(cat_id) if e[2] == FOLDER_MIME]
-        print(f"  Category '{cat_name}': {len(design_entries)} design folder(s)")
-        for design_id, design_name, _ in design_entries:
+        children = _list_public_drive_folder(cat_id)
+        design_entries = [e for e in children if e[2] == FOLDER_MIME]
+        loose_images = [e for e in children if e[2] != FOLDER_MIME and _is_image_entry(e[1], e[2])]
+        print(f"  Category '{cat_name}': {len(design_entries)} design folder(s)" + (f", {len(loose_images)} loose image(s)" if loose_images else ""))
+
+        # Handle normal design subfolders
+        for design_id, design_name, _ in sorted(design_entries, key=lambda x: natural_name_key(x[1])):
             design_dir = cat_dir / _safe_dirname(design_name)
             design_dir.mkdir(parents=True, exist_ok=True)
             (design_dir / ".display_name").write_text(design_name.strip(), encoding="utf-8")
 
-            file_entries = [e for e in _list_public_drive_folder(design_id) if e[2] != FOLDER_MIME]
-            for file_id, file_name, _ in file_entries:
-                ext = Path(file_name).suffix.lower()
-                if ext not in IMAGE_EXTS:
-                    continue
-                out_path = design_dir / _safe_dirname(file_name)
-                try:
-                    gdown.download(id=file_id, output=str(out_path), quiet=True)
-                except Exception as exc:
-                    print(f"    Warning: failed to download {cat_name}/{design_name}/{file_name}: {exc}")
+            raw_files = [e for e in _list_public_drive_folder(design_id) if e[2] != FOLDER_MIME]
+            img_files = [e for e in raw_files if _is_image_entry(e[1], e[2])]
+            skipped_non_img = [e[1] for e in raw_files if not _is_image_entry(e[1], e[2])]
+            if skipped_non_img:
+                print(f"    [skip non-image] {cat_name}/{design_name}: {skipped_non_img}")
+
+            for idx, (file_id, file_name, mime) in enumerate(sorted(img_files, key=lambda x: natural_name_key(x[1])), start=1):
+                safe_file = _ensure_image_ext(file_name, mime)
+                # Prefix with index + short Drive ID so duplicate filenames in Drive NEVER overwrite each other
+                out_path = design_dir / f"{idx:02d}-{file_id[:6]}-{safe_file}"
+                if not _download_single_file(file_id, out_path):
+                    msg = f"{cat_name}/{design_name}/{file_name} (id={file_id})"
+                    failed_downloads.append(msg)
+                    print(f"    [FAILED] {msg}")
+
+        # Also handle any loose image dropped directly into a category folder as its own design
+        for file_id, file_name, mime in sorted(loose_images, key=lambda x: natural_name_key(x[1])):
+            design_title = Path(file_name).stem.strip() or file_name
+            design_dir = cat_dir / _safe_dirname(design_title)
+            design_dir.mkdir(parents=True, exist_ok=True)
+            if not (design_dir / ".display_name").exists():
+                (design_dir / ".display_name").write_text(design_title, encoding="utf-8")
+            safe_file = _ensure_image_ext(file_name, mime)
+            out_path = design_dir / f"01-{file_id[:6]}-{safe_file}"
+            if not _download_single_file(file_id, out_path):
+                msg = f"{cat_name}/{file_name} (id={file_id})"
+                failed_downloads.append(msg)
+                print(f"    [FAILED] {msg}")
+
+    if failed_downloads:
+        print(f"\n[SUMMARY] {len(failed_downloads)} image(s) failed to download after 3 retries:")
+        for item in failed_downloads:
+            print("  -", item)
+
     return dest
 
 
@@ -169,7 +331,6 @@ def pad_to_square_seamless(img: Image.Image) -> Image.Image:
     if side == 0 or abs(w - h) / side <= 0.02:
         return img
 
-    # If image has transparent corners, pad with full transparency
     if img.mode == "RGBA":
         alpha = img.getchannel("A")
         corners = [
@@ -264,7 +425,6 @@ def build_catalogs(root_dir: Path, sticker_price: int, pack_price: int) -> None:
     if not category_dirs:
         raise RuntimeError(f"No category folders found inside {root_dir}")
 
-    # Rebuild assets/stickers cleanly so removed Drive items don't linger
     if OUT_DIR.exists():
         shutil.rmtree(OUT_DIR)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -309,12 +469,18 @@ def build_catalogs(root_dir: Path, sticker_price: int, pack_price: int) -> None:
 
             saved_slides: list[dict] = []
             for idx, img_path in enumerate(images):
-                out_file = optimize_image(
-                    img_path,
-                    OUT_DIR / cat_slug / design_slug / f"{idx + 1:02d}-{slugify(img_path.stem)}",
-                )
-                rel_src = out_file.relative_to(REPO).as_posix()
-                saved_slides.append({"src": rel_src, "label": label_for_slide(idx, is_packs_folder)})
+                try:
+                    out_file = optimize_image(
+                        img_path,
+                        OUT_DIR / cat_slug / design_slug / f"{idx + 1:02d}-{slugify(img_path.stem)}",
+                    )
+                    rel_src = out_file.relative_to(REPO).as_posix()
+                    saved_slides.append({"src": rel_src, "label": label_for_slide(len(saved_slides), is_packs_folder)})
+                except Exception as exc:
+                    print(f"    [warn] Could not optimize {cat_name}/{raw_name}/{img_path.name}: {exc}")
+
+            if not saved_slides:
+                continue
 
             primary_image = saved_slides[0]["src"]
             galleries[item_id] = saved_slides
@@ -360,7 +526,6 @@ def build_catalogs(root_dir: Path, sticker_price: int, pack_price: int) -> None:
     if not sticker_items and not featured_packs:
         raise RuntimeError("No sticker or pack images were found in the Google Drive folder.")
 
-    # 1. Write stickers-catalog.js
     packs_list = ["All", *sticker_categories]
     custom_pack_image = (
         featured_packs[0]["image"]
@@ -401,14 +566,12 @@ def build_catalogs(root_dir: Path, sticker_price: int, pack_price: int) -> None:
     )
     STICKERS_CATALOG_PATH.write_text(stickers_catalog_js, encoding="utf-8")
 
-    # 2. Write product-gallery.js
     gallery_js = (
         "/* Auto-generated by tools/sync-drive-stickers.py from Google Drive. */\n"
         f"window.HICKEY_GALLERIES = {json.dumps(galleries, ensure_ascii=False, indent=2)};\n"
     )
     GALLERY_PATH.write_text(gallery_js, encoding="utf-8")
 
-    # 3. Write functions/_catalog.js (preserving KEYCHAIN_CATALOG)
     keychain_block = extract_keychain_block(SERVER_CATALOG_PATH.read_text(encoding="utf-8"))
     sticker_entries = [[s["id"], s["title"], s["price"]] for s in sticker_items]
     pack_entries = [[p["id"], p["name"], p["price"], p["stickerIds"]] for p in featured_packs]
@@ -439,16 +602,11 @@ def build_catalogs(root_dir: Path, sticker_price: int, pack_price: int) -> None:
     )
     SERVER_CATALOG_PATH.write_text(server_catalog_js, encoding="utf-8")
 
-    # 4. Bump cache-busting query versions in index.html
     if INDEX_HTML_PATH.exists():
         version = str(int(time.time()))
         html = INDEX_HTML_PATH.read_text(encoding="utf-8")
         for asset in ("stickers-catalog.js", "product-gallery.js"):
-            html = re.sub(
-                rf'({re.escape(asset)})(?:\?v=\d+)?',
-                rf"\1?v={version}",
-                html,
-            )
+            html = re.sub(rf'({re.escape(asset)})(?:\?v=\d+)?', rf"\1?v={version}", html)
         INDEX_HTML_PATH.write_text(html, encoding="utf-8")
 
     print(
