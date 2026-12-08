@@ -18,11 +18,11 @@ window.HICKEY_GALLERIES = {
   ],
   "stk-anime-naruto": [
     {
-      "src": "assets/stickers/anime/naruto/01-backside.webp",
+      "src": "assets/stickers/anime/naruto/01-1copy-of-screenshot-2026-12-02-191408.webp",
       "label": "Sticker"
     },
     {
-      "src": "assets/stickers/anime/naruto/02-copy-of-screenshot-2026-12-02-191408.webp",
+      "src": "assets/stickers/anime/naruto/02-backside.webp",
       "label": "On a product"
     }
   ],
@@ -38,11 +38,11 @@ window.HICKEY_GALLERIES = {
   ],
   "stk-brands-aaj-tak": [
     {
-      "src": "assets/stickers/brands/aaj-tak/01-aaj-tak.webp",
+      "src": "assets/stickers/brands/aaj-tak/01-1copy-of-aaj-tak-red-sticker-emblem.webp",
       "label": "Sticker"
     },
     {
-      "src": "assets/stickers/brands/aaj-tak/02-copy-of-aaj-tak-red-sticker-emblem.webp",
+      "src": "assets/stickers/brands/aaj-tak/02-aaj-tak.webp",
       "label": "On a product"
     }
   ],
@@ -138,6 +138,10 @@ window.HICKEY_GALLERIES = {
     {
       "src": "assets/stickers/cartoons/3-bears/01-03-three-bears.webp",
       "label": "Sticker"
+    },
+    {
+      "src": "assets/stickers/cartoons/3-bears/02-copy-of-screenshot-2026-12-02-190130.webp",
+      "label": "On a product"
     }
   ],
   "stk-cartoons-burger-bear": [
@@ -184,11 +188,11 @@ window.HICKEY_GALLERIES = {
   ],
   "stk-cartoons-fix-it": [
     {
-      "src": "assets/stickers/cartoons/fix-it/01-builder-sticker-laptop-mockup.webp",
+      "src": "assets/stickers/cartoons/fix-it/01-1copy-of-cartoon-builder-sticker-can-we-fix-it.webp",
       "label": "Sticker"
     },
     {
-      "src": "assets/stickers/cartoons/fix-it/02-copy-of-cartoon-builder-sticker-can-we-fix-it.webp",
+      "src": "assets/stickers/cartoons/fix-it/02-builder-sticker-laptop-mockup.webp",
       "label": "On a product"
     }
   ],
@@ -283,12 +287,6 @@ window.HICKEY_GALLERIES = {
   "stk-cartoons-psyduck": [
     {
       "src": "assets/stickers/cartoons/psyduck/01-screenshot-2026-12-07-110500.webp",
-      "label": "Sticker"
-    }
-  ],
-  "stk-cartoons-scared-bear": [
-    {
-      "src": "assets/stickers/cartoons/scared-bear/01-copy-of-screenshot-2026-12-02-190130.webp",
       "label": "Sticker"
     }
   ],
@@ -400,12 +398,6 @@ window.HICKEY_GALLERIES = {
       "label": "Sticker"
     }
   ],
-  "stk-characters-thomas-shelby": [
-    {
-      "src": "assets/stickers/characters/thomas-shelby/01-copy-of-screenshot-2026-12-02-at-9-52-45-pm.webp",
-      "label": "Sticker"
-    }
-  ],
   "stk-characters-tyler-durden": [
     {
       "src": "assets/stickers/characters/tyler-durden/01-1.webp",
@@ -432,6 +424,10 @@ window.HICKEY_GALLERIES = {
     {
       "src": "assets/stickers/featured/aukat-me-raha-kar/01-2026-12-06-223321.webp",
       "label": "Sticker"
+    },
+    {
+      "src": "assets/stickers/featured/aukat-me-raha-kar/02-file-00000000e7d882088efa48be3ef7760e.webp",
+      "label": "On a product"
     }
   ],
   "stk-featured-avoid-injury": [
@@ -622,8 +618,12 @@ window.HICKEY_GALLERIES = {
   ],
   "stk-girlie-pop-too-pretty": [
     {
-      "src": "assets/stickers/girlie-pop/too-pretty/01-copy-of-too-pretty-separated.webp",
+      "src": "assets/stickers/girlie-pop/too-pretty/01-copy-of-24.webp",
       "label": "Sticker"
+    },
+    {
+      "src": "assets/stickers/girlie-pop/too-pretty/02-copy-of-too-pretty-separated.webp",
+      "label": "On a product"
     }
   ],
   "stk-music-ac-dc": [
@@ -640,11 +640,11 @@ window.HICKEY_GALLERIES = {
   ],
   "stk-music-closer": [
     {
-      "src": "assets/stickers/music/closer/01-closer.webp",
+      "src": "assets/stickers/music/closer/01-1copy-of-screenshot-2026-12-07-112654.webp",
       "label": "Sticker"
     },
     {
-      "src": "assets/stickers/music/closer/02-copy-of-screenshot-2026-12-07-112654.webp",
+      "src": "assets/stickers/music/closer/02-closer.webp",
       "label": "On a product"
     }
   ],
@@ -666,15 +666,21 @@ window.HICKEY_GALLERIES = {
       "label": "Sticker"
     }
   ],
+  "stk-music-nirvana": [
+    {
+      "src": "assets/stickers/music/nirvana/01-stickers-drunk-smiley-nirvana-black.webp",
+      "label": "Sticker"
+    }
+  ],
   "stk-music-pink-flyod": [
     {
-      "src": "assets/stickers/music/pink-flyod/01-gemini-generated-image-8hr6j18hr6j18hr6.webp",
+      "src": "assets/stickers/music/pink-flyod/01-screenshot-2026-12-08-212211.webp",
       "label": "Sticker"
     }
   ],
   "stk-music-the-beetles": [
     {
-      "src": "assets/stickers/music/the-beetles/01-gemini-generated-image-dlubtrdlubtrdlub.webp",
+      "src": "assets/stickers/music/the-beetles/01-screenshot-2026-12-08-212130.webp",
       "label": "Sticker"
     }
   ],
@@ -686,11 +692,11 @@ window.HICKEY_GALLERIES = {
   ],
   "stk-superheroes-batman": [
     {
-      "src": "assets/stickers/superheroes/batman/01-4e03fa7f-802c-4b0f-a078-6ae5509e9321.webp",
+      "src": "assets/stickers/superheroes/batman/01-1copy-of-image.webp",
       "label": "Sticker"
     },
     {
-      "src": "assets/stickers/superheroes/batman/02-copy-of-image.webp",
+      "src": "assets/stickers/superheroes/batman/02-4e03fa7f-802c-4b0f-a078-6ae5509e9321.webp",
       "label": "On a product"
     }
   ],

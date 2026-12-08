@@ -52,7 +52,7 @@
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/anime/naruto/01-backside.webp",
+    "image": "assets/stickers/anime/naruto/01-1copy-of-screenshot-2026-12-02-191408.webp",
     "specs": [
       {
         "label": "Material",
@@ -94,7 +94,7 @@
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/brands/aaj-tak/01-aaj-tak.webp",
+    "image": "assets/stickers/brands/aaj-tak/01-1copy-of-aaj-tak-red-sticker-emblem.webp",
     "specs": [
       {
         "label": "Material",
@@ -451,7 +451,7 @@
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/cartoons/fix-it/01-builder-sticker-laptop-mockup.webp",
+    "image": "assets/stickers/cartoons/fix-it/01-1copy-of-cartoon-builder-sticker-can-we-fix-it.webp",
     "specs": [
       {
         "label": "Material",
@@ -683,27 +683,6 @@
     "badge": "",
     "category": "sticker",
     "image": "assets/stickers/cartoons/psyduck/01-screenshot-2026-12-07-110500.webp",
-    "specs": [
-      {
-        "label": "Material",
-        "value": "Waterproof matte vinyl"
-      },
-      {
-        "label": "Category",
-        "value": "Cartoons"
-      }
-    ]
-  },
-  {
-    "id": "stk-cartoons-scared-bear",
-    "title": "Scared Bear",
-    "name": "Scared Bear Sticker",
-    "price": 15,
-    "pack": "Cartoons",
-    "description": "Die-cut waterproof matte vinyl sticker.",
-    "badge": "",
-    "category": "sticker",
-    "image": "assets/stickers/cartoons/scared-bear/01-copy-of-screenshot-2026-12-02-190130.webp",
     "specs": [
       {
         "label": "Material",
@@ -998,27 +977,6 @@
     "badge": "",
     "category": "sticker",
     "image": "assets/stickers/characters/ross/01-2-2-inch-ross-sticker-mockup.webp",
-    "specs": [
-      {
-        "label": "Material",
-        "value": "Waterproof matte vinyl"
-      },
-      {
-        "label": "Category",
-        "value": "Characters"
-      }
-    ]
-  },
-  {
-    "id": "stk-characters-thomas-shelby",
-    "title": "Thomas Shelby",
-    "name": "Thomas Shelby Sticker",
-    "price": 15,
-    "pack": "Characters",
-    "description": "Die-cut waterproof matte vinyl sticker.",
-    "badge": "",
-    "category": "sticker",
-    "image": "assets/stickers/characters/thomas-shelby/01-copy-of-screenshot-2026-12-02-at-9-52-45-pm.webp",
     "specs": [
       {
         "label": "Material",
@@ -1564,7 +1522,7 @@
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/girlie-pop/too-pretty/01-copy-of-too-pretty-separated.webp",
+    "image": "assets/stickers/girlie-pop/too-pretty/01-copy-of-24.webp",
     "specs": [
       {
         "label": "Material",
@@ -1627,7 +1585,7 @@
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/music/closer/01-closer.webp",
+    "image": "assets/stickers/music/closer/01-1copy-of-screenshot-2026-12-07-112654.webp",
     "specs": [
       {
         "label": "Material",
@@ -1703,6 +1661,27 @@
     ]
   },
   {
+    "id": "stk-music-nirvana",
+    "title": "Nirvana",
+    "name": "Nirvana Sticker",
+    "price": 15,
+    "pack": "Music",
+    "description": "Die-cut waterproof matte vinyl sticker.",
+    "badge": "",
+    "category": "sticker",
+    "image": "assets/stickers/music/nirvana/01-stickers-drunk-smiley-nirvana-black.webp",
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "Music"
+      }
+    ]
+  },
+  {
     "id": "stk-music-pink-flyod",
     "title": "Pink Flyod",
     "name": "Pink Flyod Sticker",
@@ -1711,7 +1690,7 @@
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/music/pink-flyod/01-gemini-generated-image-8hr6j18hr6j18hr6.webp",
+    "image": "assets/stickers/music/pink-flyod/01-screenshot-2026-12-08-212211.webp",
     "specs": [
       {
         "label": "Material",
@@ -1732,7 +1711,7 @@
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/music/the-beetles/01-gemini-generated-image-dlubtrdlubtrdlub.webp",
+    "image": "assets/stickers/music/the-beetles/01-screenshot-2026-12-08-212130.webp",
     "specs": [
       {
         "label": "Material",
@@ -1774,7 +1753,7 @@
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/superheroes/batman/01-4e03fa7f-802c-4b0f-a078-6ae5509e9321.webp",
+    "image": "assets/stickers/superheroes/batman/01-1copy-of-image.webp",
     "specs": [
       {
         "label": "Material",

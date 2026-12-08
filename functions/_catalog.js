@@ -182,11 +182,6 @@ export const STICKER_ENTRIES = [
     15
   ],
   [
-    "stk-cartoons-scared-bear",
-    "Scared Bear",
-    15
-  ],
-  [
     "stk-cartoons-shy-shinchan",
     "Shy Shinchan",
     15
@@ -254,11 +249,6 @@ export const STICKER_ENTRIES = [
   [
     "stk-characters-ross",
     "Ross",
-    15
-  ],
-  [
-    "stk-characters-thomas-shelby",
-    "Thomas Shelby",
     15
   ],
   [
@@ -419,6 +409,11 @@ export const STICKER_ENTRIES = [
   [
     "stk-music-night-changes",
     "Night Changes",
+    15
+  ],
+  [
+    "stk-music-nirvana",
+    "Nirvana",
     15
   ],
   [
