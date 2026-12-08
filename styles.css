@@ -1695,9 +1695,6 @@ html.motion-ready .sticker-category-group.st-category-visible .sticker-card {
   .sticker-cat-count { display: none; }
   .sticker-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
   .sticker-card { border-radius: 20px; }
-  .sticker-card::before { border-radius: 27px; inset: -6px; }
-  .sticker-card::after { clip-path: inset(0 round 20px); }
-  .sticker-category-group.is-revealed .sticker-card:hover { /* transform set by .sticker-card:hover rule */ }
   .sticker-stage { --sticker-radius: 20px; padding: 0; }
   .sticker-card .add-button { right: 8px; bottom: 8px; width: 36px; height: 36px; font-size: 20px; }
   .sticker-card .product-quantity { right: 8px; bottom: 8px; min-width: 96px; height: 36px; }
@@ -1714,8 +1711,8 @@ html.motion-ready .sticker-category-group.st-category-visible .sticker-card {
     transition: none !important;
     animation: none !important;
   }
-  .sticker-card::before { animation: none !important; opacity: 0 !important; }
-  .sticker-card::after { animation: none !important; opacity: 0 !important; }
+  .sticker-card::before { animation: none !important; }
+  .sticker-card::after { animation: none !important; }
   .sticker-card .add-button::after { transition: none !important; }
 }
 
