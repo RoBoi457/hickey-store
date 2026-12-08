@@ -2418,25 +2418,28 @@ html.motion-ready .faq-item.snap-tile.is-snapped {
   filter: drop-shadow(0 12px 28px rgba(0,0,0,.55)) contrast(1.04) saturate(1.06);
 }
 
-/* Section entrance: cards slide in slow, smooth, graceful */
+/* Section entrance: cards slide in slow, smooth, graceful - first 200ms eased, end crisp */
 .sticker-category-group.st-category-visible .sticker-cat-head,
 .sticker-category-group.st-category-visible .sticker-grid {
-  animation: section-slide-in 2.5s cubic-bezier(.12,.95,.24,1) forwards;
+  animation: section-slide-in 3s cubic-bezier(.28,0,.42,1) forwards;
 }
 
-/* Head slides in from left - very slow, ultra-smooth */
+/* Head slides in from left - slow start, crisp end */
 .sticker-category-group.st-category-visible .sticker-cat-head {
-  animation: head-slide-in 4s cubic-bezier(.05,.95,.1,1) forwards;
+  animation: head-slide-in 3.5s cubic-bezier(.34,1.56,.64,1) forwards;
 }
 .sticker-category-group.st-category-visible .sticker-grid {
-  animation: grid-slide-in 4s cubic-bezier(.05,.95,.1,1) .5s forwards;
+  animation: grid-slide-in 3.5s cubic-bezier(.34,1.56,.64,1) .4s forwards;
 }
 
-/* Slide-in keyframes - from horizontal side, ultra-slow & graceful */
+/* Slide-in keyframes - slow start, crisp intentional end */
 @keyframes head-slide-in {
   from {
-    transform: translate3d(-70px, 0, 0) scale(.85);
+    transform: translate3d(-90px, 0, 0) scale(.8);
     opacity: 0;
+  }
+  60% {
+    transform: translate3d(-20px, 0, 0) scale(.95);
   }
   to {
     transform: translate3d(0, 0, 0) scale(1);
@@ -2446,8 +2449,11 @@ html.motion-ready .faq-item.snap-tile.is-snapped {
 
 @keyframes grid-slide-in {
   from {
-    transform: translate3d(70px, 0, 0) scale(.8);
+    transform: translate3d(90px, 0, 0) scale(.8);
     opacity: 0;
+  }
+  60% {
+    transform: translate3d(20px, 0, 0) scale(.95);
   }
   to {
     transform: translate3d(0, 0, 0) scale(1);
