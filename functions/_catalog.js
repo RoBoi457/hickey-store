@@ -232,11 +232,6 @@ export const STICKER_ENTRIES = [
     15
   ],
   [
-    "stk-characters-godfather",
-    "Godfather",
-    15
-  ],
-  [
     "stk-characters-jay-gatsby",
     "Jay Gatsby",
     15
@@ -249,6 +244,11 @@ export const STICKER_ENTRIES = [
   [
     "stk-characters-ross",
     "Ross",
+    15
+  ],
+  [
+    "stk-characters-thomas-shelby",
+    "Thomas Shelby",
     15
   ],
   [
@@ -499,6 +499,11 @@ export const STICKER_ENTRIES = [
   [
     "stk-tv-shows-movies-my-eyes",
     "My Eyes",
+    15
+  ],
+  [
+    "stk-tv-shows-movies-no-uterus-no-opinion",
+    "No Uterus No Opinion",
     15
   ],
   [

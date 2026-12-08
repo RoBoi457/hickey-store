@@ -514,7 +514,7 @@
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/cartoons/killer-bear/01-copy-of-screenshot-2026-12-02-190104.webp",
+    "image": "assets/stickers/cartoons/killer-bear/01-copy-of-aefeb396d4c03387a7a81272e90258f6.webp",
     "specs": [
       {
         "label": "Material",
@@ -905,27 +905,6 @@
     ]
   },
   {
-    "id": "stk-characters-godfather",
-    "title": "Godfather",
-    "name": "Godfather Sticker",
-    "price": 15,
-    "pack": "Characters",
-    "description": "Die-cut waterproof matte vinyl sticker.",
-    "badge": "",
-    "category": "sticker",
-    "image": "assets/stickers/characters/godfather/01-copy-of-screenshot-2026-12-02-at-9-52-20-pm.webp",
-    "specs": [
-      {
-        "label": "Material",
-        "value": "Waterproof matte vinyl"
-      },
-      {
-        "label": "Category",
-        "value": "Characters"
-      }
-    ]
-  },
-  {
     "id": "stk-characters-jay-gatsby",
     "title": "Jay Gatsby",
     "name": "Jay Gatsby Sticker",
@@ -977,6 +956,27 @@
     "badge": "",
     "category": "sticker",
     "image": "assets/stickers/characters/ross/01-2-2-inch-ross-sticker-mockup.webp",
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "Characters"
+      }
+    ]
+  },
+  {
+    "id": "stk-characters-thomas-shelby",
+    "title": "Thomas Shelby",
+    "name": "Thomas Shelby Sticker",
+    "price": 15,
+    "pack": "Characters",
+    "description": "Die-cut waterproof matte vinyl sticker.",
+    "badge": "",
+    "category": "sticker",
+    "image": "assets/stickers/characters/thomas-shelby/01-copy-of-screenshot-2026-12-02-at-9-52-45-pm.webp",
     "specs": [
       {
         "label": "Material",
@@ -1291,7 +1291,7 @@
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/featured/sexy-skull/01-copy-of-screenshot-2026-12-02-at-9-51-52-pm.webp",
+    "image": "assets/stickers/featured/sexy-skull/01-copy-of-file-0000000045fc8211b53681b733b5f9fa.webp",
     "specs": [
       {
         "label": "Material",
@@ -1543,7 +1543,7 @@
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/music/ac-dc/01-gemini-generated-image-msan4xmsan4xmsan.webp",
+    "image": "assets/stickers/music/ac-dc/01-ac-dc-sticker-size-demo-on-laptop.webp",
     "specs": [
       {
         "label": "Material",
@@ -1627,7 +1627,7 @@
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/music/husn/01-husn.webp",
+    "image": "assets/stickers/music/husn/01-copy-of-husn.webp",
     "specs": [
       {
         "label": "Material",
@@ -1648,7 +1648,7 @@
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/music/night-changes/01-night-changes.webp",
+    "image": "assets/stickers/music/night-changes/01-12.webp",
     "specs": [
       {
         "label": "Material",
@@ -1669,7 +1669,7 @@
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/music/nirvana/01-stickers-drunk-smiley-nirvana-black.webp",
+    "image": "assets/stickers/music/nirvana/01-1.webp",
     "specs": [
       {
         "label": "Material",
@@ -1690,7 +1690,7 @@
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/music/pink-flyod/01-screenshot-2026-12-08-212211.webp",
+    "image": "assets/stickers/music/pink-flyod/01-1.webp",
     "specs": [
       {
         "label": "Material",
@@ -1711,7 +1711,7 @@
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/music/the-beetles/01-screenshot-2026-12-08-212130.webp",
+    "image": "assets/stickers/music/the-beetles/01-1.webp",
     "specs": [
       {
         "label": "Material",
@@ -1816,7 +1816,7 @@
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/superheroes/dr-doom/01-copy-of-trust-me-doctor-laptop-sticker-mockup.webp",
+    "image": "assets/stickers/superheroes/dr-doom/01-copy-of-de8fddb1f44fd9d917598475ce106621.webp",
     "specs": [
       {
         "label": "Material",
@@ -1858,7 +1858,7 @@
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/superheroes/spiderman/01-copy-of-screenshot-2026-12-02-at-10-01-45-pm.webp",
+    "image": "assets/stickers/superheroes/spiderman/01-1da0bbd721ea9b2267dd5d5980a79ed6.webp",
     "specs": [
       {
         "label": "Material",
@@ -1879,7 +1879,7 @@
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/superheroes/spiderman-emblem/01-copy-of-spider-sticker-size-and-laptop-mockup.webp",
+    "image": "assets/stickers/superheroes/spiderman-emblem/01-copy-of-black-spider-emblem-sticker.webp",
     "specs": [
       {
         "label": "Material",
@@ -1921,7 +1921,7 @@
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/tv-shows-movies/feminist/01-file-000000008e008211b9a3694b7b7379dd.webp",
+    "image": "assets/stickers/tv-shows-movies/feminist/01-copy-of-chatgpt-image-dec-4-2026-04-41-39-pm.webp",
     "specs": [
       {
         "label": "Material",
@@ -2027,6 +2027,27 @@
     "badge": "",
     "category": "sticker",
     "image": "assets/stickers/tv-shows-movies/my-eyes/01-1screenshot-2026-12-08-010027.webp",
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "TV Shows/Movies"
+      }
+    ]
+  },
+  {
+    "id": "stk-tv-shows-movies-no-uterus-no-opinion",
+    "title": "No Uterus No Opinion",
+    "name": "No Uterus No Opinion Sticker",
+    "price": 15,
+    "pack": "TV Shows/Movies",
+    "description": "Die-cut waterproof matte vinyl sticker.",
+    "badge": "",
+    "category": "sticker",
+    "image": "assets/stickers/tv-shows-movies/no-uterus-no-opinion/01-copy-of-4211887bdc682f0a2dc0868df3b8eac9.webp",
     "specs": [
       {
         "label": "Material",
