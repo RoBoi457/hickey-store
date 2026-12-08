@@ -1529,7 +1529,7 @@ html.motion-ready .faq-item.snap-tile.is-snapped {
 /* Hand-drawn graffiti layer filling the flat card field. Sits under copy. */
 .pack-card-doodle {
   position: absolute;
-  inset: 44px 0 34px;
+  inset: 28px 0 20px;
   pointer-events: none;
   z-index: 0;
   overflow: hidden;
@@ -1565,24 +1565,24 @@ html.motion-ready .faq-item.snap-tile.is-snapped {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 6px 14px;
+  padding: 3px 12px;
   border-bottom: 2px solid #121a2b;
   background: #121a2b;
   color: #fffdf3;
-  font-size: 11px;
+  font-size: 9.5px;
   font-weight: 800;
-  letter-spacing: .16em;
+  letter-spacing: .14em;
   text-transform: uppercase;
 }
-.pack-card-kicker { display: inline-flex; align-items: center; gap: 10px; }
+.pack-card-kicker { display: inline-flex; align-items: center; gap: 7px; }
 .pack-card-num {
   display: grid;
-  width: 22px; height: 22px; border-width: 2px;
+  width: 17px; height: 17px;
   place-items: center;
   border: 2px solid #fffdf3;
   border-radius: 50%;
   color: var(--cat-accent, #f7c948);
-  font-size: 11px;
+  font-size: 9px;
   letter-spacing: 0;
 }
 .pack-card-count { color: var(--cat-accent, #f7c948); }
@@ -1714,15 +1714,15 @@ html.motion-ready .faq-item.snap-tile.is-snapped {
 .pack-card-marquee {
   display: block;
   overflow: hidden;
-  padding: 4px 0;
+  padding: 2px 0;
   margin: 0 -2px;
-  transform: rotate(-.7deg);
+  transform: rotate(-.35deg);
   border-top: 2px solid #121a2b;
   background: #121a2b;
   color: var(--cat-accent, #f7c948);
-  font-size: 10px;
+  font-size: 9px;
   font-weight: 900;
-  letter-spacing: .28em;
+  letter-spacing: .22em;
   white-space: nowrap;
 }
 .pack-card-marquee > span { display: inline-block; min-width: 200%; animation: pack-card-marquee 18s linear infinite; }
@@ -1982,13 +1982,8 @@ html.motion-ready .sticker-category-group.st-category-visible .sticker-card {
 }
 .sticker-category-group.is-revealed .sticker-card:hover,
 .sticker-category-group.st-category-visible .sticker-card:hover {
-  transition: transform .16s cubic-bezier(.2,.8,.3,1), box-shadow .28s ease, border-color .28s ease;
-  transform:
-    perspective(900px)
-    translate3d(0, -7px, 0)
-    rotateX(calc(var(--tilt-y, 0) * -3.4deg))
-    rotateY(calc(var(--tilt-x, 0) * 4.2deg))
-    scale(1.02);
+  transition: transform .28s ease-out, box-shadow .28s ease, border-color .28s ease;
+  transform: translate3d(0, -3px, 0) scale(1.01);
   border-color: rgba(255,255,255,.96);
   box-shadow: 0 24px 52px rgba(32,50,88,.13), inset 0 1.5px 0 rgba(255,255,255,1);
 }
@@ -2030,7 +2025,8 @@ html.motion-ready .sticker-category-group.st-category-visible .sticker-card {
     inset 0 0 24px rgba(18,26,43,.16),
     inset 0 0 56px rgba(18,26,43,.09);
 }
-.sticker-stage img { position: relative; z-index: 1; border-radius: inherit; object-fit: contain; filter: drop-shadow(0 8px 16px rgba(18,26,43,.11)); transition: transform .78s cubic-bezier(.16,1,.3,1); will-change: transform; }
+.sticker-stage img { position: relative; z-index: 1; border-radius: inherit; object-fit: contain; filter: drop-shadow(0 8px 16px rgba(18,26,43,.11)); transition: transform .35s ease-out; }
+.sticker-card:hover .sticker-stage img { transform: scale(1.03); }
 .sticker-card .sticker-badge,
 .sticker-card .add-button,
 .sticker-card .product-quantity { z-index: 4; }
@@ -2807,11 +2803,10 @@ html.motion-ready .sticker-category-group.st-category-visible .sticker-card {
 /* Hover: slower, smoother lift and tilt */
 @media (hover: hover) and (pointer: fine) {
   .sticker-card:hover {
-    will-change: transform;
-    transition: transform .5s cubic-bezier(.12, .95, .24, 1);
+    transition: transform .28s ease-out;
   }
   .sticker-card:hover {
-    transform: perspective(900px) translate3d(0, -3px, 0) rotateX(calc(var(--tilt-y, 0) * -1deg)) rotateY(calc(var(--tilt-x, 0) * 1.5deg)) scale(1.01);
+    transform: translate3d(0, -3px, 0) scale(1.01);
   }
 }
 
