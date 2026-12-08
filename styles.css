@@ -2940,3 +2940,53 @@ html.motion-ready .sticker-category-group.st-category-visible .sticker-card {
     gap: 4px;
   }
 }
+
+/* --- Vibrant mockup-matched card info panels --- */
+.product-card .product-info {
+  transition: background-color .35s ease, color .35s ease, border-color .35s ease;
+}
+.product-card .product-info[data-panel-tone] {
+  background: var(--panel-bg) !important;
+  border-top: 1px solid rgba(255,255,255,.16);
+}
+.product-card .product-info[data-panel-tone="light"],
+:root[data-theme="dark"] .product-card .product-info[data-panel-tone="light"] {
+  color: #ffffff !important;
+}
+.product-card .product-info[data-panel-tone="light"] .sticker-pack-tag,
+:root[data-theme="dark"] .product-card .product-info[data-panel-tone="light"] .sticker-pack-tag {
+  color: rgba(255,255,255,.78) !important;
+}
+.product-card .product-info[data-panel-tone="light"] h3,
+.product-card .product-info[data-panel-tone="light"] .product-price strong,
+:root[data-theme="dark"] .product-card .product-info[data-panel-tone="light"] h3,
+:root[data-theme="dark"] .product-card .product-info[data-panel-tone="light"] .product-price strong {
+  color: #ffffff !important;
+}
+.product-card .product-info[data-panel-tone="light"] p,
+.product-card .product-info[data-panel-tone="light"] .product-price span,
+:root[data-theme="dark"] .product-card .product-info[data-panel-tone="light"] p,
+:root[data-theme="dark"] .product-card .product-info[data-panel-tone="light"] .product-price span {
+  color: rgba(255,255,255,.84) !important;
+}
+
+.product-card .product-info[data-panel-tone="dark"],
+:root[data-theme="dark"] .product-card .product-info[data-panel-tone="dark"] {
+  color: #111827 !important;
+}
+.product-card .product-info[data-panel-tone="dark"] .sticker-pack-tag,
+:root[data-theme="dark"] .product-card .product-info[data-panel-tone="dark"] .sticker-pack-tag {
+  color: rgba(17,24,39,.70) !important;
+}
+.product-card .product-info[data-panel-tone="dark"] h3,
+.product-card .product-info[data-panel-tone="dark"] .product-price strong,
+:root[data-theme="dark"] .product-card .product-info[data-panel-tone="dark"] h3,
+:root[data-theme="dark"] .product-card .product-info[data-panel-tone="dark"] .product-price strong {
+  color: #111827 !important;
+}
+.product-card .product-info[data-panel-tone="dark"] p,
+.product-card .product-info[data-panel-tone="dark"] .product-price span,
+:root[data-theme="dark"] .product-card .product-info[data-panel-tone="dark"] p,
+:root[data-theme="dark"] .product-card .product-info[data-panel-tone="dark"] .product-price span {
+  color: rgba(17,24,39,.78) !important;
+}

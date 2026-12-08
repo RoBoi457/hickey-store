@@ -143,6 +143,151 @@ function setCardSlide(carousel, index, animate = true) {
   carousel.querySelectorAll(".card-carousel-dot").forEach((dot, idx) => {
     dot.classList.toggle("is-active", idx === nextIndex);
   });
+  applyCardPanelTone(carousel.closest(".product-card"), nextIndex);
+}
+
+// --- Vibrant mockup-matched card info panels ---
+const cardToneCache = new Map();
+let cardColorCanvas = null;
+let cardColorCtx = null;
+
+function rgbToHsv(r, g, b) {
+  r /= 255; g /= 255; b /= 255;
+  const max = Math.max(r, g, b), min = Math.min(r, g, b);
+  const d = max - min;
+  const s = max === 0 ? 0 : d / max;
+  return { s, v: max };
+}
+
+function relativeLuminance(r, g, b) {
+  const lin = (c) => {
+    c /= 255;
+    return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+  };
+  return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+}
+
+function pickBucketColor(pixels, preferVibrant) {
+  const buckets = new Map();
+  for (let i = 0; i < pixels.length; i += 3) {
+    const r = pixels[i], g = pixels[i + 1], b = pixels[i + 2];
+    const { s, v } = rgbToHsv(r, g, b);
+    if (preferVibrant && v > 0.88 && s < 0.14) continue;
+    if (preferVibrant && s < 0.12 && v > 0.32) continue;
+    const key = ((r >> 4) << 8) | ((g >> 4) << 4) | (b >> 4);
+    let weight = preferVibrant ? (1 + Math.pow(s, 1.6) * 5.0) : 1.0;
+    if (preferVibrant && v < 0.18) weight *= 0.45;
+    let entry = buckets.get(key);
+    if (!entry) {
+      entry = [0, 0, 0, 0];
+      buckets.set(key, entry);
+    }
+    entry[0] += weight;
+    entry[1] += r * weight;
+    entry[2] += g * weight;
+    entry[3] += b * weight;
+  }
+  let best = null;
+  for (const entry of buckets.values()) {
+    if (!best || entry[0] > best[0]) best = entry;
+  }
+  if (!best) return null;
+  return [
+    Math.round(best[1] / best[0]),
+    Math.round(best[2] / best[0]),
+    Math.round(best[3] / best[0])
+  ];
+}
+
+function extractImagePanelTone(img) {
+  const key = img.currentSrc || img.src;
+  if (!key) return null;
+  if (cardToneCache.has(key)) return cardToneCache.get(key);
+  if (!img.complete || !img.naturalWidth || !img.naturalHeight) return null;
+
+  try {
+    if (!cardColorCanvas) {
+      cardColorCanvas = document.createElement("canvas");
+      cardColorCanvas.width = 48;
+      cardColorCanvas.height = 48;
+      cardColorCtx = cardColorCanvas.getContext("2d", { willReadFrequently: true });
+    }
+    const size = 48;
+    cardColorCtx.clearRect(0, 0, size, size);
+    cardColorCtx.drawImage(img, 0, 0, size, size);
+    const data = cardColorCtx.getImageData(0, 0, size, size).data;
+
+    const border = [];
+    const interior = [];
+    let bSumR = 0, bSumG = 0, bSumB = 0, bCount = 0;
+
+    for (let y = 0; y < size; y += 1) {
+      for (let x = 0; x < size; x += 1) {
+        const idx = (y * size + x) * 4;
+        const a = data[idx + 3];
+        if (a < 200) continue;
+        const r = data[idx], g = data[idx + 1], b = data[idx + 2];
+        const isBorder = x < 2 || x >= size - 2 || y < 2 || y >= size - 2;
+        if (isBorder) {
+          border.push(r, g, b);
+          bSumR += r; bSumG += g; bSumB += b; bCount += 1;
+        }
+        interior.push(r, g, b);
+      }
+    }
+
+    let chosen = null;
+    if (bCount > 0) {
+      const avg = rgbToHsv(bSumR / bCount, bSumG / bCount, bSumB / bCount);
+      if (avg.s >= 0.22 || avg.v <= 0.35) {
+        chosen = pickBucketColor(border, false);
+      }
+    }
+    if (!chosen) chosen = pickBucketColor(interior, true);
+    if (!chosen) chosen = [22, 27, 38];
+
+    // Lift near-pure black slightly to rich obsidian slate for clean separation in dark mode
+    if (chosen[0] < 22 && chosen[1] < 24 && chosen[2] < 32) {
+      chosen = [22, 27, 38];
+    }
+
+    const [r, g, b] = chosen;
+    const lum = relativeLuminance(r, g, b);
+    const result = {
+      bg: "rgb(" + r + ", " + g + ", " + b + ")",
+      tone: lum < 0.36 ? "light" : "dark"
+    };
+    cardToneCache.set(key, result);
+    return result;
+  } catch (_) {
+    return null;
+  }
+}
+
+function applyCardPanelTone(card, slideIndex) {
+  if (!card) return;
+  const info = card.querySelector(".product-info");
+  if (!info) return;
+  const slides = card.querySelectorAll(".card-carousel-slide img");
+  const idx = Number.isInteger(slideIndex)
+    ? slideIndex
+    : Number(card.querySelector("[data-card-carousel]")?.dataset.slideIndex || 0);
+  const img = slides.length ? (slides[idx] || slides[0]) : card.querySelector(".product-photo img");
+  if (!img) return;
+
+  const paint = () => {
+    const res = extractImagePanelTone(img);
+    if (!res) return;
+    info.style.setProperty("--panel-bg", res.bg);
+    info.dataset.panelTone = res.tone;
+  };
+  if (img.complete && img.naturalWidth > 0) paint();
+  else img.addEventListener("load", paint, { once: true });
+}
+
+function paintCardPanelsIn(container) {
+  if (!container) return;
+  container.querySelectorAll(".product-card").forEach((card) => applyCardPanelTone(card));
 }
 
 document.documentElement.classList.add("motion-ready");
@@ -441,6 +586,7 @@ function renderFeaturedPacks() {
     '</article>'
   )).join("");
   bindProductGridEvents(grid);
+  paintCardPanelsIn(grid);
 }
 
 function removeCustomPackDesign(id) {
@@ -1042,6 +1188,7 @@ function bindProductGridEvents(gridElement) {
 }
 
 bindProductGridEvents(document.getElementById("product-grid"));
+paintCardPanelsIn(document.getElementById("product-grid"));
 bindProductGridEvents(document.getElementById("sticker-showcase"));
 
 // --- Cursor-reactive tilt for sticker cards ---
@@ -1544,6 +1691,7 @@ function renderStickers(options = {}) {
   }
 
   renderProductControls();
+  paintCardPanelsIn(showcase);
   observeStickerCategories(showcase);
 }
 
