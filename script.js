@@ -1450,7 +1450,6 @@ function renderStickers(options = {}) {
         '</span>' +
       '</span>';
     }).join("");
-    const previewNames = previews.map((item) => '<span>' + escapeHtml(item.name || item.title) + '</span>').join("");
 
     if (showAsCards) {
       return '<section class="sticker-category-group sticker-pack-card" style="--cat-accent:' + meta.accent + '" data-category-group="' + pack + '">' +
@@ -1464,7 +1463,6 @@ function renderStickers(options = {}) {
             '<span class="pack-card-copy">' +
               '<span class="pack-card-name">' + escapeHtml(pack) + '</span>' +
               '<span class="pack-card-sub">' + escapeHtml(meta.subtitle) + '</span>' +
-              '<span class="pack-card-cta"><span class="pack-card-cta-dot" aria-hidden="true"></span>PEEK INSIDE <span class="pack-card-cta-arrow" aria-hidden="true">↘</span></span>' +
             '</span>' +
             '<span class="pack-card-preview" aria-hidden="true">' +
               '<span class="pack-card-preview-stage">' + previewFan + '</span>' +
@@ -1474,7 +1472,6 @@ function renderStickers(options = {}) {
         '</button>' +
         '<div class="pack-card-reveal" id="pack-grid-' + groupIndex + '">' +
           '<div class="pack-card-reveal-inner">' +
-            '<div class="pack-card-reveal-head"><span class="pack-card-reveal-title">Inside this drop</span><span class="pack-card-reveal-names">' + previewNames + '</span></div>' +
             '<div class="sticker-grid">' + items.map((item, idx) => renderStickerCardMarkup(item, idx)).join("") + '</div>' +
           '</div>' +
         '</div>' +
