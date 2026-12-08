@@ -1107,6 +1107,87 @@ const STICKER_PACK_META = {
   "Aesthetic & Badges": { subtitle: "Signature Hickey seals and clean vinyl stamps.", accent: "#10b981" }
 };
 
+// Hand-drawn graffiti/doodle wallpaper for the blank card field behind the
+// pack copy. One palette of ink strokes, a different cast per pack.
+const PACK_DOODLE_SETS = {
+  default: ["star", "squiggle", "arrow", "bolt", "dots", "halo", "spark"],
+  Anime: ["star", "spark", "speed", "halo", "bolt", "dots"],
+  Brands: ["tag", "arrow", "halo", "dots", "bolt", "squiggle"],
+  Cartoons: ["face", "squiggle", "star", "dots", "spark", "arrow"],
+  Characters: ["crown", "bubble", "star", "spark", "dots", "squiggle"],
+  Featured: ["burst", "star", "halo", "arrow", "spark", "dots"],
+  "Girlie Pop": ["heart", "bow", "spark", "squiggle", "dots", "star"],
+  Music: ["note", "vinyl", "bolt", "squiggle", "dots", "spark"],
+  Superheroes: ["bolt", "burst", "arrow", "star", "dots", "halo"],
+  "TV Shows/Movies": ["play", "screen", "bolt", "spark", "dots", "squiggle"],
+  "Campus & Hostel": ["note", "arrow", "star", "dots", "squiggle", "spark"],
+  "Internet & Slang": ["bubble", "hash", "spark", "arrow", "dots", "squiggle"],
+  "Caffeine & Survival": ["mug", "bolt", "zzz", "dots", "squiggle", "spark"],
+  "Cats & Chaos": ["paw", "face", "heart", "dots", "spark", "squiggle"],
+  "Aesthetic & Badges": ["burst", "halo", "star", "spark", "dots", "arrow"]
+};
+
+function packDoodleShapes(pack, accent) {
+  const set = PACK_DOODLE_SETS[pack] || PACK_DOODLE_SETS.default;
+  const S = {
+    star: '<path d="M20 6l4.6 10.6L36 18.2l-8.4 7.7L30 37l-10-6-10 6 2.4-11.1L4 18.2l11.4-1.6z"/>',
+    spark: '<path d="M18 4c1.5 7.5 4.5 10.5 12 12-7.5 1.5-10.5 4.5-12 12-1.5-7.5-4.5-10.5-12-12 7.5-1.5 10.5-4.5 12-12z"/>',
+    squiggle: '<path d="M3 20c4-8 8 8 12 0s8 8 12 0 6 4 8 2" fill="none"/>',
+    arrow: '<path d="M4 26C12 12 22 6 34 6M34 6l-9-1M34 6l-1 9" fill="none"/>',
+    bolt: '<path d="M22 3L8 21h9l-3 14 16-19h-9z"/>',
+    dots: '<path d="M6 8h3M15 8h3M24 8h3M6 17h3M15 17h3M24 17h3M6 26h3M15 26h3M24 26h3" fill="none" stroke-width="4" stroke-linecap="round"/>',
+    halo: '<ellipse cx="19" cy="17" rx="15" ry="9" fill="none" transform="rotate(-16 19 17)"/>',
+    speed: '<path d="M4 10h24M2 19h20M6 28h22" fill="none" stroke-linecap="round"/>',
+    tag: '<path d="M5 17L17 5h11v11L16 28zM22 11h3.5" fill="none" stroke-linejoin="round"/><circle cx="21" cy="10" r="2.4"/>',
+    face: '<circle cx="18" cy="17" r="13" fill="none"/><path d="M12 14h.1M24 14h.1M11 21c4 5 11 5 15 0" fill="none" stroke-width="3.4" stroke-linecap="round"/>',
+    crown: '<path d="M4 26L7 8l7 7 4-11 4 11 7-7 3 18z" fill="none" stroke-linejoin="round"/>',
+    bubble: '<path d="M4 8h24v14H16l-7 6v-6H4z" fill="none" stroke-linejoin="round"/><path d="M10 15h12" fill="none" stroke-linecap="round"/>',
+    burst: '<path d="M18 2l3.4 7.4L29 5.6l-2.4 8 8-1-6 5.8 6 5.8-8-1 2.4 8-7.6-3.8L18 34l-3.4-7.4L7 30.4l2.4-8-8 1 6-5.8-6-5.8 8 1L5 5.6l7.6 3.8z" fill="none" stroke-linejoin="round"/>',
+    heart: '<path d="M18 31C6 23 3 17 3 12A7.5 7.5 0 0118 8a7.5 7.5 0 0115 4c0 5-3 11-15 19z"/>',
+    bow: '<path d="M18 17c-4-7-13-9-13-2s9 7 13 2zm0 0c4-7 13-9 13-2s-9 7-13 2z" fill="none"/><circle cx="18" cy="17" r="3.4"/>',
+    note: '<path d="M14 27V6l14-3v20" fill="none" stroke-linejoin="round"/><ellipse cx="10" cy="27" rx="5" ry="4.2"/><ellipse cx="24" cy="24" rx="5" ry="4.2"/>',
+    vinyl: '<circle cx="18" cy="17" r="14" fill="none"/><circle cx="18" cy="17" r="8" fill="none"/><circle cx="18" cy="17" r="2.6"/>',
+    play: '<path d="M6 4h26v24H6z" fill="none" stroke-linejoin="round"/><path d="M15 10l9 6-9 6z"/>',
+    screen: '<path d="M3 6h30v18H3z" fill="none" stroke-linejoin="round"/><path d="M12 30h12M18 24v6" fill="none" stroke-linecap="round"/>',
+    paw: '<ellipse cx="18" cy="23" rx="8" ry="6.4"/><ellipse cx="7" cy="14" rx="3.6" ry="4.6"/><ellipse cx="15" cy="9" rx="3.6" ry="4.8"/><ellipse cx="23" cy="9" rx="3.6" ry="4.8"/><ellipse cx="29" cy="15" rx="3.6" ry="4.6"/>',
+    mug: '<path d="M6 10h18v13a6 6 0 01-6 6h-6a6 6 0 01-6-6z" fill="none" stroke-linejoin="round"/><path d="M24 13h4a4 4 0 010 8h-4M11 4c-2 2 2 3 0 5M18 4c-2 2 2 3 0 5" fill="none" stroke-linecap="round"/>',
+    zzz: '<path d="M5 8h9l-9 10h9M19 4h8l-8 9h8M25 17h7l-7 8h7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>',
+    hash: '<path d="M13 4l-4 26M25 4l-4 26M4 12h28M3 22h28" fill="none" stroke-linecap="round"/>'
+  };
+  const count = 18;
+  const parts = [];
+  // Deterministic pseudo-random layout so every card feels hand-placed but stable.
+  let seed = 0;
+  for (let i = 0; i < pack.length; i += 1) seed = (seed * 31 + pack.charCodeAt(i)) >>> 0;
+  const rnd = () => {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
+  for (let i = 0; i < count; i += 1) {
+    const col = i % 6;
+    const row = Math.floor(i / 6);
+    // Percentage anchors keep the wallpaper aligned at any card size; the SVG
+    // itself stays at a fixed pixel size so strokes never distort.
+    const x = 3 + col * 16.5 + rnd() * 7;
+    const y = 4 + row * 33 + rnd() * 14;
+    const rot = Math.round(rnd() * 70 - 35);
+    // Every fifth mark becomes a big hero scribble so the field reads as
+    // graffiti rather than a uniform icon grid.
+    const size = i % 5 === 0 ? Math.round(74 + rnd() * 40) : Math.round(34 + rnd() * 28);
+    const kind = set[Math.floor(rnd() * set.length)];
+    const shape = S[kind] || S.star;
+    const tone = i % 5 === 0 ? "doodle-pop" : (i % 3 === 0 ? "doodle-ghost" : "doodle-ink");
+    parts.push(
+      '<svg class="pack-doodle ' + tone + '" viewBox="0 0 36 36" aria-hidden="true" focusable="false" ' +
+      'style="left:' + x.toFixed(1) + '%;top:' + y.toFixed(1) + '%;width:' + size + 'px;height:' + size + 'px;' +
+      '--dr:' + rot + 'deg;animation-delay:' + (i * 0.37).toFixed(2) + 's">' +
+      '<g fill="none" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke">' +
+      shape + '</g></svg>'
+    );
+  }
+  return '<span class="pack-card-doodle" style="--doodle-accent:' + accent + '" aria-hidden="true">' + parts.join("") + '</span>';
+}
+
 const CUSTOM_PACK_FILTER = "Custom Packs";
 
 let activeCollection = "keychains";
@@ -1333,10 +1414,15 @@ function renderStickers(options = {}) {
     const num = String(groupIndex + 1).padStart(2, "0");
     const previews = items.slice(0, 4);
     const previewFan = previews.map((item, i) => {
-      const rot = [-10, -3, 4, 11][i] || 0;
-      const y = [8, 0, 2, 10][i] || 0;
+      const rot = [-11, -4, 5, 12][i] || 0;
+      const y = [10, -4, -2, 12][i] || 0;
+      const label = escapeHtml((item.name || item.title || "").replace(/\s+Sticker$/i, ""));
       return '<span class="pack-preview-sticker" style="--pv-i:' + i + ';--pv-rot:' + rot + 'deg;--pv-y:' + y + 'px">' +
-        '<img src="' + escapeHtml(item.image || "") + '" alt="" loading="lazy" draggable="false">' +
+        '<span class="pack-preview-paper">' +
+          '<img src="' + escapeHtml(item.image || "") + '" alt="" loading="lazy" draggable="false">' +
+          '<span class="pack-preview-tape" aria-hidden="true"></span>' +
+          '<span class="pack-preview-meta" aria-hidden="true"><span class="pack-preview-idx">' + String(i + 1).padStart(2, "0") + '</span><span class="pack-preview-name">' + label + '</span></span>' +
+        '</span>' +
       '</span>';
     }).join("");
     const previewNames = previews.map((item) => '<span>' + escapeHtml(item.name || item.title) + '</span>').join("");
@@ -1344,6 +1430,7 @@ function renderStickers(options = {}) {
     if (showAsCards) {
       return '<section class="sticker-category-group sticker-pack-card" style="--cat-accent:' + meta.accent + '" data-category-group="' + pack + '">' +
         '<button class="pack-card-hit" type="button" data-expand-pack="' + escapeHtml(pack) + '" aria-expanded="false" aria-controls="pack-grid-' + groupIndex + '">' +
+          packDoodleShapes(pack, meta.accent) +
           '<span class="pack-card-top">' +
             '<span class="pack-card-kicker"><span class="pack-card-num">' + num + '</span><span class="pack-card-label">STICKER DROP</span></span>' +
             '<span class="pack-card-count">' + items.length + ' DESIGNS</span>' +
