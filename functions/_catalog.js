@@ -232,8 +232,18 @@ export const STICKER_ENTRIES = [
     15
   ],
   [
+    "stk-characters-godfather",
+    "Godfather",
+    15
+  ],
+  [
     "stk-characters-jay-gatsby",
     "Jay Gatsby",
+    15
+  ],
+  [
+    "stk-characters-john-wick",
+    "John Wick",
     15
   ],
   [
@@ -362,6 +372,11 @@ export const STICKER_ENTRIES = [
     15
   ],
   [
+    "stk-girlie-pop-fuckterus",
+    "Fuckterus",
+    15
+  ],
+  [
     "stk-girlie-pop-kaleshi-aurat",
     "Kaleshi Aurat",
     15
@@ -419,6 +434,11 @@ export const STICKER_ENTRIES = [
   [
     "stk-music-pink-flyod",
     "Pink Flyod",
+    15
+  ],
+  [
+    "stk-music-seedhe-maut",
+    "Seedhe Maut",
     15
   ],
   [

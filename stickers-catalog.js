@@ -905,6 +905,27 @@
     ]
   },
   {
+    "id": "stk-characters-godfather",
+    "title": "Godfather",
+    "name": "Godfather Sticker",
+    "price": 15,
+    "pack": "Characters",
+    "description": "Die-cut waterproof matte vinyl sticker.",
+    "badge": "",
+    "category": "sticker",
+    "image": "assets/stickers/characters/godfather/01-1copy-of-screenshot-2026-12-07-112150.webp",
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "Characters"
+      }
+    ]
+  },
+  {
     "id": "stk-characters-jay-gatsby",
     "title": "Jay Gatsby",
     "name": "Jay Gatsby Sticker",
@@ -913,7 +934,28 @@
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/characters/jay-gatsby/01-copy-of-screenshot-2026-12-02-at-9-52-25-pm.webp",
+    "image": "assets/stickers/characters/jay-gatsby/01-1copy-of-screenshot-2026-12-07-112135.webp",
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "Characters"
+      }
+    ]
+  },
+  {
+    "id": "stk-characters-john-wick",
+    "title": "John Wick",
+    "name": "John Wick Sticker",
+    "price": 15,
+    "pack": "Characters",
+    "description": "Die-cut waterproof matte vinyl sticker.",
+    "badge": "",
+    "category": "sticker",
+    "image": "assets/stickers/characters/john-wick/01-copy-of-screenshot-2026-12-07-112225.webp",
     "specs": [
       {
         "label": "Material",
@@ -934,7 +976,7 @@
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/characters/joker/01-copy-of-screenshot-2026-12-02-at-9-52-31-pm.webp",
+    "image": "assets/stickers/characters/joker/01-1copy-of-screenshot-2026-12-07-112123.webp",
     "specs": [
       {
         "label": "Material",
@@ -955,7 +997,7 @@
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/characters/ross/01-2-2-inch-ross-sticker-mockup.webp",
+    "image": "assets/stickers/characters/ross/01-12.webp",
     "specs": [
       {
         "label": "Material",
@@ -976,7 +1018,7 @@
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/characters/thomas-shelby/01-copy-of-screenshot-2026-12-02-at-9-52-45-pm.webp",
+    "image": "assets/stickers/characters/thomas-shelby/01-1copy-of-screenshot-2026-12-07-112215.webp",
     "specs": [
       {
         "label": "Material",
@@ -1451,6 +1493,27 @@
     ]
   },
   {
+    "id": "stk-girlie-pop-fuckterus",
+    "title": "Fuckterus",
+    "name": "Fuckterus Sticker",
+    "price": 15,
+    "pack": "Girlie Pop",
+    "description": "Die-cut waterproof matte vinyl sticker.",
+    "badge": "",
+    "category": "sticker",
+    "image": "assets/stickers/girlie-pop/fuckterus/01-screenshot-2026-12-02-at-9-51-15-pm.webp",
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "Girlie Pop"
+      }
+    ]
+  },
+  {
     "id": "stk-girlie-pop-kaleshi-aurat",
     "title": "Kaleshi Aurat",
     "name": "Kaleshi Aurat Sticker",
@@ -1543,7 +1606,7 @@
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/music/ac-dc/01-ac-dc-sticker-size-demo-on-laptop.webp",
+    "image": "assets/stickers/music/ac-dc/01-1gemini-generated-image-6ka8di6ka8di6ka8-1.webp",
     "specs": [
       {
         "label": "Material",
@@ -1606,7 +1669,7 @@
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/music/creep/01-1e57f4ff-3cb5-4082-a0b2-a0b6b48e3ad3.webp",
+    "image": "assets/stickers/music/creep/01-112.webp",
     "specs": [
       {
         "label": "Material",
@@ -1703,6 +1766,27 @@
     ]
   },
   {
+    "id": "stk-music-seedhe-maut",
+    "title": "Seedhe Maut",
+    "name": "Seedhe Maut Sticker",
+    "price": 15,
+    "pack": "Music",
+    "description": "Die-cut waterproof matte vinyl sticker.",
+    "badge": "",
+    "category": "sticker",
+    "image": "assets/stickers/music/seedhe-maut/01-file-000000002a9c8211912f395e709f79a6.webp",
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "Music"
+      }
+    ]
+  },
+  {
     "id": "stk-music-the-beetles",
     "title": "The Beetles",
     "name": "The Beetles Sticker",
@@ -1774,7 +1858,7 @@
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/superheroes/danger-man/01-copy-of-what-s-up-danger-sticker-mockup.webp",
+    "image": "assets/stickers/superheroes/danger-man/01-copy-of-screenshot-2026-12-07-112054.webp",
     "specs": [
       {
         "label": "Material",
@@ -2005,7 +2089,7 @@
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/tv-shows-movies/jon-snow/01-file-000000007cd4821189e9d5fe5214fed0.webp",
+    "image": "assets/stickers/tv-shows-movies/jon-snow/01-copy-of-you-know-nothing-jon-snow-sticker.webp",
     "specs": [
       {
         "label": "Material",
