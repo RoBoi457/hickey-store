@@ -1110,16 +1110,16 @@ const STICKER_PACK_META = {
 // Hand-drawn graffiti/doodle wallpaper for the blank card field behind the
 // pack copy. One palette of ink strokes, a different cast per pack.
 const PACK_DOODLE_SETS = {
-  default: ["star", "spray", "burst2", "scribbleBig", "wavy", "dots", "star", "spark", "bolt", "halo"],
-  Anime: ["star", "spark", "bolt", "halo", "speed", "spray", "burst2", "dots", "face", "zap"],
-  Brands: ["tag", "spray", "arrow", "burst2", "dots", "star", "scribbleBig", "halo", "bolt", "spray"],
-  Cartoons: ["face", "spray", "star", "scribbleBig", "dots", "spark", "burst2", "arrow", "zap", "wavy"],
-  Characters: ["crown", "burst2", "bubble", "star", "spark", "heart", "spray", "dots", "arrow", "scribbleBig"],
-  Featured: ["burst2", "star", "spark", "halo", "arrow", "check", "zap", "dots", "spray", "scribbleBig"],
-  "Girlie Pop": ["heart", "bow", "spark", "spray", "star", "wavy", "dots", "burst2", "arrow", "scrible"],
-  Music: ["note", "vinyl", "bolt", "spray", "wavy", "dots", "spark", "burst2", "scribbleBig", "star"],
-  Superheroes: ["bolt", "burst2", "arrow", "star", "spray", "halo", "dots", "zap", "scribbleBig", "spray"],
-  "TV Shows/Movies": ["play", "screen", "bolt", "spark", "dots", "scribbleBig", "star", "wavy", "burst2", "spray"]
+  default: ["star", "spray", "burst2", "scribbleBig", "wavy", "dots", "spark", "bolt", "halo", "zap"],
+  Anime: ["star", "spark", "bolt", "speed", "spray", "burst2", "dots", "face", "zap", "halo"],
+  Brands: ["tag", "spray", "arrow", "burst2", "dots", "star", "scribbleBig", "halo", "bolt", "atom", "eye", "spray"],
+  Cartoons: ["face", "spray", "star", "scribbleBig", "dots", "spark", "burst2", "arrow", "zap", "wavy", "pawprint", "cup"],
+  Characters: ["crownz", "bowtie", "masks", "bubble", "star", "spark", "heart", "spray", "dots", "arrow", "scribbleBig", "pill"],
+  Featured: ["burst2", "star", "spark", "halo", "arrow", "zap", "dots", "spray", "scribbleBig", "rocket", "planet", "pomo"],
+  "Girlie Pop": ["heart", "bow", "spark", "spray", "star", "wavy", "dots", "burst2", "arrow", "discoball", "wing", "crownz"],
+  Music: ["note", "vinyl", "bolt", "spray", "wavy", "dots", "spark", "burst2", "scribbleBig", "star", "guitar", "discoball"],
+  Superheroes: ["bolt", "burst2", "arrow", "star", "spray", "halo", "dots", "zap", "scribbleBig", "web", "shield", "planet"],
+  "TV Shows/Movies": ["television", "clapper", "bolt", "spark", "dots", "scribbleBig", "star", "wavy", "burst2", "spray", "helmet", "ticket"]
 };
 
 function packDoodleShapes(pack, accent) {
@@ -1147,6 +1147,26 @@ function packDoodleShapes(pack, accent) {
     paw: '<ellipse cx="18" cy="23" rx="8" ry="6.4" fill="currentColor"/><ellipse cx="7" cy="14" rx="3.6" ry="4.6"/><ellipse cx="15" cy="9" rx="3.6" ry="4.8"/><ellipse cx="23" cy="9" rx="3.6" ry="4.8"/><ellipse cx="29" cy="15" rx="3.6" ry="4.6"/>',
     mug: '<path d="M6 10h18v13a6 6 0 01-6 6h-6a6 6 0 01-6-6z" fill="none" stroke-linejoin="round"/><path d="M24 13h4a4 4 0 010 8h-4M11 4c-2 2 2 3 0 5M18 4c-2 2 2 3 0 5" fill="none" stroke-linecap="round"/>',
     zzz: '<path d="M5 8h9l-9 10h9M19 4h8l-8 9h8M25 17h7l-7 8h7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>',
+    atom: '<circle cx="18" cy="18" r="3.2" fill="currentColor"/><ellipse cx="18" cy="18" rx="14" ry="5.4" fill="none"/><ellipse cx="18" cy="18" rx="14" ry="5.4" fill="none" transform="rotate(60 18 18)"/><ellipse cx="18" cy="18" rx="14" ry="5.4" fill="none" transform="rotate(120 18 18)"/>',
+    eye: '<path d="M3 18C9 8 27 8 33 18 27 28 9 28 3 18z" fill="none"/><circle cx="18" cy="18" r="5" fill="currentColor"/><path d="M6 4l3 4M16 2l2 5M27 4l-3 4" fill="none" stroke-linecap="round"/>',
+    cup: '<path d="M18 3c-4 0-7 3-7 7 0 1 .2 2 .4 3H4l14 20 14-20H24.6c.2-1 .4-2 .4-3 0-4-3-7-7-7z" fill="currentColor"/>',
+    shield: '<path d="M18 3l11 4v8c0 9-5 15-11 18C12 30 7 24 7 15V7z" fill="currentColor"/>',
+    planet: '<circle cx="18" cy="18" r="9" fill="currentColor"/><ellipse cx="18" cy="21" rx="16" ry="4.4" fill="none" transform="rotate(-14 18 21)"/>',
+    pomo: '<circle cx="18" cy="18" r="13" fill="currentColor"/><path d="M14 12c4 5 8 5 12 0" fill="none" stroke="#fffdf3" stroke-width="3" stroke-linecap="round"/>',
+    ticket: '<path d="M4 9h28v6a4 4 0 000 8H4z" fill="currentColor"/>',
+    clapper: '<rect x="4" y="12" width="28" height="18" fill="currentColor"/><path d="M3 4h30l-1 7H4z" fill="currentColor" transform="rotate(-3 18 8)"/><path d="M9 5l2 6M17 5l2 6M25 5l2 6" stroke="#fffdf3" stroke-width="2.4" fill="none"/>',
+    bowtie: '<path d="M18 18L3 9v18zM18 18l15-9v18z" fill="currentColor"/><rect x="15" y="14" width="6" height="8" fill="currentColor"/>',
+    wing: '<path d="M3 24C10 8 24 4 33 6c-2 7-7 12-14 13 4 1 8 0 11-2-3 6-10 11-17 11-4 0-8-2-10-4z" fill="currentColor"/>',
+    speech: '<path d="M5 4h26v18H18l-7 8v-8H5z" fill="currentColor"/><path d="M10 11h16M10 16h11" stroke="#fffdf3" stroke-width="2.6" stroke-linecap="round"/>',
+    pill: '<rect x="5" y="12" width="26" height="12" rx="6" fill="currentColor" transform="rotate(-35 18 18)"/><path d="M18 6v24" stroke="#fffdf3" stroke-width="2.4" transform="rotate(-35 18 18)"/>',
+    pawprint: '<ellipse cx="18" cy="24" rx="8" ry="6" fill="currentColor"/><ellipse cx="6" cy="14" rx="3.4" ry="4.4" fill="currentColor"/><ellipse cx="13" cy="8" rx="3.4" ry="4.6" fill="currentColor"/><ellipse cx="21" cy="8" rx="3.4" ry="4.6" fill="currentColor"/><ellipse cx="29" cy="14" rx="3.4" ry="4.4" fill="currentColor"/>',
+    discoball: '<circle cx="18" cy="16" r="11" fill="currentColor"/><path d="M18 5V2M12 2h12" fill="none" stroke-linecap="round"/><path d="M8 12h20M10 19h16M14 7c2 3 6 3 8 0M14 25c2-3 6-3 8 0" stroke="#fffdf3" stroke-width="1.8" fill="none"/>',
+    guitar: '<path d="M26 3l7 7-7 12a8 8 0 11-9-9l7-7 2-3z" fill="currentColor"/><circle cx="13" cy="23" r="4" fill="#fffdf3"/>',
+    web: '<path d="M18 3v30M3 18h30M18 18L6 6M18 18l12-12M18 18l-12 12M18 18l12 12" fill="none"/><path d="M8 7c4 3 16 3 20 0M7 16c3 5 19 5 22 0" fill="none"/>',
+    masks: '<path d="M10 6h16v11c0 5-3 9-8 13-5-4-8-8-8-13z" fill="currentColor"/><circle cx="14" cy="16" r="1.8" fill="#fffdf3"/><circle cx="22" cy="16" r="1.8" fill="#fffdf3"/><path d="M13 25c3-2 7-2 10 0" stroke="#fffdf3" stroke-width="2.2" fill="none" stroke-linecap="round"/>',
+    television: '<rect x="4" y="7" width="28" height="20" rx="3" fill="currentColor"/><path d="M22 12l-8 5 8 5z" fill="#fffdf3"/><path d="M13 3l5 4 5-4M12 32h12" fill="none" stroke-linecap="round"/>',
+    rocket: '<path d="M22 3c5 3 7 9 6 16l-8 8-5-4 3-4-4-4 5-7c1-2 2-4 3-5z" fill="currentColor"/><circle cx="21" cy="13" r="2.6" fill="#fffdf3"/><path d="M9 26c2 2 4 3 6 3-1 2-2 4-4 5-2-1-3-5-2-8z" fill="currentColor"/>',
+    crownz: '<path d="M4 28L7 8l7 7 4-11 4 11 7-7 3 20z" fill="currentColor"/><circle cx="7" cy="8" r="2.4" fill="currentColor"/><circle cx="18" cy="3" r="2.4" fill="currentColor"/><circle cx="29" cy="8" r="2.4" fill="currentColor"/>',
     hash: '<path d="M13 4l-4 26M25 4l-4 26M4 12h28M3 22h28" fill="none" stroke-linecap="round"/>',
     spray: '<ellipse cx="18" cy="18" rx="14" ry="12.5" fill="currentColor"/>',
     burst2: '<path d="M20 6l4.6 10.6L36 18.2l-8.4 7.7L30 37l-10-6-10 6 2.4-11.1L4 18.2l11.4-1.6z" fill="currentColor"/>',
@@ -1154,7 +1174,7 @@ function packDoodleShapes(pack, accent) {
     wavy: '<path d="M2 16c4-9 8-9 12 0s8 9 12 0 8-7 10-3 2 6 4 0" fill="none" stroke-width="2.6"/>',
     zap: '<path d="M22 2 8 20h9l-2 14 14-18h-9z" fill="currentColor"/>'
   };
-  const count = 18;
+  const count = 26;
   const parts = [];
   // Deterministic pseudo-random layout so every card feels hand-placed but stable.
   let seed = 0;
@@ -1185,18 +1205,28 @@ function packDoodleShapes(pack, accent) {
       shape + '</g></svg>'
     );
   }
-  // Loud spray anchors hugging both side panels so each card reads as a graffiti wall.
+  // Loud themed anchors: side panels + glyphs riding over the spray title.
   const sideHero = ["burst2", "spray", "star", "scribbleBig", "wavy", "zap"][packsSeedFor(pack)];
+  const titleHero = (PACK_DOODLE_SETS[pack] || PACK_DOODLE_SETS.default)[0];
   parts.push(
     '<svg class="pack-doodle doodle-pop" viewBox="0 0 36 36" aria-hidden="true" focusable="false" ' +
-    'style="left:1.5%;top:36%;width:78px;height:78px;--dr:-16deg;animation-delay:1.1s">' +
+    'style="left:1%;top:34%;width:110px;height:110px;--dr:-16deg;animation-delay:1.1s">' +
     '<g fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke">' + S[sideHero] + '</g></svg>'
   );
   parts.push(
     '<svg class="pack-doodle doodle-ink" viewBox="0 0 36 36" aria-hidden="true" focusable="false" ' +
-    'style="left:92%;top:28%;width:68px;height:68px;--dr:12deg;animation-delay:2.2s">' +
+    'style="left:91%;top:26%;width:98px;height:98px;--dr:12deg;animation-delay:2.2s">' +
     '<g fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke">' + S[sideHero] + '</g></svg>'
   );
+  // Themed glyphs riding on/around the spray title so type and iconography merge.
+  const titleSpots = [[14, 10], [40, 24], [66, 8]];
+  titleSpots.forEach((spot, ti) => {
+    parts.push(
+      '<svg class="pack-doodle title-glyph" viewBox="0 0 36 36" aria-hidden="true" focusable="false" ' +
+      'style="left:' + spot[0] + '%;top:' + spot[1] + '%;width:' + (58 + ti * 8) + 'px;height:' + (58 + ti * 8) + 'px;--dr:' + (-8 + ti * 7) + 'deg;animation-delay:' + (0.5 + ti * 0.7).toFixed(1) + 's">' +
+      '<g fill="none" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke">' + S[titleHero] + '</g></svg>'
+    );
+  });
   return '<span class="pack-card-doodle" style="--doodle-accent:' + accent + '" aria-hidden="true">' + parts.join("") + '</span>';
 }
 
@@ -1211,6 +1241,12 @@ const PACK_ACCENTS = {
   "Anime": "#45baf0", "Brands": "#f7c948", "Cartoons": "#ff7a59",
   "Characters": "#a855f7", "Featured": "#10b981", "Girlie Pop": "#ff5d8f",
   "Music": "#f59e0b", "Superheroes": "#ed2442", "TV Shows/Movies": "#7c5cff"
+};
+// Cream paper tint per pack: a whisper of the accent, never a loud block.
+const PACK_PAPERS = {
+  "Anime": "#eaf6fe", "Brands": "#fff7e0", "Cartoons": "#ffefe9",
+  "Characters": "#f5eefc", "Featured": "#e9faf2", "Girlie Pop": "#ffeef4",
+  "Music": "#fff3da", "Superheroes": "#ffecec", "TV Shows/Movies": "#efecff"
 };
 
 const CUSTOM_PACK_FILTER = "Custom Packs";
@@ -1435,7 +1471,7 @@ function renderStickers(options = {}) {
   showcase.classList.toggle("is-pack-cards", showAsCards);
   showcase.innerHTML = packsToShow.map((pack, groupIndex) => {
     const items = shuffledByPack.get(pack) || [];
-    const meta = STICKER_PACK_META[pack] || { subtitle: "Die-cut waterproof vinyl drops.", accent: PACK_ACCENTS[pack] || "#ed2442" };
+    const meta = { subtitle: "Die-cut waterproof vinyl drops.", accent: PACK_ACCENTS[pack] || "#ed2442", paper: PACK_PAPERS[pack] || "#fffdf3" };
     const num = String(groupIndex + 1).padStart(2, "0");
     const previews = items.slice(0, 4);
     const previewFan = previews.map((item, i) => {
@@ -1452,7 +1488,7 @@ function renderStickers(options = {}) {
     }).join("");
 
     if (showAsCards) {
-      return '<section class="sticker-category-group sticker-pack-card" style="--cat-accent:' + meta.accent + '" data-category-group="' + pack + '">' +
+      return '<section class="sticker-category-group sticker-pack-card" style="--cat-accent:' + meta.accent + ';--cat-paper:' + meta.paper + '" data-category-group="' + pack + '">' +
         '<button class="pack-card-hit" type="button" data-expand-pack="' + escapeHtml(pack) + '" aria-expanded="false" aria-controls="pack-grid-' + groupIndex + '">' +
           packDoodleShapes(pack, meta.accent) +
           '<span class="pack-card-top">' +
