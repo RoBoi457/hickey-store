@@ -8,6 +8,10 @@ window.HICKEY_GALLERIES = {
     {
       "src": "assets/stickers/anime/daaaaamn/02-02-1-xqmz-daaaaaamn-sticker-laptop-mockup.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/anime/daaaaamn/03-03-1-tw8c-zz.webp",
+      "label": "In a pack"
     }
   ],
   "stk-anime-go-die": [
@@ -18,6 +22,10 @@ window.HICKEY_GALLERIES = {
     {
       "src": "assets/stickers/anime/go-die/02-02-1yijp6-copy-of-screenshot-2026-12-02-190202.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/anime/go-die/03-03-1hhv12-z.webp",
+      "label": "In a pack"
     }
   ],
   "stk-anime-naruto": [
@@ -28,6 +36,10 @@ window.HICKEY_GALLERIES = {
     {
       "src": "assets/stickers/anime/naruto/02-02-1s9vhm-backside.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/anime/naruto/03-03-1wzsq4-zzz.webp",
+      "label": "In a pack"
     }
   ],
   "stk-anime-ok": [
@@ -38,6 +50,10 @@ window.HICKEY_GALLERIES = {
     {
       "src": "assets/stickers/anime/ok/02-02-1q-afc-file-00000000a3a88211842023725b3012ca.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/anime/ok/03-03-1h6ru0-zz.webp",
+      "label": "In a pack"
     }
   ],
   "stk-brands-aaj-tak": [
@@ -48,6 +64,10 @@ window.HICKEY_GALLERIES = {
     {
       "src": "assets/stickers/brands/aaj-tak/02-02-19johl-aaj-tak.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/brands/aaj-tak/03-03-1coiw8-zz.webp",
+      "label": "In a pack"
     }
   ],
   "stk-brands-bad-bull": [
@@ -58,12 +78,38 @@ window.HICKEY_GALLERIES = {
     {
       "src": "assets/stickers/brands/bad-bull/02-02-1in-wq-hickey-laptop-sticker-inward-3.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/brands/bad-bull/03-03-1zqx4u-z.webp",
+      "label": "In a pack"
+    }
+  ],
+  "stk-brands-dead-inside": [
+    {
+      "src": "assets/stickers/brands/dead-inside/01-01-1taau4-3.webp",
+      "label": "Sticker"
+    },
+    {
+      "src": "assets/stickers/brands/dead-inside/02-02-1qjla-file-0000000075408211bae7628b173c562a.webp",
+      "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/brands/dead-inside/03-03-1nicxq-zzz.webp",
+      "label": "In a pack"
     }
   ],
   "stk-brands-fedup": [
     {
       "src": "assets/stickers/brands/fedup/01-01-1ffzgm-8.webp",
       "label": "Sticker"
+    },
+    {
+      "src": "assets/stickers/brands/fedup/02-02-1r3b7p-screenshot-2026-12-09-235114.webp",
+      "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/brands/fedup/03-03-19zyou-zzz.webp",
+      "label": "In a pack"
     }
   ],
   "stk-brands-github": [
@@ -74,6 +120,10 @@ window.HICKEY_GALLERIES = {
     {
       "src": "assets/stickers/brands/github/02-02-1es55m-hickey-laptop-sticker-inward-4.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/brands/github/03-03-1ar-4a-z.webp",
+      "label": "In a pack"
     }
   ],
   "stk-brands-godgpt": [
@@ -84,12 +134,24 @@ window.HICKEY_GALLERIES = {
     {
       "src": "assets/stickers/brands/godgpt/02-02-1tndqm-copy-of-screenshot-2026-12-02-at-9-52-13-pm.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/brands/godgpt/03-03-1kpifn-zzz.webp",
+      "label": "In a pack"
     }
   ],
   "stk-brands-hotmess": [
     {
       "src": "assets/stickers/brands/hotmess/01-01-1wvyoq-copy-of-76c8366969e9f08c9ea470c139201cab.webp",
       "label": "Sticker"
+    },
+    {
+      "src": "assets/stickers/brands/hotmess/02-02-1nizrt-screenshot-2026-12-09-235120.webp",
+      "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/brands/hotmess/03-03-1tlvrw-zz.webp",
+      "label": "In a pack"
     }
   ],
   "stk-brands-just-putitin": [
@@ -100,6 +162,10 @@ window.HICKEY_GALLERIES = {
     {
       "src": "assets/stickers/brands/just-putitin/02-02-12q08f-copy-of-turnitin-sticker-laptop-mockup.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/brands/just-putitin/03-03-1qh5pf-z.webp",
+      "label": "In a pack"
     }
   ],
   "stk-brands-locked-in": [
@@ -110,6 +176,10 @@ window.HICKEY_GALLERIES = {
     {
       "src": "assets/stickers/brands/locked-in/02-02-1lmcjh-file-0000000015b48211add16004894f93d1.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/brands/locked-in/03-03-1s57im-zzz.webp",
+      "label": "In a pack"
     }
   ],
   "stk-brands-mcdonald-s": [
@@ -120,6 +190,10 @@ window.HICKEY_GALLERIES = {
     {
       "src": "assets/stickers/brands/mcdonald-s/02-02-1m6fnf-mcd.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/brands/mcdonald-s/03-03-1ebygr-zz.webp",
+      "label": "In a pack"
     }
   ],
   "stk-brands-only-gains": [
@@ -130,6 +204,10 @@ window.HICKEY_GALLERIES = {
     {
       "src": "assets/stickers/brands/only-gains/02-02-14zvxs-only-gains.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/brands/only-gains/03-03-1soef6-z.webp",
+      "label": "In a pack"
     }
   ],
   "stk-brands-plsstop": [
@@ -140,12 +218,24 @@ window.HICKEY_GALLERIES = {
     {
       "src": "assets/stickers/brands/plsstop/02-02-1kskbr-file-0000000019288211b44ca42cde76191d.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/brands/plsstop/03-03-1waeoz-zzz.webp",
+      "label": "In a pack"
     }
   ],
   "stk-brands-tired": [
     {
-      "src": "assets/stickers/brands/tired/01-01-1xvwub-copy-of-tired.webp",
+      "src": "assets/stickers/brands/tired/01-01-1ursv4-12.webp",
       "label": "Sticker"
+    },
+    {
+      "src": "assets/stickers/brands/tired/02-02-1xvwub-copy-of-tired.webp",
+      "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/brands/tired/03-03-1c2z04-zz.webp",
+      "label": "In a pack"
     }
   ],
   "stk-cartoons-3-bears": [
@@ -156,12 +246,24 @@ window.HICKEY_GALLERIES = {
     {
       "src": "assets/stickers/cartoons/3-bears/02-02-1xzi29-copy-of-screenshot-2026-12-02-190130.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/cartoons/3-bears/03-03-1sy-4j-zz.webp",
+      "label": "In a pack"
     }
   ],
   "stk-cartoons-burger-bear": [
     {
-      "src": "assets/stickers/cartoons/burger-bear/01-01-1l-pzk-copy-of-screenshot-2026-12-02-at-9-53-53-pm.webp",
+      "src": "assets/stickers/cartoons/burger-bear/01-01-1ybkzb-4.webp",
       "label": "Sticker"
+    },
+    {
+      "src": "assets/stickers/cartoons/burger-bear/02-02-1l-pzk-copy-of-screenshot-2026-12-02-at-9-53-53-pm.webp",
+      "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/cartoons/burger-bear/03-03-1jgydb-z.webp",
+      "label": "In a pack"
     }
   ],
   "stk-cartoons-burger-buns": [
@@ -172,6 +274,10 @@ window.HICKEY_GALLERIES = {
     {
       "src": "assets/stickers/cartoons/burger-buns/02-02-1uklxu-laptop-robin-sticker-mockup-final-2.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/cartoons/burger-buns/03-03-1vxzqr-zz.webp",
+      "label": "In a pack"
     }
   ],
   "stk-cartoons-charizard": [
@@ -180,11 +286,11 @@ window.HICKEY_GALLERIES = {
       "label": "Sticker"
     },
     {
-      "src": "assets/stickers/cartoons/charizard/02-02-1ikdqd-2026-12-06-223721.webp",
+      "src": "assets/stickers/cartoons/charizard/02-02-1ewsue-charizard-sticker-laptop-mockup.webp",
       "label": "On a product"
     },
     {
-      "src": "assets/stickers/cartoons/charizard/03-03-1ewsue-charizard-sticker-laptop-mockup.webp",
+      "src": "assets/stickers/cartoons/charizard/03-03-1tcgeg-zzz.webp",
       "label": "In a pack"
     }
   ],
@@ -192,6 +298,14 @@ window.HICKEY_GALLERIES = {
     {
       "src": "assets/stickers/cartoons/crychuu/01-01-1sln9x-4.webp",
       "label": "Sticker"
+    },
+    {
+      "src": "assets/stickers/cartoons/crychuu/02-02-1gcege-screenshot-2026-12-09-234421.webp",
+      "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/cartoons/crychuu/03-03-115smj-zzz.webp",
+      "label": "In a pack"
     }
   ],
   "stk-cartoons-doraemon": [
@@ -202,6 +316,10 @@ window.HICKEY_GALLERIES = {
     {
       "src": "assets/stickers/cartoons/doraemon/02-02-1b6mc3-hickey-laptop-sticker-inward-1.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/cartoons/doraemon/03-03-1g7fze-zzz.webp",
+      "label": "In a pack"
     }
   ],
   "stk-cartoons-fix-it": [
@@ -212,6 +330,10 @@ window.HICKEY_GALLERIES = {
     {
       "src": "assets/stickers/cartoons/fix-it/02-02-1o6pgy-builder-sticker-laptop-mockup.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/cartoons/fix-it/03-03-1eeaiq-zz.webp",
+      "label": "In a pack"
     }
   ],
   "stk-cartoons-fuck": [
@@ -222,11 +344,39 @@ window.HICKEY_GALLERIES = {
     {
       "src": "assets/stickers/cartoons/fuck/02-02-1wm5gi-hickey-laptop-sticker-inward-2.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/cartoons/fuck/03-03-1pah-y-z.webp",
+      "label": "In a pack"
+    }
+  ],
+  "stk-cartoons-hardcore": [
+    {
+      "src": "assets/stickers/cartoons/hardcore/01-01-1hziq-396ef8038a665185f2dc14e88bc56e3d.webp",
+      "label": "Sticker"
+    },
+    {
+      "src": "assets/stickers/cartoons/hardcore/02-02-1u4h-d-copy-of-screenshot-2026-12-09-124733.webp",
+      "label": "On a product"
     }
   ],
   "stk-cartoons-hold-me-back-bear": [
     {
-      "src": "assets/stickers/cartoons/hold-me-back-bear/01-01-1hv1oq-copy-of-screenshot-2026-12-02-190052.webp",
+      "src": "assets/stickers/cartoons/hold-me-back-bear/01-01-1nh9qd-4e65f8c85138d0a1efbc22f0f0312713.webp",
+      "label": "Sticker"
+    },
+    {
+      "src": "assets/stickers/cartoons/hold-me-back-bear/02-02-1hv1oq-copy-of-screenshot-2026-12-02-190052.webp",
+      "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/cartoons/hold-me-back-bear/03-03-1odk7g-zzz.webp",
+      "label": "In a pack"
+    }
+  ],
+  "stk-cartoons-invalid-opinion": [
+    {
+      "src": "assets/stickers/cartoons/invalid-opinion/01-01-1cvc8f-screenshot-2026-12-09-124649.webp",
       "label": "Sticker"
     }
   ],
@@ -238,6 +388,10 @@ window.HICKEY_GALLERIES = {
     {
       "src": "assets/stickers/cartoons/killer-bear/02-02-1ao6e-copy-of-screenshot-2026-12-02-190104.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/cartoons/killer-bear/03-03-100mna-zz.webp",
+      "label": "In a pack"
     }
   ],
   "stk-cartoons-mitsy": [
@@ -248,6 +402,10 @@ window.HICKEY_GALLERIES = {
     {
       "src": "assets/stickers/cartoons/mitsy/02-02-1yp-it-hickey-laptop-sticker-inward-6.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/cartoons/mitsy/03-03-1-vbcf-zzz.webp",
+      "label": "In a pack"
     }
   ],
   "stk-cartoons-monkey": [
@@ -258,6 +416,10 @@ window.HICKEY_GALLERIES = {
     {
       "src": "assets/stickers/cartoons/monkey/02-02-17g1eu-file-00000000456c8208971d9be85f481063.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/cartoons/monkey/03-03-1y7yb3-zz.webp",
+      "label": "In a pack"
     }
   ],
   "stk-cartoons-motu": [
@@ -268,6 +430,10 @@ window.HICKEY_GALLERIES = {
     {
       "src": "assets/stickers/cartoons/motu/02-02-1qutly-2-inch-cartoon-mustache-sticker-mockup.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/cartoons/motu/03-03-19apie-z.webp",
+      "label": "In a pack"
     }
   ],
   "stk-cartoons-nanny": [
@@ -278,6 +444,10 @@ window.HICKEY_GALLERIES = {
     {
       "src": "assets/stickers/cartoons/nanny/02-02-1spxof-hickey-laptop-sticker-inward-5.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/cartoons/nanny/03-03-1un0pc-zzz.webp",
+      "label": "In a pack"
     }
   ],
   "stk-cartoons-no-idea": [
@@ -288,12 +458,24 @@ window.HICKEY_GALLERIES = {
     {
       "src": "assets/stickers/cartoons/no-idea/02-02-1xvt2o-14c2eb88-d1bd-40a6-91a7-6108cc33dd81-3.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/cartoons/no-idea/03-03-1igbof-zz.webp",
+      "label": "In a pack"
     }
   ],
   "stk-cartoons-no-puff-no-power": [
     {
       "src": "assets/stickers/cartoons/no-puff-no-power/01-01-1rwkbr-1.webp",
       "label": "Sticker"
+    },
+    {
+      "src": "assets/stickers/cartoons/no-puff-no-power/02-02-1pyaak-screenshot-2026-12-09-124742.webp",
+      "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/cartoons/no-puff-no-power/03-03-1vnlh7-zzz.webp",
+      "label": "In a pack"
     }
   ],
   "stk-cartoons-pikachu": [
@@ -304,6 +486,10 @@ window.HICKEY_GALLERIES = {
     {
       "src": "assets/stickers/cartoons/pikachu/02-02-1gihqn-file-00000000652c8211bb55e11dc4e6bcba.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/cartoons/pikachu/03-03-1w7cse-zz.webp",
+      "label": "In a pack"
     }
   ],
   "stk-cartoons-pizza-bear": [
@@ -314,12 +500,34 @@ window.HICKEY_GALLERIES = {
     {
       "src": "assets/stickers/cartoons/pizza-bear/02-02-1go286-file-00000000af1882118fc8c00bf56a3731.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/cartoons/pizza-bear/03-03-1-dwow-z.webp",
+      "label": "In a pack"
     }
   ],
   "stk-cartoons-psyduck": [
     {
       "src": "assets/stickers/cartoons/psyduck/01-01-1q7mvq-screenshot-2026-12-07-110500.webp",
       "label": "Sticker"
+    },
+    {
+      "src": "assets/stickers/cartoons/psyduck/02-02-1fozt7-screenshot-2026-12-09-124752.webp",
+      "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/cartoons/psyduck/03-03-1rkh-j-zz.webp",
+      "label": "In a pack"
+    }
+  ],
+  "stk-cartoons-shrek": [
+    {
+      "src": "assets/stickers/cartoons/shrek/01-01-1d65qp-copy-of-zz.webp",
+      "label": "Sticker"
+    },
+    {
+      "src": "assets/stickers/cartoons/shrek/02-02-1fhtsf-screenshot-2026-12-09-124659.webp",
+      "label": "On a product"
     }
   ],
   "stk-cartoons-shy-shinchan": [
@@ -330,6 +538,10 @@ window.HICKEY_GALLERIES = {
     {
       "src": "assets/stickers/cartoons/shy-shinchan/02-02-19fxfe-2-2-inch-cartoon-sticker-laptop-mockup.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/cartoons/shy-shinchan/03-03-1vhmhn-zzz.webp",
+      "label": "In a pack"
     }
   ],
   "stk-cartoons-sleeping-bear": [
@@ -340,6 +552,10 @@ window.HICKEY_GALLERIES = {
     {
       "src": "assets/stickers/cartoons/sleeping-bear/02-02-1raai4-copy-of-screenshot-2026-12-02-190038.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/cartoons/sleeping-bear/03-03-1pbhen-zz.webp",
+      "label": "In a pack"
     }
   ],
   "stk-cartoons-sleepy-chan": [
@@ -350,12 +566,24 @@ window.HICKEY_GALLERIES = {
     {
       "src": "assets/stickers/cartoons/sleepy-chan/02-02-1ql-ko-copy-of-shin-chan-pajama-sticker-mockup.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/cartoons/sleepy-chan/03-03-1jwzvr-zzz.webp",
+      "label": "In a pack"
     }
   ],
   "stk-cartoons-squirtle": [
     {
       "src": "assets/stickers/cartoons/squirtle/01-01-1a1oi0-screenshot-2026-12-07-105354.webp",
       "label": "Sticker"
+    },
+    {
+      "src": "assets/stickers/cartoons/squirtle/02-02-1trnrc-screenshot-2026-12-09-124759.webp",
+      "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/cartoons/squirtle/03-03-1s0isw-zz.webp",
+      "label": "In a pack"
     }
   ],
   "stk-cartoons-tantrum-chan": [
@@ -366,6 +594,10 @@ window.HICKEY_GALLERIES = {
     {
       "src": "assets/stickers/cartoons/tantrum-chan/02-02-1eipcj-copy-of-shin-chan-sticker-laptop-mockup.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/cartoons/tantrum-chan/03-03-1gnkbz-z.webp",
+      "label": "In a pack"
     }
   ],
   "stk-cartoons-teen-titans-go": [
@@ -376,6 +608,10 @@ window.HICKEY_GALLERIES = {
     {
       "src": "assets/stickers/cartoons/teen-titans-go/02-02-18zefl-copy-of-screenshot-2026-12-02-185858.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/cartoons/teen-titans-go/03-03-1mattg-zzz.webp",
+      "label": "In a pack"
     }
   ],
   "stk-cartoons-unproducktive": [
@@ -386,12 +622,24 @@ window.HICKEY_GALLERIES = {
     {
       "src": "assets/stickers/cartoons/unproducktive/02-02-1vzjbt-file-0000000065108211a83c4eac909ca986.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/cartoons/unproducktive/03-03-1ffk4h-z.webp",
+      "label": "In a pack"
     }
   ],
   "stk-cartoons-we-bare-bears": [
     {
-      "src": "assets/stickers/cartoons/we-bare-bears/01-01-1senvx-copy-of-screenshot-2026-12-02-190144.webp",
+      "src": "assets/stickers/cartoons/we-bare-bears/01-01-1fektb-2.webp",
       "label": "Sticker"
+    },
+    {
+      "src": "assets/stickers/cartoons/we-bare-bears/02-02-1senvx-copy-of-screenshot-2026-12-02-190144.webp",
+      "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/cartoons/we-bare-bears/03-03-1gsy7w-zz.webp",
+      "label": "In a pack"
     }
   ],
   "stk-characters-american-psycho": [
@@ -402,6 +650,10 @@ window.HICKEY_GALLERIES = {
     {
       "src": "assets/stickers/characters/american-psycho/02-02-1zsrac-screaming-face-sticker-on-macbook.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/characters/american-psycho/03-03-10g8l-zz.webp",
+      "label": "In a pack"
     }
   ],
   "stk-characters-dr-house": [
@@ -412,6 +664,10 @@ window.HICKEY_GALLERIES = {
     {
       "src": "assets/stickers/characters/dr-house/02-02-1uxtys-bearded-portrait-sticker-laptop-mockup.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/characters/dr-house/03-03-1uzsno-z.webp",
+      "label": "In a pack"
     }
   ],
   "stk-characters-godfather": [
@@ -422,6 +678,10 @@ window.HICKEY_GALLERIES = {
     {
       "src": "assets/stickers/characters/godfather/02-02-1dbrvs-copy-of-screenshot-2026-12-02-at-9-52-20-pm.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/characters/godfather/03-03-1ci2xk-zzz.webp",
+      "label": "In a pack"
     }
   ],
   "stk-characters-jay-gatsby": [
@@ -432,12 +692,20 @@ window.HICKEY_GALLERIES = {
     {
       "src": "assets/stickers/characters/jay-gatsby/02-02-1uh-gs-copy-of-screenshot-2026-12-02-at-9-52-25-pm.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/characters/jay-gatsby/03-03-12cfkt-zz.webp",
+      "label": "In a pack"
     }
   ],
   "stk-characters-john-wick": [
     {
       "src": "assets/stickers/characters/john-wick/01-01-10w5w7-copy-of-screenshot-2026-12-07-112225.webp",
       "label": "Sticker"
+    },
+    {
+      "src": "assets/stickers/characters/john-wick/02-02-1rxwjj-z.webp",
+      "label": "On a product"
     }
   ],
   "stk-characters-joker": [
@@ -448,6 +716,10 @@ window.HICKEY_GALLERIES = {
     {
       "src": "assets/stickers/characters/joker/02-02-1ajdax-copy-of-screenshot-2026-12-02-at-9-52-31-pm.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/characters/joker/03-03-1zmz4k-zzz.webp",
+      "label": "In a pack"
     }
   ],
   "stk-characters-ross": [
@@ -458,6 +730,10 @@ window.HICKEY_GALLERIES = {
     {
       "src": "assets/stickers/characters/ross/02-02-1eitep-y.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/characters/ross/03-03-1zkrep-zz.webp",
+      "label": "In a pack"
     }
   ],
   "stk-characters-thomas-shelby": [
@@ -468,6 +744,10 @@ window.HICKEY_GALLERIES = {
     {
       "src": "assets/stickers/characters/thomas-shelby/02-02-1sfna8-copy-of-screenshot-2026-12-02-at-9-52-45-pm.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/characters/thomas-shelby/03-03-1c44wm-z.webp",
+      "label": "In a pack"
     }
   ],
   "stk-characters-tyler-durden": [
@@ -476,8 +756,16 @@ window.HICKEY_GALLERIES = {
       "label": "Sticker"
     },
     {
-      "src": "assets/stickers/characters/tyler-durden/02-02-1neo1f-gritty-portrait-sticker-laptop-mockup.webp",
+      "src": "assets/stickers/characters/tyler-durden/02-01-1zuuia-screenshot-2026-12-02-at-9-52-38-pm.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/characters/tyler-durden/03-02-1neo1f-gritty-portrait-sticker-laptop-mockup.webp",
+      "label": "In a pack"
+    },
+    {
+      "src": "assets/stickers/characters/tyler-durden/04-03-1iah0b-zzz.webp",
+      "label": "View 4"
     }
   ],
   "stk-characters-walter-white": [
@@ -488,6 +776,10 @@ window.HICKEY_GALLERIES = {
     {
       "src": "assets/stickers/characters/walter-white/02-02-11n-oi-copy-of-walter-white-sticker-laptop-mockup.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/characters/walter-white/03-03-1cqcp-zz.webp",
+      "label": "In a pack"
     }
   ],
   "stk-featured-11-11": [
@@ -498,6 +790,10 @@ window.HICKEY_GALLERIES = {
     {
       "src": "assets/stickers/featured/11-11/02-02-1tqvaa-copy-of-screenshot-2026-12-02-at-9-52-09-pm.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/featured/11-11/03-03-1dsm-k-zz.webp",
+      "label": "In a pack"
     }
   ],
   "stk-featured-alexander": [
@@ -508,6 +804,10 @@ window.HICKEY_GALLERIES = {
     {
       "src": "assets/stickers/featured/alexander/02-02-1hrc8e-copy-of-screenshot-2026-12-02-at-9-51-57-pm.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/featured/alexander/03-03-1oiozk-z.webp",
+      "label": "In a pack"
     }
   ],
   "stk-featured-aukat-me-raha-kar": [
@@ -518,6 +818,10 @@ window.HICKEY_GALLERIES = {
     {
       "src": "assets/stickers/featured/aukat-me-raha-kar/02-02-1ifjlx-file-00000000e7d882088efa48be3ef7760e.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/featured/aukat-me-raha-kar/03-03-17gcbq-zz.webp",
+      "label": "In a pack"
     }
   ],
   "stk-featured-avoid-injury": [
@@ -528,6 +832,10 @@ window.HICKEY_GALLERIES = {
     {
       "src": "assets/stickers/featured/avoid-injury/02-02-1-l0ea-file-00000000915c8211b2bd705c6e243374-1.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/featured/avoid-injury/03-03-1-cqg0-zzz.webp",
+      "label": "In a pack"
     }
   ],
   "stk-featured-cfa": [
@@ -538,6 +846,10 @@ window.HICKEY_GALLERIES = {
     {
       "src": "assets/stickers/featured/cfa/02-02-1u6msx-cfa.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/featured/cfa/03-03-1lwqxi-z.webp",
+      "label": "In a pack"
     }
   ],
   "stk-featured-glorious-purpose": [
@@ -548,6 +860,10 @@ window.HICKEY_GALLERIES = {
     {
       "src": "assets/stickers/featured/glorious-purpose/02-02-1narsq-file-00000000bef882119ff0975aa3beaa12.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/featured/glorious-purpose/03-03-1pkeol-zzz.webp",
+      "label": "In a pack"
     }
   ],
   "stk-featured-i-need-more-space": [
@@ -558,6 +874,10 @@ window.HICKEY_GALLERIES = {
     {
       "src": "assets/stickers/featured/i-need-more-space/02-02-1go6-r-copy-of-screenshot-2026-12-02-at-9-50-43-pm.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/featured/i-need-more-space/03-03-1f2qsl-zz.webp",
+      "label": "In a pack"
     }
   ],
   "stk-featured-i-saw-that": [
@@ -568,6 +888,10 @@ window.HICKEY_GALLERIES = {
     {
       "src": "assets/stickers/featured/i-saw-that/02-02-1mlzuy-i-saw-that.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/featured/i-saw-that/03-03-1hwagf-z.webp",
+      "label": "In a pack"
     }
   ],
   "stk-featured-it-izz-what-it-izz": [
@@ -578,6 +902,10 @@ window.HICKEY_GALLERIES = {
     {
       "src": "assets/stickers/featured/it-izz-what-it-izz/02-02-1ywndz-measurement-mockup-with-matching-laptop-sticker.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/featured/it-izz-what-it-izz/03-03-1qi6od-zzz.webp",
+      "label": "In a pack"
     }
   ],
   "stk-featured-mission-passed": [
@@ -588,6 +916,10 @@ window.HICKEY_GALLERIES = {
     {
       "src": "assets/stickers/featured/mission-passed/02-02-1nc2lb-mission-passed-separated.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/featured/mission-passed/03-03-1jn-9t-zz.webp",
+      "label": "In a pack"
     }
   ],
   "stk-featured-na-i-m-good": [
@@ -598,6 +930,10 @@ window.HICKEY_GALLERIES = {
     {
       "src": "assets/stickers/featured/na-i-m-good/02-02-1kco-g-file-000000001e2c8211b5336cf84dd333d0.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/featured/na-i-m-good/03-03-1kozp1-z.webp",
+      "label": "In a pack"
     }
   ],
   "stk-featured-no-internet": [
@@ -608,6 +944,10 @@ window.HICKEY_GALLERIES = {
     {
       "src": "assets/stickers/featured/no-internet/02-02-1jkzcz-file-00000000fb3c8211a562963190bf0304.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/featured/no-internet/03-03-1mvttn-zzz.webp",
+      "label": "In a pack"
     }
   ],
   "stk-featured-protein-sheikh": [
@@ -622,6 +962,10 @@ window.HICKEY_GALLERIES = {
     {
       "src": "assets/stickers/featured/protein-sheikh/03-03-1crf7k-z.webp",
       "label": "In a pack"
+    },
+    {
+      "src": "assets/stickers/featured/protein-sheikh/04-04-1g93rb-zz.webp",
+      "label": "View 4"
     }
   ],
   "stk-featured-sexy-skull": [
@@ -632,6 +976,10 @@ window.HICKEY_GALLERIES = {
     {
       "src": "assets/stickers/featured/sexy-skull/02-02-1pndo7-copy-of-file-0000000045fc8211b53681b733b5f9fa.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/featured/sexy-skull/03-03-17cxob-z.webp",
+      "label": "In a pack"
     }
   ],
   "stk-featured-syllabus-ho-gaya": [
@@ -642,6 +990,14 @@ window.HICKEY_GALLERIES = {
     {
       "src": "assets/stickers/featured/syllabus-ho-gaya/02-02-1lmpz8-copy-of-screenshot-2026-12-02-at-9-52-03-pm.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/featured/syllabus-ho-gaya/03-03-1wtsxz-screenshot-2026-12-02-at-9-52-03-pm.webp",
+      "label": "In a pack"
+    },
+    {
+      "src": "assets/stickers/featured/syllabus-ho-gaya/04-04-13dppm-z.webp",
+      "label": "View 4"
     }
   ],
   "stk-featured-wanted": [
@@ -652,6 +1008,10 @@ window.HICKEY_GALLERIES = {
     {
       "src": "assets/stickers/featured/wanted/02-02-1u3v-c-copy-of-wanted-separated-1.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/featured/wanted/03-03-1wj-ej-zzz.webp",
+      "label": "In a pack"
     }
   ],
   "stk-featured-weirdly-free": [
@@ -662,6 +1022,10 @@ window.HICKEY_GALLERIES = {
     {
       "src": "assets/stickers/featured/weirdly-free/02-02-1wsgym-copy-of-square-sticker-macbook-mockup.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/featured/weirdly-free/03-03-1hadto-zz.webp",
+      "label": "In a pack"
     }
   ],
   "stk-girlie-pop-bow": [
@@ -670,8 +1034,12 @@ window.HICKEY_GALLERIES = {
       "label": "Sticker"
     },
     {
-      "src": "assets/stickers/girlie-pop/bow/02-02-1a24lq-copy-of-screenshot-2026-12-02-at-9-51-47-pm.webp",
+      "src": "assets/stickers/girlie-pop/bow/02-02-1nakj3-copy-of-pack-to-go-as-3rd-image-1.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/girlie-pop/bow/03-03-1a24lq-copy-of-screenshot-2026-12-02-at-9-51-47-pm.webp",
+      "label": "In a pack"
     }
   ],
   "stk-girlie-pop-butterfly": [
@@ -680,8 +1048,12 @@ window.HICKEY_GALLERIES = {
       "label": "Sticker"
     },
     {
-      "src": "assets/stickers/girlie-pop/butterfly/02-02-1b5jne-copy-of-screenshot-2026-12-02-at-9-51-28-pm.webp",
+      "src": "assets/stickers/girlie-pop/butterfly/02-02-1s06po-copy-of-pack-to-go-as-3rd-image-2.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/girlie-pop/butterfly/03-03-1b5jne-copy-of-screenshot-2026-12-02-at-9-51-28-pm.webp",
+      "label": "In a pack"
     }
   ],
   "stk-girlie-pop-cute-but-psycho": [
@@ -690,18 +1062,26 @@ window.HICKEY_GALLERIES = {
       "label": "Sticker"
     },
     {
-      "src": "assets/stickers/girlie-pop/cute-but-psycho/02-02-1ztpo9-cute-but-psyco.webp",
+      "src": "assets/stickers/girlie-pop/cute-but-psycho/02-02-1sn-un-copy-of-pack-to-go-as-3rd-image-3.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/girlie-pop/cute-but-psycho/03-03-1ztpo9-cute-but-psyco.webp",
+      "label": "In a pack"
     }
   ],
   "stk-girlie-pop-diva": [
     {
-      "src": "assets/stickers/girlie-pop/diva/01-01-1buyj3-copy-of-retro-pink-dial-disco-ball-sticker.webp",
+      "src": "assets/stickers/girlie-pop/diva/01-01-1zwpg1-copy-of-pack-to-go-as-3rd-image-1.webp",
       "label": "Sticker"
     },
     {
-      "src": "assets/stickers/girlie-pop/diva/02-02-1iqeke-dial-separated.webp",
+      "src": "assets/stickers/girlie-pop/diva/02-02-1buyj3-copy-of-retro-pink-dial-disco-ball-sticker.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/girlie-pop/diva/03-03-1iqeke-dial-separated.webp",
+      "label": "In a pack"
     }
   ],
   "stk-girlie-pop-fuckterus": [
@@ -710,8 +1090,12 @@ window.HICKEY_GALLERIES = {
       "label": "Sticker"
     },
     {
-      "src": "assets/stickers/girlie-pop/fuckterus/02-02-1mdlfw-screenshot-2026-12-02-at-9-51-15-pm.webp",
+      "src": "assets/stickers/girlie-pop/fuckterus/02-02-1yjylp-copy-of-pack-to-go-as-3rd-image-2.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/girlie-pop/fuckterus/03-03-1mdlfw-screenshot-2026-12-02-at-9-51-15-pm.webp",
+      "label": "In a pack"
     }
   ],
   "stk-girlie-pop-kaleshi-aurat": [
@@ -720,8 +1104,12 @@ window.HICKEY_GALLERIES = {
       "label": "Sticker"
     },
     {
-      "src": "assets/stickers/girlie-pop/kaleshi-aurat/02-02-169z5s-file-00000000ee1082119381f31f7d15f890.webp",
+      "src": "assets/stickers/girlie-pop/kaleshi-aurat/02-02-1oxopb-copy-of-pack-to-go-as-3rd-image-3.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/girlie-pop/kaleshi-aurat/03-03-169z5s-file-00000000ee1082119381f31f7d15f890.webp",
+      "label": "In a pack"
     }
   ],
   "stk-girlie-pop-main-character": [
@@ -730,8 +1118,12 @@ window.HICKEY_GALLERIES = {
       "label": "Sticker"
     },
     {
-      "src": "assets/stickers/girlie-pop/main-character/02-02-1-epuy-file-0000000052748211b8a0710fc064ad01.webp",
+      "src": "assets/stickers/girlie-pop/main-character/02-02-1hdwam-copy-of-pack-to-go-as-3rd-image-2.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/girlie-pop/main-character/03-03-1-epuy-file-0000000052748211b8a0710fc064ad01.webp",
+      "label": "In a pack"
     }
   ],
   "stk-girlie-pop-star": [
@@ -740,8 +1132,12 @@ window.HICKEY_GALLERIES = {
       "label": "Sticker"
     },
     {
-      "src": "assets/stickers/girlie-pop/star/02-02-14rpjr-copy-of-screenshot-2026-12-02-at-9-51-35-pm.webp",
+      "src": "assets/stickers/girlie-pop/star/02-02-1ousq5-copy-of-pack-to-go-as-3rd-image-1.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/girlie-pop/star/03-03-14rpjr-copy-of-screenshot-2026-12-02-at-9-51-35-pm.webp",
+      "label": "In a pack"
     }
   ],
   "stk-girlie-pop-too-pretty": [
@@ -750,8 +1146,16 @@ window.HICKEY_GALLERIES = {
       "label": "Sticker"
     },
     {
-      "src": "assets/stickers/girlie-pop/too-pretty/02-02-16l94c-copy-of-too-pretty-separated.webp",
+      "src": "assets/stickers/girlie-pop/too-pretty/02-02-1-6kls-copy-of-pack-to-go-as-3rd-image-2.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/girlie-pop/too-pretty/03-03-1nmssg-copy-of-pack-to-go-as-3rd-image-3.webp",
+      "label": "In a pack"
+    },
+    {
+      "src": "assets/stickers/girlie-pop/too-pretty/04-04-16l94c-copy-of-too-pretty-separated.webp",
+      "label": "View 4"
     }
   ],
   "stk-music-ac-dc": [
@@ -762,16 +1166,24 @@ window.HICKEY_GALLERIES = {
     {
       "src": "assets/stickers/music/ac-dc/02-02-1wjbq1-ac-dc-sticker-size-demo-on-laptop.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/music/ac-dc/03-03-1uii3f-copy-of-pack-to-go-as-3rd-image-1.webp",
+      "label": "In a pack"
     }
   ],
   "stk-music-arijit-singh": [
     {
-      "src": "assets/stickers/music/arijit-singh/01-01-1hhqgy-file-00000000c9a4821198e66c865b957fbf.webp",
+      "src": "assets/stickers/music/arijit-singh/01-01-1qt3gt-copy-of-pack-to-go-as-3rd-image-2.webp",
       "label": "Sticker"
     },
     {
-      "src": "assets/stickers/music/arijit-singh/02-02-1hqjlh-zz.webp",
+      "src": "assets/stickers/music/arijit-singh/02-02-1hhqgy-file-00000000c9a4821198e66c865b957fbf.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/music/arijit-singh/03-03-1hqjlh-zz.webp",
+      "label": "In a pack"
     }
   ],
   "stk-music-closer": [
@@ -782,6 +1194,10 @@ window.HICKEY_GALLERIES = {
     {
       "src": "assets/stickers/music/closer/02-02-1hzaex-closer.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/music/closer/03-03-1dhmug-copy-of-pack-to-go-as-3rd-image-3.webp",
+      "label": "In a pack"
     }
   ],
   "stk-music-creep": [
@@ -792,6 +1208,10 @@ window.HICKEY_GALLERIES = {
     {
       "src": "assets/stickers/music/creep/02-02-1ky21z-c1e57f4ff-3cb5-4082-a0b2-a0b6b48e3ad3.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/music/creep/03-03-1z7jys-copy-of-pack-to-go-as-3rd-image-1.webp",
+      "label": "In a pack"
     }
   ],
   "stk-music-husn": [
@@ -800,8 +1220,12 @@ window.HICKEY_GALLERIES = {
       "label": "Sticker"
     },
     {
-      "src": "assets/stickers/music/husn/02-02-1c9lm6-husn.webp",
+      "src": "assets/stickers/music/husn/02-02-1rtzik-copy-of-pack-to-go-as-3rd-image-2.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/music/husn/03-03-1c9lm6-husn.webp",
+      "label": "In a pack"
     }
   ],
   "stk-music-night-changes": [
@@ -810,8 +1234,12 @@ window.HICKEY_GALLERIES = {
       "label": "Sticker"
     },
     {
-      "src": "assets/stickers/music/night-changes/02-02-1s4oxz-night-changes.webp",
+      "src": "assets/stickers/music/night-changes/02-02-19nii-copy-of-pack-to-go-as-3rd-image-3.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/music/night-changes/03-03-1s4oxz-night-changes.webp",
+      "label": "In a pack"
     }
   ],
   "stk-music-nirvana": [
@@ -820,8 +1248,12 @@ window.HICKEY_GALLERIES = {
       "label": "Sticker"
     },
     {
-      "src": "assets/stickers/music/nirvana/02-02-13r-sb-smiley-sticker-laptop-mockup.webp",
+      "src": "assets/stickers/music/nirvana/02-02-1ligfz-copy-of-pack-to-go-as-3rd-image-1.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/music/nirvana/03-03-13r-sb-smiley-sticker-laptop-mockup.webp",
+      "label": "In a pack"
     }
   ],
   "stk-music-pink-flyod": [
@@ -830,8 +1262,12 @@ window.HICKEY_GALLERIES = {
       "label": "Sticker"
     },
     {
-      "src": "assets/stickers/music/pink-flyod/02-02-1blxlw-pink-floyd-sticker-laptop-mockup.webp",
+      "src": "assets/stickers/music/pink-flyod/02-02-1c1nua-copy-of-pack-to-go-as-3rd-image-2.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/music/pink-flyod/03-03-1blxlw-pink-floyd-sticker-laptop-mockup.webp",
+      "label": "In a pack"
     }
   ],
   "stk-music-seedhe-maut": [
@@ -840,8 +1276,12 @@ window.HICKEY_GALLERIES = {
       "label": "Sticker"
     },
     {
-      "src": "assets/stickers/music/seedhe-maut/02-02-1bqajv-file-000000002a9c8211912f395e709f79a6.webp",
+      "src": "assets/stickers/music/seedhe-maut/02-02-1q5zyh-copy-of-pack-to-go-as-3rd-image-3.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/music/seedhe-maut/03-03-1bqajv-file-000000002a9c8211912f395e709f79a6.webp",
+      "label": "In a pack"
     }
   ],
   "stk-music-the-beetles": [
@@ -852,6 +1292,10 @@ window.HICKEY_GALLERIES = {
     {
       "src": "assets/stickers/music/the-beetles/02-02-1zncdd-beatles-sticker-laptop-mockup.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/music/the-beetles/03-03-16king-copy-of-pack-to-go-as-3rd-image-1.webp",
+      "label": "In a pack"
     }
   ],
   "stk-packs-to-sell-anime": [
@@ -908,14 +1352,32 @@ window.HICKEY_GALLERIES = {
       "label": "Sticker"
     }
   ],
+  "stk-superheroes-3-spiders": [
+    {
+      "src": "assets/stickers/superheroes/3-spiders/01-01-1bx24k-1.webp",
+      "label": "Sticker"
+    },
+    {
+      "src": "assets/stickers/superheroes/3-spiders/02-02-1r1mcq-screenshot-2026-12-09-124206.webp",
+      "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/superheroes/3-spiders/03-03-1nei0c-zzz.webp",
+      "label": "In a pack"
+    }
+  ],
   "stk-superheroes-bathman": [
     {
       "src": "assets/stickers/superheroes/bathman/01-01-1msnlp-11.webp",
       "label": "Sticker"
     },
     {
-      "src": "assets/stickers/superheroes/bathman/02-02-1qmuea-copy-of-the-bathman-2-2-inch-sticker-mockup.webp",
+      "src": "assets/stickers/superheroes/bathman/02-02-1akrhd-copy-of-pack-to-go-as-3rd-image-2.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/superheroes/bathman/03-03-1qmuea-copy-of-the-bathman-2-2-inch-sticker-mockup.webp",
+      "label": "In a pack"
     }
   ],
   "stk-superheroes-batman": [
@@ -926,22 +1388,52 @@ window.HICKEY_GALLERIES = {
     {
       "src": "assets/stickers/superheroes/batman/02-02-1ql6ns-4e03fa7f-802c-4b0f-a078-6ae5509e9321.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/superheroes/batman/03-03-1rsebr-copy-of-pack-to-go-as-3rd-image-3.webp",
+      "label": "In a pack"
+    }
+  ],
+  "stk-superheroes-cool-spider": [
+    {
+      "src": "assets/stickers/superheroes/cool-spider/01-01-10fsgb-1.webp",
+      "label": "Sticker"
+    },
+    {
+      "src": "assets/stickers/superheroes/cool-spider/02-02-1pxzga-screenshot-2026-12-09-124220.webp",
+      "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/superheroes/cool-spider/03-03-1g4zxd-zz.webp",
+      "label": "In a pack"
     }
   ],
   "stk-superheroes-danger-man": [
     {
-      "src": "assets/stickers/superheroes/danger-man/01-01-1fvt2s-copy-of-screenshot-2026-12-07-112054.webp",
+      "src": "assets/stickers/superheroes/danger-man/01-01-1fpbio-copy-of-pack-to-go-as-3rd-image-2.webp",
       "label": "Sticker"
     },
     {
-      "src": "assets/stickers/superheroes/danger-man/02-02-1q7fcn-copy-of-what-s-up-danger-sticker-mockup.webp",
+      "src": "assets/stickers/superheroes/danger-man/02-02-1fvt2s-copy-of-screenshot-2026-12-07-112054.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/superheroes/danger-man/03-03-1q7fcn-copy-of-what-s-up-danger-sticker-mockup.webp",
+      "label": "In a pack"
     }
   ],
   "stk-superheroes-deadpool": [
     {
       "src": "assets/stickers/superheroes/deadpool/01-01-159t-3-6b348ed66155d124dd220b082a57dcff.webp",
       "label": "Sticker"
+    },
+    {
+      "src": "assets/stickers/superheroes/deadpool/02-02-1fzvi1-copy-of-pack-to-go-as-3rd-image-3.webp",
+      "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/superheroes/deadpool/03-03-1x8uwg-screenshot-2026-12-09-123902.webp",
+      "label": "In a pack"
     }
   ],
   "stk-superheroes-dr-doom": [
@@ -952,6 +1444,38 @@ window.HICKEY_GALLERIES = {
     {
       "src": "assets/stickers/superheroes/dr-doom/02-02-1fyhcp-copy-of-trust-me-doctor-laptop-sticker-mockup.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/superheroes/dr-doom/03-03-1rq5mr-zzz.webp",
+      "label": "In a pack"
+    }
+  ],
+  "stk-superheroes-fat-spider": [
+    {
+      "src": "assets/stickers/superheroes/fat-spider/01-01-1q-ceb-1.webp",
+      "label": "Sticker"
+    },
+    {
+      "src": "assets/stickers/superheroes/fat-spider/02-02-1guase-screenshot-2026-12-09-124145.webp",
+      "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/superheroes/fat-spider/03-03-1ndkhh-z.webp",
+      "label": "In a pack"
+    }
+  ],
+  "stk-superheroes-iron-man": [
+    {
+      "src": "assets/stickers/superheroes/iron-man/01-01-1zdp7w-12.webp",
+      "label": "Sticker"
+    },
+    {
+      "src": "assets/stickers/superheroes/iron-man/02-02-17hzlc-screenshot-2026-12-09-123817.webp",
+      "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/superheroes/iron-man/03-03-1ndd9g-zz.webp",
+      "label": "In a pack"
     }
   ],
   "stk-superheroes-middle-finger-man": [
@@ -960,17 +1484,49 @@ window.HICKEY_GALLERIES = {
       "label": "Sticker"
     },
     {
-      "src": "assets/stickers/superheroes/middle-finger-man/02-02-1haqsq-file-00000000b7b08211a95c9281a1c77580.webp",
+      "src": "assets/stickers/superheroes/middle-finger-man/02-02-1kb2w-copy-of-pack-to-go-as-3rd-image-1.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/superheroes/middle-finger-man/03-03-1haqsq-file-00000000b7b08211a95c9281a1c77580.webp",
+      "label": "In a pack"
+    }
+  ],
+  "stk-superheroes-spider-man-camera": [
+    {
+      "src": "assets/stickers/superheroes/spider-man-camera/01-01-1reu-m-5.webp",
+      "label": "Sticker"
+    },
+    {
+      "src": "assets/stickers/superheroes/spider-man-camera/02-02-10oqqt-copy-of-pack-to-go-as-3rd-image-2.webp",
+      "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/superheroes/spider-man-camera/03-03-1eex-u-screenshot-2026-12-09-123620.webp",
+      "label": "In a pack"
+    }
+  ],
+  "stk-superheroes-spider-man-swing": [
+    {
+      "src": "assets/stickers/superheroes/spider-man-swing/01-01-1w97xl-6.webp",
+      "label": "Sticker"
+    },
+    {
+      "src": "assets/stickers/superheroes/spider-man-swing/02-02-1mdzrv-copy-of-pack-to-go-as-3rd-image-3.webp",
+      "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/superheroes/spider-man-swing/03-03-1ucigp-screenshot-2026-12-09-123413.webp",
+      "label": "In a pack"
     }
   ],
   "stk-superheroes-spiderman": [
     {
-      "src": "assets/stickers/superheroes/spiderman/01-01-1wm1xw-1da0bbd721ea9b2267dd5d5980a79ed6.webp",
+      "src": "assets/stickers/superheroes/spiderman/01-01-1fls4i-11.webp",
       "label": "Sticker"
     },
     {
-      "src": "assets/stickers/superheroes/spiderman/02-02-1fls4i-11.webp",
+      "src": "assets/stickers/superheroes/spiderman/02-02-1ssatz-copy-of-pack-to-go-as-3rd-image-1.webp",
       "label": "On a product"
     },
     {
@@ -984,8 +1540,26 @@ window.HICKEY_GALLERIES = {
       "label": "Sticker"
     },
     {
-      "src": "assets/stickers/superheroes/spiderman-emblem/02-02-1jei3v-copy-of-spider-sticker-size-and-laptop-mockup.webp",
+      "src": "assets/stickers/superheroes/spiderman-emblem/02-02-1pm3jz-copy-of-pack-to-go-as-3rd-image-2.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/superheroes/spiderman-emblem/03-03-1jei3v-copy-of-spider-sticker-size-and-laptop-mockup.webp",
+      "label": "In a pack"
+    }
+  ],
+  "stk-superheroes-thanos": [
+    {
+      "src": "assets/stickers/superheroes/thanos/01-01-1giode-56.webp",
+      "label": "Sticker"
+    },
+    {
+      "src": "assets/stickers/superheroes/thanos/02-02-1apnfn-screenshot-2026-12-09-124159.webp",
+      "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/superheroes/thanos/03-03-1xedjz-z.webp",
+      "label": "In a pack"
     }
   ],
   "stk-tv-shows-movies-central-perk": [
@@ -994,8 +1568,12 @@ window.HICKEY_GALLERIES = {
       "label": "Sticker"
     },
     {
-      "src": "assets/stickers/tv-shows-movies/central-perk/02-02-1p0pi4-file-0000000045fc82118399ce72a31ea444.webp",
+      "src": "assets/stickers/tv-shows-movies/central-perk/02-02-1ngv5r-copy-of-pack-to-go-as-3rd-image-1.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/tv-shows-movies/central-perk/03-03-1p0pi4-file-0000000045fc82118399ce72a31ea444.webp",
+      "label": "In a pack"
     }
   ],
   "stk-tv-shows-movies-feminist": [
@@ -1004,28 +1582,40 @@ window.HICKEY_GALLERIES = {
       "label": "Sticker"
     },
     {
-      "src": "assets/stickers/tv-shows-movies/feminist/02-02-1lkvh7-file-000000008e008211b9a3694b7b7379dd.webp",
+      "src": "assets/stickers/tv-shows-movies/feminist/02-02-1ruxid-copy-of-pack-to-go-as-3rd-image-2.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/tv-shows-movies/feminist/03-03-1lkvh7-file-000000008e008211b9a3694b7b7379dd.webp",
+      "label": "In a pack"
     }
   ],
   "stk-tv-shows-movies-i-wish-i-could": [
     {
-      "src": "assets/stickers/tv-shows-movies/i-wish-i-could/01-01-194x-d-copy-of-screenshot-2026-12-02-191356.webp",
+      "src": "assets/stickers/tv-shows-movies/i-wish-i-could/01-01-10wp2z-copy-of-pack-to-go-as-3rd-image-3.webp",
       "label": "Sticker"
     },
     {
-      "src": "assets/stickers/tv-shows-movies/i-wish-i-could/02-02-18hvna-file-000000007ff0821184be5e9531e0bff6.webp",
+      "src": "assets/stickers/tv-shows-movies/i-wish-i-could/02-02-194x-d-copy-of-screenshot-2026-12-02-191356.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/tv-shows-movies/i-wish-i-could/03-03-18hvna-file-000000007ff0821184be5e9531e0bff6.webp",
+      "label": "In a pack"
     }
   ],
   "stk-tv-shows-movies-i-ll-be-there-for-you": [
     {
-      "src": "assets/stickers/tv-shows-movies/i-ll-be-there-for-you/01-01-1x1op6-copy-of-screenshot-2026-12-07-111247.webp",
+      "src": "assets/stickers/tv-shows-movies/i-ll-be-there-for-you/01-01-1c8thb-copy-of-pack-to-go-as-3rd-image-1.webp",
       "label": "Sticker"
     },
     {
-      "src": "assets/stickers/tv-shows-movies/i-ll-be-there-for-you/02-02-1rcidw-file-00000000a6f88211807830bd36a8e9b5.webp",
+      "src": "assets/stickers/tv-shows-movies/i-ll-be-there-for-you/02-02-1x1op6-copy-of-screenshot-2026-12-07-111247.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/tv-shows-movies/i-ll-be-there-for-you/03-03-1rcidw-file-00000000a6f88211807830bd36a8e9b5.webp",
+      "label": "In a pack"
     }
   ],
   "stk-tv-shows-movies-i-m-fine": [
@@ -1034,18 +1624,26 @@ window.HICKEY_GALLERIES = {
       "label": "Sticker"
     },
     {
-      "src": "assets/stickers/tv-shows-movies/i-m-fine/02-02-1gokie-file-000000000bfc821183110cba3f86a648.webp",
+      "src": "assets/stickers/tv-shows-movies/i-m-fine/02-02-1mhnir-copy-of-pack-to-go-as-3rd-image-2.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/tv-shows-movies/i-m-fine/03-03-1gokie-file-000000000bfc821183110cba3f86a648.webp",
+      "label": "In a pack"
     }
   ],
   "stk-tv-shows-movies-jon-snow": [
     {
-      "src": "assets/stickers/tv-shows-movies/jon-snow/01-01-1-yu4g-copy-of-you-know-nothing-jon-snow-sticker.webp",
+      "src": "assets/stickers/tv-shows-movies/jon-snow/01-01-1ysifr-copy-of-pack-to-go-as-3rd-image-3.webp",
       "label": "Sticker"
     },
     {
-      "src": "assets/stickers/tv-shows-movies/jon-snow/02-02-1cizj9-file-000000007cd4821189e9d5fe5214fed0.webp",
+      "src": "assets/stickers/tv-shows-movies/jon-snow/02-02-1-yu4g-copy-of-you-know-nothing-jon-snow-sticker.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/tv-shows-movies/jon-snow/03-03-1cizj9-file-000000007cd4821189e9d5fe5214fed0.webp",
+      "label": "In a pack"
     }
   ],
   "stk-tv-shows-movies-my-eyes": [
@@ -1054,8 +1652,12 @@ window.HICKEY_GALLERIES = {
       "label": "Sticker"
     },
     {
-      "src": "assets/stickers/tv-shows-movies/my-eyes/02-02-1zt-bh-file-000000005ee0821190364469585a6904.webp",
+      "src": "assets/stickers/tv-shows-movies/my-eyes/02-02-14anax-copy-of-pack-to-go-as-3rd-image-1.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/tv-shows-movies/my-eyes/03-03-1zt-bh-file-000000005ee0821190364469585a6904.webp",
+      "label": "In a pack"
     }
   ],
   "stk-tv-shows-movies-no-uterus-no-opinion": [
@@ -1064,64 +1666,96 @@ window.HICKEY_GALLERIES = {
       "label": "Sticker"
     },
     {
-      "src": "assets/stickers/tv-shows-movies/no-uterus-no-opinion/02-02-1f-drr-copy-of-uterus.webp",
+      "src": "assets/stickers/tv-shows-movies/no-uterus-no-opinion/02-02-1mng-3-copy-of-pack-to-go-as-3rd-image-2.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/tv-shows-movies/no-uterus-no-opinion/03-03-1f-drr-copy-of-uterus.webp",
+      "label": "In a pack"
     }
   ],
   "stk-tv-shows-movies-rachael": [
     {
       "src": "assets/stickers/tv-shows-movies/rachael/01-01-1rlyw-12.webp",
       "label": "Sticker"
+    },
+    {
+      "src": "assets/stickers/tv-shows-movies/rachael/02-02-1eihh-copy-of-pack-to-go-as-3rd-image-3.webp",
+      "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/tv-shows-movies/rachael/03-03-1mt5cf-screenshot-2026-12-09-144252.webp",
+      "label": "In a pack"
     }
   ],
   "stk-tv-shows-movies-real-world-sucks": [
     {
-      "src": "assets/stickers/tv-shows-movies/real-world-sucks/01-01-1uufdz-copy-of-screenshot-2026-12-07-112025.webp",
+      "src": "assets/stickers/tv-shows-movies/real-world-sucks/01-01-1qjyuu-copy-of-pack-to-go-as-3rd-image-1.webp",
       "label": "Sticker"
     },
     {
-      "src": "assets/stickers/tv-shows-movies/real-world-sucks/02-02-1oydnn-file-00000000b83882118a4b069d055fa6b1.webp",
+      "src": "assets/stickers/tv-shows-movies/real-world-sucks/02-02-1uufdz-copy-of-screenshot-2026-12-07-112025.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/tv-shows-movies/real-world-sucks/03-03-1oydnn-file-00000000b83882118a4b069d055fa6b1.webp",
+      "label": "In a pack"
     }
   ],
   "stk-tv-shows-movies-stronghold": [
     {
-      "src": "assets/stickers/tv-shows-movies/stronghold/01-01-1bcf7h-copy-of-sisyphus-pushing-the-boulder.webp",
+      "src": "assets/stickers/tv-shows-movies/stronghold/01-01-1jc7qs-copy-of-pack-to-go-as-3rd-image-2.webp",
       "label": "Sticker"
     },
     {
-      "src": "assets/stickers/tv-shows-movies/stronghold/02-02-1fbqx9-file-000000006a948211a5efcec051485f77.webp",
+      "src": "assets/stickers/tv-shows-movies/stronghold/02-02-1bcf7h-copy-of-sisyphus-pushing-the-boulder.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/tv-shows-movies/stronghold/03-03-1fbqx9-file-000000006a948211a5efcec051485f77.webp",
+      "label": "In a pack"
     }
   ],
   "stk-tv-shows-movies-the-hound": [
     {
-      "src": "assets/stickers/tv-shows-movies/the-hound/01-01-1y68bj-copy-of-the-hound-medieval-hope-poster.webp",
+      "src": "assets/stickers/tv-shows-movies/the-hound/01-01-13luna-copy-of-pack-to-go-as-3rd-image-3.webp",
       "label": "Sticker"
     },
     {
-      "src": "assets/stickers/tv-shows-movies/the-hound/02-02-1tgqul-file-0000000001a48211bf325d8531b932d3.webp",
+      "src": "assets/stickers/tv-shows-movies/the-hound/02-02-1y68bj-copy-of-the-hound-medieval-hope-poster.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/tv-shows-movies/the-hound/03-03-1tgqul-file-0000000001a48211bf325d8531b932d3.webp",
+      "label": "In a pack"
     }
   ],
   "stk-tv-shows-movies-valar-morghulis": [
     {
-      "src": "assets/stickers/tv-shows-movies/valar-morghulis/01-01-1lcyru-copy-of-valar-morghulis-sword-serpent-emblem.webp",
+      "src": "assets/stickers/tv-shows-movies/valar-morghulis/01-01-1gggly-copy-of-pack-to-go-as-3rd-image-1.webp",
       "label": "Sticker"
     },
     {
-      "src": "assets/stickers/tv-shows-movies/valar-morghulis/02-02-11cxok-file-0000000092ec821192473daa7d446860.webp",
+      "src": "assets/stickers/tv-shows-movies/valar-morghulis/02-02-1lcyru-copy-of-valar-morghulis-sword-serpent-emblem.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/tv-shows-movies/valar-morghulis/03-03-11cxok-file-0000000092ec821192473daa7d446860.webp",
+      "label": "In a pack"
     }
   ],
   "stk-tv-shows-movies-win-or-die": [
     {
-      "src": "assets/stickers/tv-shows-movies/win-or-die/01-01-1js5vs-copy-of-you-win-or-you-die-sticker.webp",
+      "src": "assets/stickers/tv-shows-movies/win-or-die/01-01-1uroio-copy-of-pack-to-go-as-3rd-image-2.webp",
       "label": "Sticker"
     },
     {
-      "src": "assets/stickers/tv-shows-movies/win-or-die/02-02-1rlhmm-file-00000000c71082119bf74493d05d2210.webp",
+      "src": "assets/stickers/tv-shows-movies/win-or-die/02-02-1js5vs-copy-of-you-win-or-you-die-sticker.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/tv-shows-movies/win-or-die/03-03-1rlhmm-file-00000000c71082119bf74493d05d2210.webp",
+      "label": "In a pack"
     }
   ]
 };

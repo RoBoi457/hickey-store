@@ -128,6 +128,27 @@
     ]
   },
   {
+    "id": "stk-brands-dead-inside",
+    "title": "Dead Inside",
+    "name": "Dead Inside Sticker",
+    "price": 15,
+    "pack": "Brands",
+    "description": "Die-cut waterproof matte vinyl sticker.",
+    "badge": "",
+    "category": "sticker",
+    "image": "assets/stickers/brands/dead-inside/01-01-1taau4-3.webp",
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "Brands"
+      }
+    ]
+  },
+  {
     "id": "stk-brands-fedup",
     "title": "FedUp",
     "name": "FedUp Sticker",
@@ -325,7 +346,7 @@
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/brands/tired/01-01-1xvwub-copy-of-tired.webp",
+    "image": "assets/stickers/brands/tired/01-01-1ursv4-12.webp",
     "specs": [
       {
         "label": "Material",
@@ -367,7 +388,7 @@
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/cartoons/burger-bear/01-01-1l-pzk-copy-of-screenshot-2026-12-02-at-9-53-53-pm.webp",
+    "image": "assets/stickers/cartoons/burger-bear/01-01-1ybkzb-4.webp",
     "specs": [
       {
         "label": "Material",
@@ -506,6 +527,27 @@
     ]
   },
   {
+    "id": "stk-cartoons-hardcore",
+    "title": "Hardcore",
+    "name": "Hardcore Sticker",
+    "price": 15,
+    "pack": "Cartoons",
+    "description": "Die-cut waterproof matte vinyl sticker.",
+    "badge": "",
+    "category": "sticker",
+    "image": "assets/stickers/cartoons/hardcore/01-01-1hziq-396ef8038a665185f2dc14e88bc56e3d.webp",
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "Cartoons"
+      }
+    ]
+  },
+  {
     "id": "stk-cartoons-hold-me-back-bear",
     "title": "Hold me back Bear",
     "name": "Hold me back Bear Sticker",
@@ -514,7 +556,28 @@
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/cartoons/hold-me-back-bear/01-01-1hv1oq-copy-of-screenshot-2026-12-02-190052.webp",
+    "image": "assets/stickers/cartoons/hold-me-back-bear/01-01-1nh9qd-4e65f8c85138d0a1efbc22f0f0312713.webp",
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "Cartoons"
+      }
+    ]
+  },
+  {
+    "id": "stk-cartoons-invalid-opinion",
+    "title": "Invalid opinion",
+    "name": "Invalid opinion Sticker",
+    "price": 15,
+    "pack": "Cartoons",
+    "description": "Die-cut waterproof matte vinyl sticker.",
+    "badge": "",
+    "category": "sticker",
+    "image": "assets/stickers/cartoons/invalid-opinion/01-01-1cvc8f-screenshot-2026-12-09-124649.webp",
     "specs": [
       {
         "label": "Material",
@@ -737,6 +800,27 @@
     ]
   },
   {
+    "id": "stk-cartoons-shrek",
+    "title": "Shrek",
+    "name": "Shrek Sticker",
+    "price": 15,
+    "pack": "Cartoons",
+    "description": "Die-cut waterproof matte vinyl sticker.",
+    "badge": "",
+    "category": "sticker",
+    "image": "assets/stickers/cartoons/shrek/01-01-1d65qp-copy-of-zz.webp",
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "Cartoons"
+      }
+    ]
+  },
+  {
     "id": "stk-cartoons-shy-shinchan",
     "title": "Shy Shinchan",
     "name": "Shy Shinchan Sticker",
@@ -892,7 +976,7 @@
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/cartoons/we-bare-bears/01-01-1senvx-copy-of-screenshot-2026-12-02-190144.webp",
+    "image": "assets/stickers/cartoons/we-bare-bears/01-01-1fektb-2.webp",
     "specs": [
       {
         "label": "Material",
@@ -1543,7 +1627,7 @@
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/girlie-pop/diva/01-01-1buyj3-copy-of-retro-pink-dial-disco-ball-sticker.webp",
+    "image": "assets/stickers/girlie-pop/diva/01-01-1zwpg1-copy-of-pack-to-go-as-3rd-image-1.webp",
     "specs": [
       {
         "label": "Material",
@@ -1690,7 +1774,7 @@
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/music/arijit-singh/01-01-1hhqgy-file-00000000c9a4821198e66c865b957fbf.webp",
+    "image": "assets/stickers/music/arijit-singh/01-01-1qt3gt-copy-of-pack-to-go-as-3rd-image-2.webp",
     "specs": [
       {
         "label": "Material",
@@ -2060,6 +2144,27 @@
     ]
   },
   {
+    "id": "stk-superheroes-3-spiders",
+    "title": "3 Spiders",
+    "name": "3 Spiders Sticker",
+    "price": 15,
+    "pack": "Superheroes",
+    "description": "Die-cut waterproof matte vinyl sticker.",
+    "badge": "",
+    "category": "sticker",
+    "image": "assets/stickers/superheroes/3-spiders/01-01-1bx24k-1.webp",
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "Superheroes"
+      }
+    ]
+  },
+  {
     "id": "stk-superheroes-bathman",
     "title": "Bathman",
     "name": "Bathman Sticker",
@@ -2102,6 +2207,27 @@
     ]
   },
   {
+    "id": "stk-superheroes-cool-spider",
+    "title": "Cool Spider",
+    "name": "Cool Spider Sticker",
+    "price": 15,
+    "pack": "Superheroes",
+    "description": "Die-cut waterproof matte vinyl sticker.",
+    "badge": "",
+    "category": "sticker",
+    "image": "assets/stickers/superheroes/cool-spider/01-01-10fsgb-1.webp",
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "Superheroes"
+      }
+    ]
+  },
+  {
     "id": "stk-superheroes-danger-man",
     "title": "Danger Man",
     "name": "Danger Man Sticker",
@@ -2110,7 +2236,7 @@
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/superheroes/danger-man/01-01-1fvt2s-copy-of-screenshot-2026-12-07-112054.webp",
+    "image": "assets/stickers/superheroes/danger-man/01-01-1fpbio-copy-of-pack-to-go-as-3rd-image-2.webp",
     "specs": [
       {
         "label": "Material",
@@ -2165,6 +2291,48 @@
     ]
   },
   {
+    "id": "stk-superheroes-fat-spider",
+    "title": "Fat spider",
+    "name": "Fat spider Sticker",
+    "price": 15,
+    "pack": "Superheroes",
+    "description": "Die-cut waterproof matte vinyl sticker.",
+    "badge": "",
+    "category": "sticker",
+    "image": "assets/stickers/superheroes/fat-spider/01-01-1q-ceb-1.webp",
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "Superheroes"
+      }
+    ]
+  },
+  {
+    "id": "stk-superheroes-iron-man",
+    "title": "Iron Man",
+    "name": "Iron Man Sticker",
+    "price": 15,
+    "pack": "Superheroes",
+    "description": "Die-cut waterproof matte vinyl sticker.",
+    "badge": "",
+    "category": "sticker",
+    "image": "assets/stickers/superheroes/iron-man/01-01-1zdp7w-12.webp",
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "Superheroes"
+      }
+    ]
+  },
+  {
     "id": "stk-superheroes-middle-finger-man",
     "title": "Middle Finger Man",
     "name": "Middle Finger Man Sticker",
@@ -2186,6 +2354,48 @@
     ]
   },
   {
+    "id": "stk-superheroes-spider-man-camera",
+    "title": "Spider Man camera",
+    "name": "Spider Man camera Sticker",
+    "price": 15,
+    "pack": "Superheroes",
+    "description": "Die-cut waterproof matte vinyl sticker.",
+    "badge": "",
+    "category": "sticker",
+    "image": "assets/stickers/superheroes/spider-man-camera/01-01-1reu-m-5.webp",
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "Superheroes"
+      }
+    ]
+  },
+  {
+    "id": "stk-superheroes-spider-man-swing",
+    "title": "Spider Man Swing",
+    "name": "Spider Man Swing Sticker",
+    "price": 15,
+    "pack": "Superheroes",
+    "description": "Die-cut waterproof matte vinyl sticker.",
+    "badge": "",
+    "category": "sticker",
+    "image": "assets/stickers/superheroes/spider-man-swing/01-01-1w97xl-6.webp",
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "Superheroes"
+      }
+    ]
+  },
+  {
     "id": "stk-superheroes-spiderman",
     "title": "Spiderman",
     "name": "Spiderman Sticker",
@@ -2194,7 +2404,7 @@
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/superheroes/spiderman/01-01-1wm1xw-1da0bbd721ea9b2267dd5d5980a79ed6.webp",
+    "image": "assets/stickers/superheroes/spiderman/01-01-1fls4i-11.webp",
     "specs": [
       {
         "label": "Material",
@@ -2216,6 +2426,27 @@
     "badge": "",
     "category": "sticker",
     "image": "assets/stickers/superheroes/spiderman-emblem/01-01-1odkvt-copy-of-black-spider-emblem-sticker.webp",
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "Superheroes"
+      }
+    ]
+  },
+  {
+    "id": "stk-superheroes-thanos",
+    "title": "Thanos",
+    "name": "Thanos Sticker",
+    "price": 15,
+    "pack": "Superheroes",
+    "description": "Die-cut waterproof matte vinyl sticker.",
+    "badge": "",
+    "category": "sticker",
+    "image": "assets/stickers/superheroes/thanos/01-01-1giode-56.webp",
     "specs": [
       {
         "label": "Material",
@@ -2278,7 +2509,7 @@
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/tv-shows-movies/i-wish-i-could/01-01-194x-d-copy-of-screenshot-2026-12-02-191356.webp",
+    "image": "assets/stickers/tv-shows-movies/i-wish-i-could/01-01-10wp2z-copy-of-pack-to-go-as-3rd-image-3.webp",
     "specs": [
       {
         "label": "Material",
@@ -2299,7 +2530,7 @@
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/tv-shows-movies/i-ll-be-there-for-you/01-01-1x1op6-copy-of-screenshot-2026-12-07-111247.webp",
+    "image": "assets/stickers/tv-shows-movies/i-ll-be-there-for-you/01-01-1c8thb-copy-of-pack-to-go-as-3rd-image-1.webp",
     "specs": [
       {
         "label": "Material",
@@ -2341,7 +2572,7 @@
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/tv-shows-movies/jon-snow/01-01-1-yu4g-copy-of-you-know-nothing-jon-snow-sticker.webp",
+    "image": "assets/stickers/tv-shows-movies/jon-snow/01-01-1ysifr-copy-of-pack-to-go-as-3rd-image-3.webp",
     "specs": [
       {
         "label": "Material",
@@ -2425,7 +2656,7 @@
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/tv-shows-movies/real-world-sucks/01-01-1uufdz-copy-of-screenshot-2026-12-07-112025.webp",
+    "image": "assets/stickers/tv-shows-movies/real-world-sucks/01-01-1qjyuu-copy-of-pack-to-go-as-3rd-image-1.webp",
     "specs": [
       {
         "label": "Material",
@@ -2446,7 +2677,7 @@
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/tv-shows-movies/stronghold/01-01-1bcf7h-copy-of-sisyphus-pushing-the-boulder.webp",
+    "image": "assets/stickers/tv-shows-movies/stronghold/01-01-1jc7qs-copy-of-pack-to-go-as-3rd-image-2.webp",
     "specs": [
       {
         "label": "Material",
@@ -2467,7 +2698,7 @@
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/tv-shows-movies/the-hound/01-01-1y68bj-copy-of-the-hound-medieval-hope-poster.webp",
+    "image": "assets/stickers/tv-shows-movies/the-hound/01-01-13luna-copy-of-pack-to-go-as-3rd-image-3.webp",
     "specs": [
       {
         "label": "Material",
@@ -2488,7 +2719,7 @@
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/tv-shows-movies/valar-morghulis/01-01-1lcyru-copy-of-valar-morghulis-sword-serpent-emblem.webp",
+    "image": "assets/stickers/tv-shows-movies/valar-morghulis/01-01-1gggly-copy-of-pack-to-go-as-3rd-image-1.webp",
     "specs": [
       {
         "label": "Material",
@@ -2509,7 +2740,7 @@
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/tv-shows-movies/win-or-die/01-01-1js5vs-copy-of-you-win-or-you-die-sticker.webp",
+    "image": "assets/stickers/tv-shows-movies/win-or-die/01-01-1uroio-copy-of-pack-to-go-as-3rd-image-2.webp",
     "specs": [
       {
         "label": "Material",

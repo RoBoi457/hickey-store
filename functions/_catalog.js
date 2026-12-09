@@ -47,6 +47,11 @@ export const STICKER_ENTRIES = [
     15
   ],
   [
+    "stk-brands-dead-inside",
+    "Dead Inside",
+    15
+  ],
+  [
     "stk-brands-fedup",
     "FedUp",
     15
@@ -137,8 +142,18 @@ export const STICKER_ENTRIES = [
     15
   ],
   [
+    "stk-cartoons-hardcore",
+    "Hardcore",
+    15
+  ],
+  [
     "stk-cartoons-hold-me-back-bear",
     "Hold me back Bear",
+    15
+  ],
+  [
+    "stk-cartoons-invalid-opinion",
+    "Invalid opinion",
     15
   ],
   [
@@ -189,6 +204,11 @@ export const STICKER_ENTRIES = [
   [
     "stk-cartoons-psyduck",
     "Psyduck",
+    15
+  ],
+  [
+    "stk-cartoons-shrek",
+    "Shrek",
     15
   ],
   [
@@ -507,6 +527,11 @@ export const STICKER_ENTRIES = [
     15
   ],
   [
+    "stk-superheroes-3-spiders",
+    "3 Spiders",
+    15
+  ],
+  [
     "stk-superheroes-bathman",
     "Bathman",
     15
@@ -514,6 +539,11 @@ export const STICKER_ENTRIES = [
   [
     "stk-superheroes-batman",
     "Batman",
+    15
+  ],
+  [
+    "stk-superheroes-cool-spider",
+    "Cool Spider",
     15
   ],
   [
@@ -532,8 +562,28 @@ export const STICKER_ENTRIES = [
     15
   ],
   [
+    "stk-superheroes-fat-spider",
+    "Fat spider",
+    15
+  ],
+  [
+    "stk-superheroes-iron-man",
+    "Iron Man",
+    15
+  ],
+  [
     "stk-superheroes-middle-finger-man",
     "Middle Finger Man",
+    15
+  ],
+  [
+    "stk-superheroes-spider-man-camera",
+    "Spider Man camera",
+    15
+  ],
+  [
+    "stk-superheroes-spider-man-swing",
+    "Spider Man Swing",
     15
   ],
   [
@@ -544,6 +594,11 @@ export const STICKER_ENTRIES = [
   [
     "stk-superheroes-spiderman-emblem",
     "Spiderman Emblem",
+    15
+  ],
+  [
+    "stk-superheroes-thanos",
+    "Thanos",
     15
   ],
   [
