@@ -452,8 +452,18 @@ export const STICKER_ENTRIES = [
     15
   ],
   [
+    "stk-music-eminem",
+    "Eminem",
+    15
+  ],
+  [
     "stk-music-husn",
     "Husn",
+    15
+  ],
+  [
+    "stk-music-mitski",
+    "Mitski",
     15
   ],
   [
@@ -472,13 +482,33 @@ export const STICKER_ENTRIES = [
     15
   ],
   [
+    "stk-music-radiohead",
+    "Radiohead",
+    15
+  ],
+  [
     "stk-music-seedhe-maut",
     "Seedhe Maut",
     15
   ],
   [
+    "stk-music-taylor-swift",
+    "Taylor Swift",
+    15
+  ],
+  [
     "stk-music-the-beetles",
     "The Beetles",
+    15
+  ],
+  [
+    "stk-music-tupac",
+    "Tupac",
+    15
+  ],
+  [
+    "stk-music-weeknd",
+    "Weeknd",
     15
   ],
   [
@@ -562,6 +592,11 @@ export const STICKER_ENTRIES = [
     15
   ],
   [
+    "stk-superheroes-effer",
+    "Effer",
+    15
+  ],
+  [
     "stk-superheroes-fat-spider",
     "Fat spider",
     15
@@ -569,11 +604,6 @@ export const STICKER_ENTRIES = [
   [
     "stk-superheroes-iron-man",
     "Iron Man",
-    15
-  ],
-  [
-    "stk-superheroes-middle-finger-man",
-    "Middle Finger Man",
     15
   ],
   [

@@ -577,7 +577,7 @@
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/cartoons/invalid-opinion/01-01-1cvc8f-screenshot-2026-12-09-124649.webp",
+    "image": "assets/stickers/cartoons/invalid-opinion/01-01-1avd-j-18a76c4caf7f261e3158663e6c861655.webp",
     "specs": [
       {
         "label": "Material",
@@ -808,7 +808,7 @@
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/cartoons/shrek/01-01-1d65qp-copy-of-zz.webp",
+    "image": "assets/stickers/cartoons/shrek/01-01-1kt-rd-12.webp",
     "specs": [
       {
         "label": "Material",
@@ -1522,7 +1522,7 @@
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/featured/wanted/01-01-1aglph-1796123678687.webp",
+    "image": "assets/stickers/featured/wanted/01-01-1e-3p-55.webp",
     "specs": [
       {
         "label": "Material",
@@ -1829,6 +1829,27 @@
     ]
   },
   {
+    "id": "stk-music-eminem",
+    "title": "Eminem",
+    "name": "Eminem Sticker",
+    "price": 15,
+    "pack": "Music",
+    "description": "Die-cut waterproof matte vinyl sticker.",
+    "badge": "",
+    "category": "sticker",
+    "image": "assets/stickers/music/eminem/01-01-1tmml5-6.webp",
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "Music"
+      }
+    ]
+  },
+  {
     "id": "stk-music-husn",
     "title": "Husn",
     "name": "Husn Sticker",
@@ -1838,6 +1859,27 @@
     "badge": "",
     "category": "sticker",
     "image": "assets/stickers/music/husn/01-01-1xaamw-copy-of-husn.webp",
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "Music"
+      }
+    ]
+  },
+  {
+    "id": "stk-music-mitski",
+    "title": "Mitski",
+    "name": "Mitski Sticker",
+    "price": 15,
+    "pack": "Music",
+    "description": "Die-cut waterproof matte vinyl sticker.",
+    "badge": "",
+    "category": "sticker",
+    "image": "assets/stickers/music/mitski/01-01-1z05xs-12.webp",
     "specs": [
       {
         "label": "Material",
@@ -1913,6 +1955,27 @@
     ]
   },
   {
+    "id": "stk-music-radiohead",
+    "title": "Radiohead",
+    "name": "Radiohead Sticker",
+    "price": 15,
+    "pack": "Music",
+    "description": "Die-cut waterproof matte vinyl sticker.",
+    "badge": "",
+    "category": "sticker",
+    "image": "assets/stickers/music/radiohead/01-01-146tl6-12.webp",
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "Music"
+      }
+    ]
+  },
+  {
     "id": "stk-music-seedhe-maut",
     "title": "Seedhe Maut",
     "name": "Seedhe Maut Sticker",
@@ -1934,6 +1997,27 @@
     ]
   },
   {
+    "id": "stk-music-taylor-swift",
+    "title": "Taylor Swift",
+    "name": "Taylor Swift Sticker",
+    "price": 15,
+    "pack": "Music",
+    "description": "Die-cut waterproof matte vinyl sticker.",
+    "badge": "",
+    "category": "sticker",
+    "image": "assets/stickers/music/taylor-swift/01-01-1htjeb-1.webp",
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "Music"
+      }
+    ]
+  },
+  {
     "id": "stk-music-the-beetles",
     "title": "The Beetles",
     "name": "The Beetles Sticker",
@@ -1943,6 +2027,48 @@
     "badge": "",
     "category": "sticker",
     "image": "assets/stickers/music/the-beetles/01-01-1iatjo-1.webp",
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "Music"
+      }
+    ]
+  },
+  {
+    "id": "stk-music-tupac",
+    "title": "Tupac",
+    "name": "Tupac Sticker",
+    "price": 15,
+    "pack": "Music",
+    "description": "Die-cut waterproof matte vinyl sticker.",
+    "badge": "",
+    "category": "sticker",
+    "image": "assets/stickers/music/tupac/01-01-1ni-sl-12.webp",
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "Music"
+      }
+    ]
+  },
+  {
+    "id": "stk-music-weeknd",
+    "title": "Weeknd",
+    "name": "Weeknd Sticker",
+    "price": 15,
+    "pack": "Music",
+    "description": "Die-cut waterproof matte vinyl sticker.",
+    "badge": "",
+    "category": "sticker",
+    "image": "assets/stickers/music/weeknd/01-01-1bwtdt-12.webp",
     "specs": [
       {
         "label": "Material",
@@ -2291,6 +2417,27 @@
     ]
   },
   {
+    "id": "stk-superheroes-effer",
+    "title": "Effer",
+    "name": "Effer Sticker",
+    "price": 15,
+    "pack": "Superheroes",
+    "description": "Die-cut waterproof matte vinyl sticker.",
+    "badge": "",
+    "category": "sticker",
+    "image": "assets/stickers/superheroes/effer/01-01-1grdyk-3.webp",
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "Superheroes"
+      }
+    ]
+  },
+  {
     "id": "stk-superheroes-fat-spider",
     "title": "Fat spider",
     "name": "Fat spider Sticker",
@@ -2321,27 +2468,6 @@
     "badge": "",
     "category": "sticker",
     "image": "assets/stickers/superheroes/iron-man/01-01-1zdp7w-12.webp",
-    "specs": [
-      {
-        "label": "Material",
-        "value": "Waterproof matte vinyl"
-      },
-      {
-        "label": "Category",
-        "value": "Superheroes"
-      }
-    ]
-  },
-  {
-    "id": "stk-superheroes-middle-finger-man",
-    "title": "Middle Finger Man",
-    "name": "Middle Finger Man Sticker",
-    "price": 15,
-    "pack": "Superheroes",
-    "description": "Die-cut waterproof matte vinyl sticker.",
-    "badge": "",
-    "category": "sticker",
-    "image": "assets/stickers/superheroes/middle-finger-man/01-01-1grdyk-3.webp",
     "specs": [
       {
         "label": "Material",

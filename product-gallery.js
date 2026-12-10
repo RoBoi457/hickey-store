@@ -358,6 +358,10 @@ window.HICKEY_GALLERIES = {
     {
       "src": "assets/stickers/cartoons/hardcore/02-02-1u4h-d-copy-of-screenshot-2026-12-09-124733.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/cartoons/hardcore/03-03-1qut23-zz.webp",
+      "label": "In a pack"
     }
   ],
   "stk-cartoons-hold-me-back-bear": [
@@ -376,8 +380,16 @@ window.HICKEY_GALLERIES = {
   ],
   "stk-cartoons-invalid-opinion": [
     {
-      "src": "assets/stickers/cartoons/invalid-opinion/01-01-1cvc8f-screenshot-2026-12-09-124649.webp",
+      "src": "assets/stickers/cartoons/invalid-opinion/01-01-1avd-j-18a76c4caf7f261e3158663e6c861655.webp",
       "label": "Sticker"
+    },
+    {
+      "src": "assets/stickers/cartoons/invalid-opinion/02-02-1cvc8f-screenshot-2026-12-09-124649.webp",
+      "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/cartoons/invalid-opinion/03-03-1dc1gr-z.webp",
+      "label": "In a pack"
     }
   ],
   "stk-cartoons-killer-bear": [
@@ -522,12 +534,16 @@ window.HICKEY_GALLERIES = {
   ],
   "stk-cartoons-shrek": [
     {
-      "src": "assets/stickers/cartoons/shrek/01-01-1d65qp-copy-of-zz.webp",
+      "src": "assets/stickers/cartoons/shrek/01-01-1kt-rd-12.webp",
       "label": "Sticker"
     },
     {
       "src": "assets/stickers/cartoons/shrek/02-02-1fhtsf-screenshot-2026-12-09-124659.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/cartoons/shrek/03-03-1d65qp-vv.webp",
+      "label": "In a pack"
     }
   ],
   "stk-cartoons-shy-shinchan": [
@@ -704,8 +720,12 @@ window.HICKEY_GALLERIES = {
       "label": "Sticker"
     },
     {
-      "src": "assets/stickers/characters/john-wick/02-02-1rxwjj-z.webp",
+      "src": "assets/stickers/characters/john-wick/02-02-1fj1uo-file-00000000d200821183e457d137318514.webp",
       "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/characters/john-wick/03-03-1rxwjj-z.webp",
+      "label": "In a pack"
     }
   ],
   "stk-characters-joker": [
@@ -1002,16 +1022,20 @@ window.HICKEY_GALLERIES = {
   ],
   "stk-featured-wanted": [
     {
-      "src": "assets/stickers/featured/wanted/01-01-1aglph-1796123678687.webp",
+      "src": "assets/stickers/featured/wanted/01-01-1e-3p-55.webp",
       "label": "Sticker"
     },
     {
-      "src": "assets/stickers/featured/wanted/02-02-1u3v-c-copy-of-wanted-separated-1.webp",
+      "src": "assets/stickers/featured/wanted/02-02-1aglph-1796123678687.webp",
       "label": "On a product"
     },
     {
-      "src": "assets/stickers/featured/wanted/03-03-1wj-ej-zzz.webp",
+      "src": "assets/stickers/featured/wanted/03-03-1u3v-c-copy-of-wanted-separated-1.webp",
       "label": "In a pack"
+    },
+    {
+      "src": "assets/stickers/featured/wanted/04-04-1wj-ej-zzz.webp",
+      "label": "View 4"
     }
   ],
   "stk-featured-weirdly-free": [
@@ -1214,6 +1238,20 @@ window.HICKEY_GALLERIES = {
       "label": "In a pack"
     }
   ],
+  "stk-music-eminem": [
+    {
+      "src": "assets/stickers/music/eminem/01-01-1tmml5-6.webp",
+      "label": "Sticker"
+    },
+    {
+      "src": "assets/stickers/music/eminem/02-02-1p7pc5-eminem-mugshot-sticker-laptop-mockup.webp",
+      "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/music/eminem/03-03-17g-tp-zz.webp",
+      "label": "In a pack"
+    }
+  ],
   "stk-music-husn": [
     {
       "src": "assets/stickers/music/husn/01-01-1xaamw-copy-of-husn.webp",
@@ -1225,6 +1263,20 @@ window.HICKEY_GALLERIES = {
     },
     {
       "src": "assets/stickers/music/husn/03-03-1c9lm6-husn.webp",
+      "label": "In a pack"
+    }
+  ],
+  "stk-music-mitski": [
+    {
+      "src": "assets/stickers/music/mitski/01-01-1z05xs-12.webp",
+      "label": "Sticker"
+    },
+    {
+      "src": "assets/stickers/music/mitski/02-02-1hmcwq-78.webp",
+      "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/music/mitski/03-03-1bo5zu-zzz.webp",
       "label": "In a pack"
     }
   ],
@@ -1270,6 +1322,20 @@ window.HICKEY_GALLERIES = {
       "label": "In a pack"
     }
   ],
+  "stk-music-radiohead": [
+    {
+      "src": "assets/stickers/music/radiohead/01-01-146tl6-12.webp",
+      "label": "Sticker"
+    },
+    {
+      "src": "assets/stickers/music/radiohead/02-02-1gnpje-radiohead-sticker-laptop-mockup.webp",
+      "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/music/radiohead/03-03-1k1etl-zzz.webp",
+      "label": "In a pack"
+    }
+  ],
   "stk-music-seedhe-maut": [
     {
       "src": "assets/stickers/music/seedhe-maut/01-01-1x7dhr-1.webp",
@@ -1284,6 +1350,20 @@ window.HICKEY_GALLERIES = {
       "label": "In a pack"
     }
   ],
+  "stk-music-taylor-swift": [
+    {
+      "src": "assets/stickers/music/taylor-swift/01-01-1htjeb-1.webp",
+      "label": "Sticker"
+    },
+    {
+      "src": "assets/stickers/music/taylor-swift/02-02-1q8atz-4.webp",
+      "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/music/taylor-swift/03-03-12fh3d-zzz.webp",
+      "label": "In a pack"
+    }
+  ],
   "stk-music-the-beetles": [
     {
       "src": "assets/stickers/music/the-beetles/01-01-1iatjo-1.webp",
@@ -1295,6 +1375,34 @@ window.HICKEY_GALLERIES = {
     },
     {
       "src": "assets/stickers/music/the-beetles/03-03-16king-copy-of-pack-to-go-as-3rd-image-1.webp",
+      "label": "In a pack"
+    }
+  ],
+  "stk-music-tupac": [
+    {
+      "src": "assets/stickers/music/tupac/01-01-1ni-sl-12.webp",
+      "label": "Sticker"
+    },
+    {
+      "src": "assets/stickers/music/tupac/02-02-1blhl9-hhh.webp",
+      "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/music/tupac/03-03-1p82mw-z.webp",
+      "label": "In a pack"
+    }
+  ],
+  "stk-music-weeknd": [
+    {
+      "src": "assets/stickers/music/weeknd/01-01-1bwtdt-12.webp",
+      "label": "Sticker"
+    },
+    {
+      "src": "assets/stickers/music/weeknd/02-02-1-bge7-h.webp",
+      "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/music/weeknd/03-03-1aep0x-zz.webp",
       "label": "In a pack"
     }
   ],
@@ -1450,6 +1558,20 @@ window.HICKEY_GALLERIES = {
       "label": "In a pack"
     }
   ],
+  "stk-superheroes-effer": [
+    {
+      "src": "assets/stickers/superheroes/effer/01-01-1grdyk-3.webp",
+      "label": "Sticker"
+    },
+    {
+      "src": "assets/stickers/superheroes/effer/02-02-1kb2w-copy-of-pack-to-go-as-3rd-image-1.webp",
+      "label": "On a product"
+    },
+    {
+      "src": "assets/stickers/superheroes/effer/03-03-1haqsq-file-00000000b7b08211a95c9281a1c77580.webp",
+      "label": "In a pack"
+    }
+  ],
   "stk-superheroes-fat-spider": [
     {
       "src": "assets/stickers/superheroes/fat-spider/01-01-1q-ceb-1.webp",
@@ -1475,20 +1597,6 @@ window.HICKEY_GALLERIES = {
     },
     {
       "src": "assets/stickers/superheroes/iron-man/03-03-1ndd9g-zz.webp",
-      "label": "In a pack"
-    }
-  ],
-  "stk-superheroes-middle-finger-man": [
-    {
-      "src": "assets/stickers/superheroes/middle-finger-man/01-01-1grdyk-3.webp",
-      "label": "Sticker"
-    },
-    {
-      "src": "assets/stickers/superheroes/middle-finger-man/02-02-1kb2w-copy-of-pack-to-go-as-3rd-image-1.webp",
-      "label": "On a product"
-    },
-    {
-      "src": "assets/stickers/superheroes/middle-finger-man/03-03-1haqsq-file-00000000b7b08211a95c9281a1c77580.webp",
       "label": "In a pack"
     }
   ],
