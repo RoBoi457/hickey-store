@@ -1384,10 +1384,29 @@ function packsSeedFor(pack) {
 
 // Site-harmonious accent per real pack (navy/cream/yellow family, one loud note each).
 const PACK_ACCENTS = {
+  "All": "#ed2442",
   "Anime": "#45baf0", "Brands": "#f7c948", "Cartoons": "#ff7a59",
   "Characters": "#a855f7", "Featured": "#10b981", "Girlie Pop": "#ff5d8f",
-  "Music": "#f59e0b", "Superheroes": "#ed2442", "TV Shows/Movies": "#7c5cff"
+  "Music": "#f59e0b", "Superheroes": "#ed2442", "TV Shows/Movies": "#7c5cff",
+  "Pre-made Packs": "#3b82f6", "Packs": "#3b82f6", "Custom Packs": "#e11d48"
 };
+const PACK_FALLBACK_ACCENTS = ["#3b82f6", "#ec4899", "#14b8a6", "#f97316", "#8b5cf6", "#06b6d4", "#ef4444"];
+function getPackAccent(pack) {
+  if (PACK_ACCENTS[pack]) return PACK_ACCENTS[pack];
+  let hash = 0;
+  const key = String(pack || "");
+  for (let i = 0; i < key.length; i += 1) hash = (hash * 31 + key.charCodeAt(i)) >>> 0;
+  return PACK_FALLBACK_ACCENTS[hash % PACK_FALLBACK_ACCENTS.length];
+}
+function getPackPillTextTone(hex) {
+  const clean = String(hex || "").replace("#", "");
+  if (clean.length !== 6) return "light";
+  const r = parseInt(clean.slice(0, 2), 16);
+  const g = parseInt(clean.slice(2, 4), 16);
+  const b = parseInt(clean.slice(4, 6), 16);
+  const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+  return lum > 0.66 ? "dark" : "light";
+}
 // Cream paper tint per pack: a whisper of the accent, never a loud block.
 const PACK_PAPERS = {
   "Anime": "#eaf6fe", "Brands": "#fff7e0", "Cartoons": "#ffefe9",
@@ -1427,7 +1446,9 @@ function randomizeStickerOrder() {
 
 function positionPackIndicator(animate = true) {
   const wrap = document.getElementById("sticker-pack-filters");
-  if (!wrap || wrap.offsetParent === null) return;
+  if (!wrap) return;
+  wrap.style.setProperty("--active-pack-accent", getPackAccent(activeStickerPack));
+  if (wrap.offsetParent === null) return;
   let indicator = wrap.querySelector(".pack-pill-indicator");
   const activeBtn = wrap.querySelector(".pack-pill.is-active");
   if (!activeBtn) return;
@@ -1506,7 +1527,9 @@ function renderStickerPackFilters() {
     const count = pack === "All" ? allItems.length : (pack === CUSTOM_PACK_FILTER ? (window.HickeyStickers?.featuredPacks?.length || 0) : (shuffledByPack.get(pack)?.length || 0));
     const isActive = pack === activeStickerPack;
     const pillClass = pack === CUSTOM_PACK_FILTER ? " pack-pill-custom" : "";
-    return '<button class="pack-pill' + pillClass + (isActive ? ' is-active' : '') + '" type="button" role="tab" data-pack="' + pack + '" aria-selected="' + isActive + '">' + pack + ' <span>' + count + '</span></button>';
+    const pillAccent = getPackAccent(pack);
+    const pillTone = getPackPillTextTone(pillAccent);
+    return '<button class="pack-pill' + pillClass + (isActive ? ' is-active' : '') + '" type="button" role="tab" data-pack="' + pack + '" data-pill-tone="' + pillTone + '" style="--pill-accent:' + pillAccent + '" aria-selected="' + isActive + '">' + pack + ' <span>' + count + '</span></button>';
   }).join("");
   positionPackIndicator(false);
 }
@@ -1617,7 +1640,7 @@ function renderStickers(options = {}) {
   showcase.classList.toggle("is-pack-cards", showAsCards);
   showcase.innerHTML = packsToShow.map((pack, groupIndex) => {
     const items = shuffledByPack.get(pack) || [];
-    const meta = { subtitle: "Die-cut waterproof vinyl drops.", accent: PACK_ACCENTS[pack] || "#ed2442", paper: PACK_PAPERS[pack] || "#fffdf3" };
+    const meta = { subtitle: "Die-cut waterproof vinyl drops.", accent: getPackAccent(pack), paper: PACK_PAPERS[pack] || "#fffdf3" };
     const num = String(groupIndex + 1).padStart(2, "0");
     const previews = items.slice(0, 4);
     const previewFan = previews.map((item, i) => {
