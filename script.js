@@ -1541,7 +1541,7 @@ function renderStickerCardMarkup(item, index) {
     '<div class="product-photo sticker-stage">' + badgeHtml +
     '' + renderCardMediaMarkup(item, item.title + " die-cut vinyl sticker") + '' +
     '<button class="add-button sticker-add-trigger" data-sticker-add-trigger="' + item.id + '" aria-haspopup="menu" aria-expanded="false" aria-label="Choose how to add ' + item.name + '">+</button></div>' +
-    '<div class="product-info sticker-info"><span class="sticker-pack-tag">' + item.pack + '</span><h3>' + item.title + '</h3><p>' + item.description + '</p><div class="product-price"><strong>' + rupees.format(item.price) + '</strong></div></div>' +
+    '<div class="product-info sticker-info"><span class="sticker-pack-tag">' + item.pack + '</span><h3>' + item.title + '</h3><div class="product-price"><strong>' + rupees.format(item.price) + '</strong></div></div>' +
     '</article>';
 }
 
@@ -1667,7 +1667,6 @@ function renderStickers(options = {}) {
           '<span class="pack-card-body">' +
             '<span class="pack-card-copy">' +
               '<span class="pack-card-name">' + escapeHtml(pack) + '</span>' +
-              '<span class="pack-card-sub">' + escapeHtml(meta.subtitle) + '</span>' +
             '</span>' +
             '<span class="pack-card-preview" aria-hidden="true">' +
               '<span class="pack-card-preview-stage">' + previewFan + '</span>' +
