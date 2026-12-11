@@ -52,8 +52,18 @@ export const STICKER_ENTRIES = [
     15
   ],
   [
+    "stk-brands-fart",
+    "Fart",
+    15
+  ],
+  [
     "stk-brands-fedup",
     "FedUp",
+    15
+  ],
+  [
+    "stk-brands-fuck-u",
+    "Fuck u",
     15
   ],
   [
@@ -287,6 +297,11 @@ export const STICKER_ENTRIES = [
     15
   ],
   [
+    "stk-characters-smokin-durden",
+    "Smokin' Durden",
+    15
+  ],
+  [
     "stk-characters-thomas-shelby",
     "Thomas Shelby",
     15
@@ -512,48 +527,33 @@ export const STICKER_ENTRIES = [
     15
   ],
   [
-    "stk-packs-to-sell-anime",
+    "stk-pre-made-packs-anime",
     "Anime",
     15
   ],
   [
-    "stk-packs-to-sell-brands",
+    "stk-pre-made-packs-brands",
     "bRands",
     15
   ],
   [
-    "stk-packs-to-sell-cartoon",
+    "stk-pre-made-packs-cartoon",
     "Cartoon",
     15
   ],
   [
-    "stk-packs-to-sell-featured",
+    "stk-pre-made-packs-featured",
     "featured",
     15
   ],
   [
-    "stk-packs-to-sell-girly-pop",
+    "stk-pre-made-packs-girly-pop",
     "girly pop",
     15
   ],
   [
-    "stk-packs-to-sell-superheros",
+    "stk-pre-made-packs-superheros",
     "superheros",
-    15
-  ],
-  [
-    "stk-packs-to-show-pack-to-go-as-3rd-image-1",
-    "pack to go as 3rd image-1",
-    15
-  ],
-  [
-    "stk-packs-to-show-pack-to-go-as-3rd-image-2",
-    "pack to go as 3rd image-2",
-    15
-  ],
-  [
-    "stk-packs-to-show-pack-to-go-as-3rd-image-3",
-    "pack to go as 3rd image-3",
     15
   ],
   [

@@ -149,6 +149,27 @@
     ]
   },
   {
+    "id": "stk-brands-fart",
+    "title": "Fart",
+    "name": "Fart Sticker",
+    "price": 15,
+    "pack": "Brands",
+    "description": "Die-cut waterproof matte vinyl sticker.",
+    "badge": "",
+    "category": "sticker",
+    "image": "assets/stickers/brands/fart/01-01-1lvvvu-img-6abc6453-01c9-420a-9607-dd5c5787094a.webp",
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "Brands"
+      }
+    ]
+  },
+  {
     "id": "stk-brands-fedup",
     "title": "FedUp",
     "name": "FedUp Sticker",
@@ -158,6 +179,27 @@
     "badge": "",
     "category": "sticker",
     "image": "assets/stickers/brands/fedup/01-01-1ffzgm-8.webp",
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "Brands"
+      }
+    ]
+  },
+  {
+    "id": "stk-brands-fuck-u",
+    "title": "Fuck u",
+    "name": "Fuck u Sticker",
+    "price": 15,
+    "pack": "Brands",
+    "description": "Die-cut waterproof matte vinyl sticker.",
+    "badge": "",
+    "category": "sticker",
+    "image": "assets/stickers/brands/fuck-u/01-01-1i77rs-2.webp",
     "specs": [
       {
         "label": "Material",
@@ -1136,6 +1178,27 @@
     ]
   },
   {
+    "id": "stk-characters-smokin-durden",
+    "title": "Smokin' Durden",
+    "name": "Smokin' Durden Sticker",
+    "price": 15,
+    "pack": "Characters",
+    "description": "Die-cut waterproof matte vinyl sticker.",
+    "badge": "",
+    "category": "sticker",
+    "image": "assets/stickers/characters/smokin-durden/01-01-1r3jj1-copy-of-screenshot-2026-12-07-112233.webp",
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "Characters"
+      }
+    ]
+  },
+  {
     "id": "stk-characters-thomas-shelby",
     "title": "Thomas Shelby",
     "name": "Thomas Shelby Sticker",
@@ -1774,7 +1837,7 @@
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/music/arijit-singh/01-01-1qt3gt-copy-of-pack-to-go-as-3rd-image-2.webp",
+    "image": "assets/stickers/music/arijit-singh/01-01-1hhqgy-file-00000000c9a4821198e66c865b957fbf.webp",
     "specs": [
       {
         "label": "Material",
@@ -2081,15 +2144,15 @@
     ]
   },
   {
-    "id": "stk-packs-to-sell-anime",
+    "id": "stk-pre-made-packs-anime",
     "title": "Anime",
     "name": "Anime Sticker",
     "price": 15,
-    "pack": "Packs (TO SELL)",
+    "pack": "Pre-made Packs",
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/packs-to-sell/anime/01-01-16k8bs-anime.webp",
+    "image": "assets/stickers/pre-made-packs/anime/01-01-16k8bs-anime.webp",
     "specs": [
       {
         "label": "Material",
@@ -2097,20 +2160,20 @@
       },
       {
         "label": "Category",
-        "value": "Packs (TO SELL)"
+        "value": "Pre-made Packs"
       }
     ]
   },
   {
-    "id": "stk-packs-to-sell-brands",
+    "id": "stk-pre-made-packs-brands",
     "title": "bRands",
     "name": "bRands Sticker",
     "price": 15,
-    "pack": "Packs (TO SELL)",
+    "pack": "Pre-made Packs",
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/packs-to-sell/brands/01-01-1praye-brands.webp",
+    "image": "assets/stickers/pre-made-packs/brands/01-01-1praye-brands.webp",
     "specs": [
       {
         "label": "Material",
@@ -2118,20 +2181,20 @@
       },
       {
         "label": "Category",
-        "value": "Packs (TO SELL)"
+        "value": "Pre-made Packs"
       }
     ]
   },
   {
-    "id": "stk-packs-to-sell-cartoon",
+    "id": "stk-pre-made-packs-cartoon",
     "title": "Cartoon",
     "name": "Cartoon Sticker",
     "price": 15,
-    "pack": "Packs (TO SELL)",
+    "pack": "Pre-made Packs",
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/packs-to-sell/cartoon/01-01-1xpres-cartoon.webp",
+    "image": "assets/stickers/pre-made-packs/cartoon/01-01-1xpres-cartoon.webp",
     "specs": [
       {
         "label": "Material",
@@ -2139,20 +2202,20 @@
       },
       {
         "label": "Category",
-        "value": "Packs (TO SELL)"
+        "value": "Pre-made Packs"
       }
     ]
   },
   {
-    "id": "stk-packs-to-sell-featured",
+    "id": "stk-pre-made-packs-featured",
     "title": "featured",
     "name": "featured Sticker",
     "price": 15,
-    "pack": "Packs (TO SELL)",
+    "pack": "Pre-made Packs",
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/packs-to-sell/featured/01-01-1ll-in-featured.webp",
+    "image": "assets/stickers/pre-made-packs/featured/01-01-1ll-in-featured.webp",
     "specs": [
       {
         "label": "Material",
@@ -2160,20 +2223,20 @@
       },
       {
         "label": "Category",
-        "value": "Packs (TO SELL)"
+        "value": "Pre-made Packs"
       }
     ]
   },
   {
-    "id": "stk-packs-to-sell-girly-pop",
+    "id": "stk-pre-made-packs-girly-pop",
     "title": "girly pop",
     "name": "girly pop Sticker",
     "price": 15,
-    "pack": "Packs (TO SELL)",
+    "pack": "Pre-made Packs",
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/packs-to-sell/girly-pop/01-01-1yna5c-girly-pop.webp",
+    "image": "assets/stickers/pre-made-packs/girly-pop/01-01-1yna5c-girly-pop.webp",
     "specs": [
       {
         "label": "Material",
@@ -2181,20 +2244,20 @@
       },
       {
         "label": "Category",
-        "value": "Packs (TO SELL)"
+        "value": "Pre-made Packs"
       }
     ]
   },
   {
-    "id": "stk-packs-to-sell-superheros",
+    "id": "stk-pre-made-packs-superheros",
     "title": "superheros",
     "name": "superheros Sticker",
     "price": 15,
-    "pack": "Packs (TO SELL)",
+    "pack": "Pre-made Packs",
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/packs-to-sell/superheros/01-01-1leycg-superheros.webp",
+    "image": "assets/stickers/pre-made-packs/superheros/01-01-1leycg-superheros.webp",
     "specs": [
       {
         "label": "Material",
@@ -2202,70 +2265,7 @@
       },
       {
         "label": "Category",
-        "value": "Packs (TO SELL)"
-      }
-    ]
-  },
-  {
-    "id": "stk-packs-to-show-pack-to-go-as-3rd-image-1",
-    "title": "pack to go as 3rd image-1",
-    "name": "pack to go as 3rd image-1 Sticker",
-    "price": 15,
-    "pack": "Packs (TO SHOW)",
-    "description": "Die-cut waterproof matte vinyl sticker.",
-    "badge": "",
-    "category": "sticker",
-    "image": "assets/stickers/packs-to-show/pack-to-go-as-3rd-image-1/01-01-1tnwdj-pack-to-go-as-3rd-image-1.webp",
-    "specs": [
-      {
-        "label": "Material",
-        "value": "Waterproof matte vinyl"
-      },
-      {
-        "label": "Category",
-        "value": "Packs (TO SHOW)"
-      }
-    ]
-  },
-  {
-    "id": "stk-packs-to-show-pack-to-go-as-3rd-image-2",
-    "title": "pack to go as 3rd image-2",
-    "name": "pack to go as 3rd image-2 Sticker",
-    "price": 15,
-    "pack": "Packs (TO SHOW)",
-    "description": "Die-cut waterproof matte vinyl sticker.",
-    "badge": "",
-    "category": "sticker",
-    "image": "assets/stickers/packs-to-show/pack-to-go-as-3rd-image-2/01-01-1xx-sq-pack-to-go-as-3rd-image-2.webp",
-    "specs": [
-      {
-        "label": "Material",
-        "value": "Waterproof matte vinyl"
-      },
-      {
-        "label": "Category",
-        "value": "Packs (TO SHOW)"
-      }
-    ]
-  },
-  {
-    "id": "stk-packs-to-show-pack-to-go-as-3rd-image-3",
-    "title": "pack to go as 3rd image-3",
-    "name": "pack to go as 3rd image-3 Sticker",
-    "price": 15,
-    "pack": "Packs (TO SHOW)",
-    "description": "Die-cut waterproof matte vinyl sticker.",
-    "badge": "",
-    "category": "sticker",
-    "image": "assets/stickers/packs-to-show/pack-to-go-as-3rd-image-3/01-01-1hrdqp-pack-to-go-as-3rd-image-3.webp",
-    "specs": [
-      {
-        "label": "Material",
-        "value": "Waterproof matte vinyl"
-      },
-      {
-        "label": "Category",
-        "value": "Packs (TO SHOW)"
+        "value": "Pre-made Packs"
       }
     ]
   },
@@ -2362,7 +2362,7 @@
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/superheroes/danger-man/01-01-1fpbio-copy-of-pack-to-go-as-3rd-image-2.webp",
+    "image": "assets/stickers/superheroes/danger-man/01-01-1fvt2s-copy-of-screenshot-2026-12-07-112054.webp",
     "specs": [
       {
         "label": "Material",
@@ -2635,7 +2635,7 @@
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/tv-shows-movies/i-wish-i-could/01-01-10wp2z-copy-of-pack-to-go-as-3rd-image-3.webp",
+    "image": "assets/stickers/tv-shows-movies/i-wish-i-could/01-01-194x-d-copy-of-screenshot-2026-12-02-191356.webp",
     "specs": [
       {
         "label": "Material",
@@ -2656,7 +2656,7 @@
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/tv-shows-movies/i-ll-be-there-for-you/01-01-1c8thb-copy-of-pack-to-go-as-3rd-image-1.webp",
+    "image": "assets/stickers/tv-shows-movies/i-ll-be-there-for-you/01-01-1x1op6-copy-of-screenshot-2026-12-07-111247.webp",
     "specs": [
       {
         "label": "Material",
@@ -2698,7 +2698,7 @@
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/tv-shows-movies/jon-snow/01-01-1ysifr-copy-of-pack-to-go-as-3rd-image-3.webp",
+    "image": "assets/stickers/tv-shows-movies/jon-snow/01-01-1-yu4g-copy-of-you-know-nothing-jon-snow-sticker.webp",
     "specs": [
       {
         "label": "Material",
@@ -2782,7 +2782,7 @@
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/tv-shows-movies/real-world-sucks/01-01-1qjyuu-copy-of-pack-to-go-as-3rd-image-1.webp",
+    "image": "assets/stickers/tv-shows-movies/real-world-sucks/01-01-1uufdz-copy-of-screenshot-2026-12-07-112025.webp",
     "specs": [
       {
         "label": "Material",
@@ -2803,7 +2803,7 @@
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/tv-shows-movies/stronghold/01-01-1jc7qs-copy-of-pack-to-go-as-3rd-image-2.webp",
+    "image": "assets/stickers/tv-shows-movies/stronghold/01-01-1bcf7h-copy-of-sisyphus-pushing-the-boulder.webp",
     "specs": [
       {
         "label": "Material",
@@ -2824,7 +2824,7 @@
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/tv-shows-movies/the-hound/01-01-13luna-copy-of-pack-to-go-as-3rd-image-3.webp",
+    "image": "assets/stickers/tv-shows-movies/the-hound/01-01-1y68bj-copy-of-the-hound-medieval-hope-poster.webp",
     "specs": [
       {
         "label": "Material",
@@ -2845,7 +2845,7 @@
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/tv-shows-movies/valar-morghulis/01-01-1gggly-copy-of-pack-to-go-as-3rd-image-1.webp",
+    "image": "assets/stickers/tv-shows-movies/valar-morghulis/01-01-1lcyru-copy-of-valar-morghulis-sword-serpent-emblem.webp",
     "specs": [
       {
         "label": "Material",
@@ -2866,7 +2866,7 @@
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/tv-shows-movies/win-or-die/01-01-1uroio-copy-of-pack-to-go-as-3rd-image-2.webp",
+    "image": "assets/stickers/tv-shows-movies/win-or-die/01-01-1js5vs-copy-of-you-win-or-you-die-sticker.webp",
     "specs": [
       {
         "label": "Material",
@@ -2907,7 +2907,7 @@
 
   window.HickeyStickers = {
     items: STICKERS,
-    packs: ["All", "Anime", "Brands", "Cartoons", "Characters", "Featured", "Girlie Pop", "Music", "Packs (TO SELL)", "Packs (TO SHOW)", "Superheroes", "TV Shows/Movies"],
+    packs: ["All", "Anime", "Brands", "Cartoons", "Characters", "Featured", "Girlie Pop", "Music", "Pre-made Packs", "Superheroes", "TV Shows/Movies"],
     featuredPacks: FEATURED_PACKS,
     customPack: CUSTOM_PACK,
     customPackSize: 5
