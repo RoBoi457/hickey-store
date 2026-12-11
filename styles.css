@@ -3181,3 +3181,238 @@ html.motion-ready .sticker-category-group.st-category-visible .sticker-card {
   .pack-preview-paper { padding: 4px; border-radius: 12px; }
   .pack-preview-paper img { border-radius: 8px; }
 }
+
+/* --- Liquid Glass Sticker Category Filter Panel (matches 3 broad categories bar) --- */
+#panel-stickers:not([hidden]) .collection-kicker {
+  color: var(--red);
+}
+#panel-stickers:not([hidden]) .collection-subhead h3 {
+  color: var(--ink);
+}
+#panel-stickers:not([hidden]) .stickers-toolbar {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+#panel-stickers:not([hidden]) .sticker-pack-filters {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  padding: 6px;
+  border: 1px solid rgba(255,255,255,.78);
+  border-radius: 26px;
+  background: linear-gradient(145deg, rgba(255,255,255,.54), rgba(240,247,255,.28));
+  box-shadow: 0 14px 38px rgba(32,50,88,.08), inset 0 1.5px 0 rgba(255,255,255,.92);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+}
+#panel-stickers:not([hidden]) .pack-pill-indicator {
+  display: none !important;
+}
+#panel-stickers:not([hidden]) .pack-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 0 15px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #5a6270;
+  box-shadow: none;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transform: none;
+  transition: background .22s ease, color .22s ease, box-shadow .22s ease;
+}
+#panel-stickers:not([hidden]) .pack-pill span {
+  display: inline-grid;
+  min-width: 22px;
+  height: 20px;
+  place-items: center;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: rgba(18,26,43,.07);
+  color: #6b7382;
+  font-size: 11px;
+  font-weight: 700;
+  transition: background .22s ease, color .22s ease;
+}
+#panel-stickers:not([hidden]) .pack-pill:hover {
+  transform: none;
+  color: var(--ink);
+  background: rgba(18,26,43,.05);
+  box-shadow: none;
+}
+#panel-stickers:not([hidden]) .pack-pill.is-active {
+  color: #ffffff;
+  background: var(--ink);
+  box-shadow: 0 10px 24px rgba(18,26,43,.18);
+}
+#panel-stickers:not([hidden]) .pack-pill.is-active span {
+  background: rgba(255,255,255,.18);
+  color: rgba(255,255,255,.92);
+}
+
+/* Dark mode liquid glass for sticker category filter panel */
+:root[data-theme="dark"] #panel-stickers:not([hidden]) .collection-kicker {
+  color: var(--red);
+}
+:root[data-theme="dark"] #panel-stickers:not([hidden]) .collection-subhead h3 {
+  color: #f4f7ff;
+}
+:root[data-theme="dark"] #panel-stickers:not([hidden]) .stickers-toolbar {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+:root[data-theme="dark"] #panel-stickers:not([hidden]) .sticker-pack-filters {
+  border-color: rgba(255,255,255,.15);
+  background: linear-gradient(145deg, rgba(24,35,58,.62), rgba(14,21,36,.42));
+  box-shadow: 0 16px 40px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.16);
+}
+:root[data-theme="dark"] #panel-stickers:not([hidden]) .pack-pill {
+  color: #a9b4c7;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+:root[data-theme="dark"] #panel-stickers:not([hidden]) .pack-pill span {
+  background: rgba(255,255,255,.10);
+  color: #b7c2d6;
+}
+:root[data-theme="dark"] #panel-stickers:not([hidden]) .pack-pill:hover {
+  color: #ffffff;
+  background: rgba(255,255,255,.08);
+  box-shadow: none;
+}
+:root[data-theme="dark"] #panel-stickers:not([hidden]) .pack-pill.is-active {
+  color: #121a2b;
+  background: #ffffff;
+  box-shadow: 0 10px 24px rgba(0,0,0,.35);
+}
+:root[data-theme="dark"] #panel-stickers:not([hidden]) .pack-pill.is-active span {
+  background: rgba(18,26,43,.10);
+  color: #121a2b;
+}
+
+/* --- Mobile fixes: swipeable category bar + clean Custom Pack builder --- */
+@media (max-width: 760px) {
+  #panel-stickers:not([hidden]) .stickers-toolbar {
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+  }
+  #panel-stickers:not([hidden]) .sticker-pack-filters {
+    display: flex;
+    flex-wrap: nowrap;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    border-radius: 999px;
+    padding: 5px;
+    gap: 5px;
+    touch-action: pan-x;
+  }
+  #panel-stickers:not([hidden]) .sticker-pack-filters::-webkit-scrollbar {
+    display: none;
+  }
+  #panel-stickers:not([hidden]) .pack-pill {
+    min-height: 36px;
+    padding: 0 13px;
+    font-size: 12.5px;
+  }
+
+  .custom-pack-showcase {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    gap: 24px;
+  }
+  .custom-pack-section {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 18px 16px 20px;
+    border-radius: 24px;
+    overflow: hidden;
+    box-sizing: border-box;
+  }
+  .custom-pack-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .custom-pack-head > div {
+    width: 100%;
+    min-width: 0;
+  }
+  .custom-pack-head p {
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+  .custom-pack-slots {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+    gap: 10px;
+    margin: 16px -4px 14px;
+    padding: 2px 4px 8px;
+    touch-action: pan-x;
+    scrollbar-width: none;
+  }
+  .custom-pack-slots::-webkit-scrollbar {
+    display: none;
+  }
+  .custom-pack-slot {
+    flex: 0 0 88px;
+    width: 88px;
+    min-width: 88px;
+    height: 88px;
+    min-height: 88px;
+    border-radius: 18px;
+    scroll-snap-align: start;
+  }
+  .custom-pack-slot.is-filled img {
+    padding: 10px;
+  }
+  .custom-pack-slot button {
+    top: 5px;
+    right: 5px;
+    width: 22px;
+    height: 22px;
+    font-size: 15px;
+  }
+  .custom-pack-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .custom-pack-buttons {
+    flex-direction: column;
+    width: 100%;
+    gap: 8px;
+  }
+  .custom-pack-buttons .button {
+    width: 100%;
+    min-height: 46px;
+    justify-content: center;
+    text-align: center;
+  }
+  .featured-pack-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+  }
+}
