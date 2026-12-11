@@ -57,11 +57,6 @@ export const STICKER_ENTRIES = [
     15
   ],
   [
-    "stk-anime-ok",
-    "Ok",
-    15
-  ],
-  [
     "stk-anime-omni-man",
     "Omni-Man",
     15
@@ -69,6 +64,11 @@ export const STICKER_ENTRIES = [
   [
     "stk-anime-pochita",
     "Pochita",
+    15
+  ],
+  [
+    "stk-anime-saitama-ok",
+    "saitama-OK",
     15
   ],
   [
@@ -372,11 +372,6 @@ export const STICKER_ENTRIES = [
     15
   ],
   [
-    "stk-featured-glorious-purpose",
-    "Glorious Purpose",
-    15
-  ],
-  [
     "stk-featured-i-need-more-space",
     "I Need More Space",
     15
@@ -477,6 +472,11 @@ export const STICKER_ENTRIES = [
     15
   ],
   [
+    "stk-girlie-pop-oooh-la-la",
+    "Oooh La La!",
+    15
+  ],
+  [
     "stk-girlie-pop-too-pretty",
     "Too pretty",
     15
@@ -519,6 +519,11 @@ export const STICKER_ENTRIES = [
   [
     "stk-music-mj",
     "MJ",
+    15
+  ],
+  [
+    "stk-music-mr-kavi",
+    "Mr. Kavi",
     15
   ],
   [
@@ -624,6 +629,11 @@ export const STICKER_ENTRIES = [
   [
     "stk-superheroes-effer",
     "Effer",
+    15
+  ],
+  [
+    "stk-superheroes-glorious-purpose",
+    "Glorious Purpose",
     15
   ],
   [

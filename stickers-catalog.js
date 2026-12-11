@@ -170,27 +170,6 @@
     ]
   },
   {
-    "id": "stk-anime-ok",
-    "title": "Ok",
-    "name": "Ok Sticker",
-    "price": 15,
-    "pack": "Anime",
-    "description": "Die-cut waterproof matte vinyl sticker.",
-    "badge": "",
-    "category": "sticker",
-    "image": "assets/stickers/anime/ok/01-01-1gounx-copy-of-images-7.webp",
-    "specs": [
-      {
-        "label": "Material",
-        "value": "Waterproof matte vinyl"
-      },
-      {
-        "label": "Category",
-        "value": "Anime"
-      }
-    ]
-  },
-  {
     "id": "stk-anime-omni-man",
     "title": "Omni-Man",
     "name": "Omni-Man Sticker",
@@ -221,6 +200,27 @@
     "badge": "",
     "category": "sticker",
     "image": "assets/stickers/anime/pochita/01-01-1ubtcp-a.webp",
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "Anime"
+      }
+    ]
+  },
+  {
+    "id": "stk-anime-saitama-ok",
+    "title": "saitama-OK",
+    "name": "saitama-OK Sticker",
+    "price": 15,
+    "pack": "Anime",
+    "description": "Die-cut waterproof matte vinyl sticker.",
+    "badge": "",
+    "category": "sticker",
+    "image": "assets/stickers/anime/saitama-ok/01-01-1gounx-copy-of-images-7.webp",
     "specs": [
       {
         "label": "Material",
@@ -430,7 +430,7 @@
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/brands/i-m-fuckin-it/01-01-1x8qq1-copy-of-playful-golden-arches-sticker-logo.webp",
+    "image": "assets/stickers/brands/i-m-fuckin-it/01-01-1ponkj-2.webp",
     "specs": [
       {
         "label": "Material",
@@ -1493,27 +1493,6 @@
     ]
   },
   {
-    "id": "stk-featured-glorious-purpose",
-    "title": "Glorious Purpose",
-    "name": "Glorious Purpose Sticker",
-    "price": 15,
-    "pack": "Featured",
-    "description": "Die-cut waterproof matte vinyl sticker.",
-    "badge": "",
-    "category": "sticker",
-    "image": "assets/stickers/featured/glorious-purpose/01-01-1uzl-l-copy-of-glorious-purpose.webp",
-    "specs": [
-      {
-        "label": "Material",
-        "value": "Waterproof matte vinyl"
-      },
-      {
-        "label": "Category",
-        "value": "Featured"
-      }
-    ]
-  },
-  {
     "id": "stk-featured-i-need-more-space",
     "title": "I Need More Space",
     "name": "I Need More Space Sticker",
@@ -1837,7 +1816,7 @@
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/girlie-pop/diva/01-01-1zwpg1-copy-of-pack-to-go-as-3rd-image-1.webp",
+    "image": "assets/stickers/girlie-pop/diva/01-01-1buyj3-copy-of-retro-pink-dial-disco-ball-sticker.webp",
     "specs": [
       {
         "label": "Material",
@@ -1934,6 +1913,27 @@
     ]
   },
   {
+    "id": "stk-girlie-pop-oooh-la-la",
+    "title": "Oooh La La!",
+    "name": "Oooh La La! Sticker",
+    "price": 15,
+    "pack": "Girlie Pop",
+    "description": "Die-cut waterproof matte vinyl sticker.",
+    "badge": "",
+    "category": "sticker",
+    "image": "assets/stickers/girlie-pop/oooh-la-la/01-01-1wjbwe-1.webp",
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "Girlie Pop"
+      }
+    ]
+  },
+  {
     "id": "stk-girlie-pop-too-pretty",
     "title": "Too pretty",
     "name": "Too pretty Sticker",
@@ -2005,7 +2005,7 @@
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/music/closer/01-01-14jfkq-1copy-of-screenshot-2026-12-07-112654.webp",
+    "image": "assets/stickers/music/closer/01-01-10jjvg-a.webp",
     "specs": [
       {
         "label": "Material",
@@ -2111,6 +2111,27 @@
     "badge": "",
     "category": "sticker",
     "image": "assets/stickers/music/mj/01-01-1rsozy-2.webp",
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "Music"
+      }
+    ]
+  },
+  {
+    "id": "stk-music-mr-kavi",
+    "title": "Mr. Kavi",
+    "name": "Mr. Kavi Sticker",
+    "price": 15,
+    "pack": "Music",
+    "description": "Die-cut waterproof matte vinyl sticker.",
+    "badge": "",
+    "category": "sticker",
+    "image": "assets/stickers/music/mr-kavi/01-01-16aee7-3.webp",
     "specs": [
       {
         "label": "Material",
@@ -2341,7 +2362,7 @@
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/pre-made-packs/brands/01-01-1praye-brands.webp",
+    "image": "assets/stickers/pre-made-packs/brands/01-01-1jwuwm-brands.webp",
     "specs": [
       {
         "label": "Material",
@@ -2509,7 +2530,7 @@
     "description": "Die-cut waterproof matte vinyl sticker.",
     "badge": "",
     "category": "sticker",
-    "image": "assets/stickers/superheroes/deadpool/01-01-159t-3-6b348ed66155d124dd220b082a57dcff.webp",
+    "image": "assets/stickers/superheroes/deadpool/01-01-13fpaj-22-20261211-191549-0000.webp",
     "specs": [
       {
         "label": "Material",
@@ -2552,6 +2573,27 @@
     "badge": "",
     "category": "sticker",
     "image": "assets/stickers/superheroes/effer/01-01-1grdyk-3.webp",
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "Superheroes"
+      }
+    ]
+  },
+  {
+    "id": "stk-superheroes-glorious-purpose",
+    "title": "Glorious Purpose",
+    "name": "Glorious Purpose Sticker",
+    "price": 15,
+    "pack": "Superheroes",
+    "description": "Die-cut waterproof matte vinyl sticker.",
+    "badge": "",
+    "category": "sticker",
+    "image": "assets/stickers/superheroes/glorious-purpose/01-01-1idvjv-copy-of-copy-of-glorious-purpose.webp",
     "specs": [
       {
         "label": "Material",
