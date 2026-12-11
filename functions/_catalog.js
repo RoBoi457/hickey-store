@@ -17,6 +17,11 @@ export const KEYCHAIN_CATALOG = {
 
 export const STICKER_ENTRIES = [
   [
+    "stk-anime-brother",
+    "Brother",
+    15
+  ],
+  [
     "stk-anime-daaaaamn",
     "Daaaaamn",
     15
@@ -27,6 +32,26 @@ export const STICKER_ENTRIES = [
     15
   ],
   [
+    "stk-anime-gojo",
+    "GOJO",
+    15
+  ],
+  [
+    "stk-anime-kid-goku",
+    "Kid Goku",
+    15
+  ],
+  [
+    "stk-anime-l",
+    "L",
+    15
+  ],
+  [
+    "stk-anime-luffy-gear-5",
+    "Luffy Gear 5",
+    15
+  ],
+  [
     "stk-anime-naruto",
     "Naruto",
     15
@@ -34,6 +59,16 @@ export const STICKER_ENTRIES = [
   [
     "stk-anime-ok",
     "Ok",
+    15
+  ],
+  [
+    "stk-anime-omni-man",
+    "Omni-Man",
+    15
+  ],
+  [
+    "stk-anime-pochita",
+    "Pochita",
     15
   ],
   [
@@ -77,8 +112,13 @@ export const STICKER_ENTRIES = [
     15
   ],
   [
-    "stk-brands-hotmess",
-    "Hotmess",
+    "stk-brands-hotmilfs",
+    "HotMilfs",
+    15
+  ],
+  [
+    "stk-brands-i-m-fuckin-it",
+    "I'm Fuckin It",
     15
   ],
   [
@@ -92,18 +132,13 @@ export const STICKER_ENTRIES = [
     15
   ],
   [
-    "stk-brands-mcdonald-s",
-    "McDonald's",
-    15
-  ],
-  [
     "stk-brands-only-gains",
     "Only Gains",
     15
   ],
   [
     "stk-brands-plsstop",
-    "plsstop",
+    "PlsStop",
     15
   ],
   [
@@ -117,6 +152,26 @@ export const STICKER_ENTRIES = [
     15
   ],
   [
+    "stk-cartoons-acha",
+    "Acha ****?",
+    15
+  ],
+  [
+    "stk-cartoons-angrychan",
+    "AngryChan",
+    15
+  ],
+  [
+    "stk-cartoons-bob-the-bitch",
+    "Bob The Bitch",
+    15
+  ],
+  [
+    "stk-cartoons-bubbledup",
+    "BubbledUp",
+    15
+  ],
+  [
     "stk-cartoons-burger-bear",
     "Burger Bear",
     15
@@ -127,23 +182,23 @@ export const STICKER_ENTRIES = [
     15
   ],
   [
-    "stk-cartoons-charizard",
-    "Charizard",
+    "stk-cartoons-chari-hazard",
+    "Chari-Hazard",
     15
   ],
   [
-    "stk-cartoons-crychuu",
-    "Crychuu",
+    "stk-cartoons-crychu",
+    "Crychu",
     15
   ],
   [
-    "stk-cartoons-doraemon",
-    "Doraemon",
+    "stk-cartoons-foodiebear",
+    "FoodieBear",
     15
   ],
   [
-    "stk-cartoons-fix-it",
-    "Fix it?",
+    "stk-cartoons-freaktu",
+    "Freaktu",
     15
   ],
   [
@@ -152,18 +207,13 @@ export const STICKER_ENTRIES = [
     15
   ],
   [
-    "stk-cartoons-hardcore",
-    "Hardcore",
+    "stk-cartoons-himawangry",
+    "Himawangry",
     15
   ],
   [
-    "stk-cartoons-hold-me-back-bear",
-    "Hold me back Bear",
-    15
-  ],
-  [
-    "stk-cartoons-invalid-opinion",
-    "Invalid opinion",
+    "stk-cartoons-holdmeback",
+    "HoldMeBack",
     15
   ],
   [
@@ -172,58 +222,48 @@ export const STICKER_ENTRIES = [
     15
   ],
   [
-    "stk-cartoons-mitsy",
-    "Mitsy",
+    "stk-cartoons-mawnkay",
+    "Mawnkay",
     15
   ],
   [
-    "stk-cartoons-monkey",
-    "Monkey",
+    "stk-cartoons-misaengry",
+    "Misaengry",
     15
   ],
   [
-    "stk-cartoons-motu",
-    "Motu",
+    "stk-cartoons-pat-rick-real",
+    "Pat(rick)real",
     15
   ],
   [
-    "stk-cartoons-nanny",
-    "Nanny",
+    "stk-cartoons-pikacute",
+    "PikaCute",
     15
   ],
   [
-    "stk-cartoons-no-idea",
-    "No Idea",
+    "stk-cartoons-puffed-out",
+    "Puffed Out",
     15
   ],
   [
-    "stk-cartoons-no-puff-no-power",
-    "No Puff No Power",
+    "stk-cartoons-real-rick",
+    "Real Rick",
     15
   ],
   [
-    "stk-cartoons-pikachu",
-    "Pikachu",
+    "stk-cartoons-saiduck",
+    "Saiduck",
     15
   ],
   [
-    "stk-cartoons-pizza-bear",
-    "Pizza Bear",
+    "stk-cartoons-shychan",
+    "ShyChan",
     15
   ],
   [
-    "stk-cartoons-psyduck",
-    "Psyduck",
-    15
-  ],
-  [
-    "stk-cartoons-shrek",
-    "Shrek",
-    15
-  ],
-  [
-    "stk-cartoons-shy-shinchan",
-    "Shy Shinchan",
+    "stk-cartoons-sir-shrek",
+    "Sir Shrek",
     15
   ],
   [
@@ -232,18 +272,13 @@ export const STICKER_ENTRIES = [
     15
   ],
   [
-    "stk-cartoons-sleepy-chan",
-    "Sleepy-chan",
+    "stk-cartoons-sleepychan",
+    "SleepyChan",
     15
   ],
   [
     "stk-cartoons-squirtle",
-    "Squirtle",
-    15
-  ],
-  [
-    "stk-cartoons-tantrum-chan",
-    "Tantrum-Chan",
+    "SQUIRTle",
     15
   ],
   [
@@ -267,13 +302,13 @@ export const STICKER_ENTRIES = [
     15
   ],
   [
-    "stk-characters-dr-house",
-    "Dr. House",
+    "stk-characters-godfather",
+    "Godfather",
     15
   ],
   [
-    "stk-characters-godfather",
-    "Godfather",
+    "stk-characters-it-s-lupus",
+    "It's Lupus",
     15
   ],
   [
@@ -282,18 +317,13 @@ export const STICKER_ENTRIES = [
     15
   ],
   [
-    "stk-characters-john-wick",
-    "John Wick",
-    15
-  ],
-  [
-    "stk-characters-joker",
-    "Joker",
-    15
-  ],
-  [
     "stk-characters-ross",
     "Ross",
+    15
+  ],
+  [
+    "stk-characters-schrodinger-s-sticker",
+    "Schrodinger's Sticker",
     15
   ],
   [
@@ -302,18 +332,23 @@ export const STICKER_ENTRIES = [
     15
   ],
   [
-    "stk-characters-thomas-shelby",
-    "Thomas Shelby",
+    "stk-characters-the-danger",
+    "The Danger",
     15
   ],
   [
-    "stk-characters-tyler-durden",
-    "Tyler Durden",
+    "stk-characters-the-joker",
+    "The Joker",
     15
   ],
   [
-    "stk-characters-walter-white",
-    "Walter White",
+    "stk-characters-tommy-shelby",
+    "Tommy Shelby",
+    15
+  ],
+  [
+    "stk-characters-wick-ed",
+    "Wick-ed",
     15
   ],
   [
@@ -322,23 +357,18 @@ export const STICKER_ENTRIES = [
     15
   ],
   [
+    "stk-featured-alag-pandey",
+    "Alag Pandey",
+    15
+  ],
+  [
     "stk-featured-alexander",
     "Alexander",
     15
   ],
   [
-    "stk-featured-aukat-me-raha-kar",
-    "Aukat Me Raha Kar",
-    15
-  ],
-  [
-    "stk-featured-avoid-injury",
-    "Avoid Injury",
-    15
-  ],
-  [
-    "stk-featured-cfa",
-    "CFA",
+    "stk-featured-aukat",
+    "Aukat",
     15
   ],
   [
@@ -382,18 +412,23 @@ export const STICKER_ENTRIES = [
     15
   ],
   [
-    "stk-featured-sexy-skull",
-    "Sexy Skull",
+    "stk-featured-see-ef-ay",
+    "See Ef Ay",
     15
   ],
   [
-    "stk-featured-syllabus-ho-gaya",
-    "Syllabus Ho Gaya?",
+    "stk-featured-skulltimate",
+    "Skulltimate",
     15
   ],
   [
     "stk-featured-wanted",
     "Wanted",
+    15
+  ],
+  [
+    "stk-featured-warning",
+    "Warning",
     15
   ],
   [
@@ -427,6 +462,11 @@ export const STICKER_ENTRIES = [
     15
   ],
   [
+    "stk-girlie-pop-girlstar",
+    "GirlStar",
+    15
+  ],
+  [
     "stk-girlie-pop-kaleshi-aurat",
     "Kaleshi Aurat",
     15
@@ -434,11 +474,6 @@ export const STICKER_ENTRIES = [
   [
     "stk-girlie-pop-main-character",
     "Main Character",
-    15
-  ],
-  [
-    "stk-girlie-pop-star",
-    "Star",
     15
   ],
   [
@@ -479,6 +514,11 @@ export const STICKER_ENTRIES = [
   [
     "stk-music-mitski",
     "Mitski",
+    15
+  ],
+  [
+    "stk-music-mj",
+    "MJ",
     15
   ],
   [
@@ -557,11 +597,6 @@ export const STICKER_ENTRIES = [
     15
   ],
   [
-    "stk-superheroes-3-spiders",
-    "3 Spiders",
-    15
-  ],
-  [
     "stk-superheroes-bathman",
     "Bathman",
     15
@@ -569,11 +604,6 @@ export const STICKER_ENTRIES = [
   [
     "stk-superheroes-batman",
     "Batman",
-    15
-  ],
-  [
-    "stk-superheroes-cool-spider",
-    "Cool Spider",
     15
   ],
   [
@@ -597,23 +627,23 @@ export const STICKER_ENTRIES = [
     15
   ],
   [
-    "stk-superheroes-fat-spider",
-    "Fat spider",
-    15
-  ],
-  [
     "stk-superheroes-iron-man",
     "Iron Man",
     15
   ],
   [
-    "stk-superheroes-spider-man-camera",
-    "Spider Man camera",
+    "stk-superheroes-peter-larper",
+    "Peter larper",
     15
   ],
   [
-    "stk-superheroes-spider-man-swing",
-    "Spider Man Swing",
+    "stk-superheroes-say-cheese",
+    "Say Cheese",
+    15
+  ],
+  [
+    "stk-superheroes-slider-man",
+    "Slider Man",
     15
   ],
   [
@@ -627,8 +657,18 @@ export const STICKER_ENTRIES = [
     15
   ],
   [
+    "stk-superheroes-spidey",
+    "Spidey",
+    15
+  ],
+  [
     "stk-superheroes-thanos",
     "Thanos",
+    15
+  ],
+  [
+    "stk-superheroes-you-him-or-me",
+    "You Him or Me",
     15
   ],
   [
@@ -682,8 +722,8 @@ export const STICKER_ENTRIES = [
     15
   ],
   [
-    "stk-tv-shows-movies-stronghold",
-    "Stronghold",
+    "stk-tv-shows-movies-sissyphus",
+    "Sissyphus",
     15
   ],
   [
