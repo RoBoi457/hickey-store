@@ -3096,9 +3096,9 @@
   "id": "custom-pack",
   "title": "Build Your Own",
   "name": "Build Your Own Custom Sticker Pack",
-  "price": 99,
+  "price": 129,
   "pack": "Your Mix",
-  "description": "Pick exactly 5 different designs from the sticker drops and we'll bundle them into one custom pack.",
+  "description": "Pick 5, 10, 15, or 20 different designs from the sticker drops and we'll bundle them into one custom pack.",
   "stickerIds": [],
   "badge": "CUSTOM",
   "category": "sticker-pack",
@@ -3106,7 +3106,7 @@
   "specs": [
     {
       "label": "Contents",
-      "value": "5 different die-cut stickers"
+      "value": "5–20 different die-cut stickers"
     },
     {
       "label": "Material",

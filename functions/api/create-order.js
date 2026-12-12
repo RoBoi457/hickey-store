@@ -1,5 +1,5 @@
 import { getAuthenticatedUser, sameOriginRequest } from "../_auth.js";
-import { CATALOG as catalog, STICKER_CATALOG, FEATURED_PACK_DESIGNS, CUSTOM_PACK_ID } from "../_catalog.js";
+import { CATALOG as catalog, STICKER_CATALOG, FEATURED_PACK_DESIGNS, CUSTOM_PACK_ID, CUSTOM_PACK_TIERS } from "../_catalog.js";
 
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
@@ -45,13 +45,18 @@ export async function onRequestPost({ request, env }) {
   }
 
   const customPackRequested = body.items.some((item) => item?.id === CUSTOM_PACK_ID && Number(item?.quantity) > 0);
+  let customPackSize = 0;
   let customPackDesigns = [];
   if (customPackRequested) {
+    customPackSize = Number(body.customPackSize);
+    if (!Number.isInteger(customPackSize) || !CUSTOM_PACK_TIERS[customPackSize]) {
+      return json({ error: "Choose a valid custom pack size: 5, 10, 15, or 20 stickers." }, 400);
+    }
     const submitted = body.customPackDesigns;
     const unique = Array.isArray(submitted) ? new Set(submitted) : new Set();
-    if (!Array.isArray(submitted) || submitted.length !== 5 || unique.size !== 5 ||
+    if (!Array.isArray(submitted) || submitted.length !== customPackSize || unique.size !== customPackSize ||
         submitted.some((id) => typeof id !== "string" || !STICKER_CATALOG[id])) {
-      return json({ error: "A custom sticker pack needs exactly 5 different designs. Pick 5 unique stickers before checkout." }, 400);
+      return json({ error: "A custom sticker pack with " + customPackSize + " designs needs exactly " + customPackSize + " unique stickers. Pick " + customPackSize + " different designs before checkout." }, 400);
     }
     customPackDesigns = submitted.slice();
   }
@@ -64,8 +69,9 @@ export async function onRequestPost({ request, env }) {
     if (!product || !Number.isInteger(quantity) || quantity < 1 || quantity > 99) {
       return json({ error: "One of the items in your basket is invalid." }, 400);
     }
-    totalRupees += product.price * quantity;
-    const savedItem = { id: item.id, name: product.name, quantity, unitPrice: product.price };
+    const unitPrice = item.id === CUSTOM_PACK_ID ? CUSTOM_PACK_TIERS[customPackSize] : product.price;
+    totalRupees += unitPrice * quantity;
+    const savedItem = { id: item.id, name: product.name, quantity, unitPrice };
     if (item.id === CUSTOM_PACK_ID) savedItem.designs = customPackDesigns;
     else if (FEATURED_PACK_DESIGNS[item.id]) savedItem.designs = FEATURED_PACK_DESIGNS[item.id];
     savedItems.push(savedItem);

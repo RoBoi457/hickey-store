@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Rubik+Spray+Paint&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=1797018824">
+    <link rel="stylesheet" href="styles.css?v=1797051434">
     <script>
       try {
         if (localStorage.getItem("hickey-theme") === "dark") {
@@ -24,7 +24,7 @@
     <script src="stickers-catalog.js?v=1797009791" defer></script>
     <script src="product-gallery.js?v=1797009791" defer></script>
     <script src="auth-client.js?v=1796090000" defer></script>
-    <script src="script.js?v=1797018483" defer></script>
+    <script src="script.js?v=1797051434" defer></script>
   </head>
   <body>
     <div class="page-glow" aria-hidden="true"></div>
@@ -203,12 +203,13 @@
             <section class="custom-pack-section" id="custom-pack-section" aria-labelledby="custom-pack-title">
               <div class="custom-pack-head">
                 <div>
-                  <span class="collection-kicker">PICK YOUR FIVE</span>
+                  <span class="collection-kicker" id="custom-pack-kicker">PICK YOUR FIVE</span>
                   <h4 id="custom-pack-title">Build your own sticker pack.</h4>
-                  <p>Pick five different stickers, then add them here. <button class="text-link" type="button" data-show-stickers>Browse all stickers →</button></p>
+                  <p><span id="custom-pack-copy">Pick five different stickers, then add them here.</span> <button class="text-link" type="button" data-show-stickers>Browse all stickers →</button></p>
                 </div>
-                <span class="custom-pack-price">₹129 · 5 stickers</span>
+                <span class="custom-pack-price" id="custom-pack-price">₹129 · 5 stickers</span>
               </div>
+              <div class="custom-pack-size" id="custom-pack-tiers" role="radiogroup" aria-label="Choose your custom pack size"></div>
               <div class="custom-pack-slots" id="custom-pack-slots" aria-label="Your selected custom pack designs"></div>
               <div class="custom-pack-actions">
                 <span class="custom-pack-count" id="custom-pack-count" aria-live="polite">0 of 5 designs chosen</span>
@@ -272,15 +273,28 @@
           <div class="join-spark" aria-hidden="true">✦</div>
           <span class="eyebrow">YOUR TURN TO CREATE</span>
           <h2>Got a thought? <em>Send it over.</em></h2>
-          <p>Pitch a new inside joke, tell us what’s on your mind, or dream up a tiny legend made just for you.</p>
-          <div class="join-actions">
-            <button class="button button-red" type="button" data-contact-type="suggestion">Suggest an idea <span aria-hidden="true">✦</span></button>
-            <button class="button button-outline" type="button" data-contact-type="feedback">Feedback or a question <span aria-hidden="true">↗</span></button>
+          <p>Pitch a new inside joke, tell us what’s on your mind, or hand us your own design and we’ll make it real.</p>
+
+          <div class="join-commission">
+            <div class="join-commission-copy">
+              <span class="join-commission-kicker">ONE-OFF COMMISSIONS</span>
+              <h3>Your design.<br><em>Made once.</em></h3>
+              <p>Send finished artwork, a rough sketch, or a reference. We’ll proof it with you and press a small, exclusive run — the design stays yours.</p>
+              <ul class="join-commission-points">
+                <li>Finished artwork, sketch, or reference</li>
+                <li>You approve the proof before we print</li>
+                <li>Limited run · quote within 24 hours</li>
+              </ul>
+            </div>
+            <button class="button join-commission-cta" type="button" data-contact-type="custom">Send us your design <span aria-hidden="true">✳</span></button>
           </div>
-          <div class="join-custom-action">
-            <span class="custom-divider" aria-hidden="true">OR GO FULL ONE-OF-ONE</span>
-            <button class="button button-custom" type="button" data-contact-type="custom">Request a custom design <span aria-hidden="true">✳</span></button>
-            <small>For a highly personalized design made in a small production run.</small>
+
+          <div class="join-other">
+            <span class="custom-divider" aria-hidden="true">OR PITCH A GENERAL IDEA</span>
+            <div class="join-actions">
+              <button class="button button-outline" type="button" data-contact-type="suggestion">Suggest an idea <span aria-hidden="true">✦</span></button>
+              <button class="button button-outline" type="button" data-contact-type="feedback">Feedback or a question <span aria-hidden="true">↗</span></button>
+            </div>
           </div>
         </div>
       </section>
@@ -344,6 +358,7 @@
             <div class="spec-pill"><span>Size</span><strong id="preview-spec-size">2.25cm radius</strong></div>
             <div class="spec-pill"><span>Material</span><strong id="preview-spec-material">Acrylic</strong></div>
           </div>
+          <p class="preview-fineprint" id="preview-fineprint" hidden></p>
           <div class="preview-purchase"><strong id="preview-price"></strong><span>· UPI via Razorpay</span></div>
           <button class="button button-dark preview-add" id="preview-add" type="button">Add to basket <span aria-hidden="true">＋</span></button>
           <button class="button button-glass preview-custom" id="preview-custom" type="button">Add to your custom sticker pack <span aria-hidden="true">✦</span></button>

@@ -769,8 +769,16 @@ export const FEATURED_PACK_CATALOG = Object.fromEntries(
 
 export const CUSTOM_PACK_ID = "custom-pack";
 
+// Keep the prices and sizes in sync with CUSTOM_PACK_TIERS in script.js.
+export const CUSTOM_PACK_TIERS = {
+  5: 129,
+  10: 229,
+  15: 319,
+  20: 399
+};
+
 export const CUSTOM_PACK_CATALOG = {
-  [CUSTOM_PACK_ID]: { name: "Build Your Own Custom Sticker Pack", price: 99, category: "sticker-pack" }
+  [CUSTOM_PACK_ID]: { name: "Build Your Own Custom Sticker Pack", price: CUSTOM_PACK_TIERS[5], category: "sticker-pack" }
 };
 
 export const CATALOG = {
