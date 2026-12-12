@@ -22,9 +22,6 @@ if (window.HickeyStickers && Array.isArray(window.HickeyStickers.items)) {
   for (const pack of (window.HickeyStickers.featuredPacks || [])) {
     PRODUCTS[pack.id] = pack;
   }
-  if (window.HickeyStickers.customPack) {
-    PRODUCTS[window.HickeyStickers.customPack.id] = window.HickeyStickers.customPack;
-  }
 }
 
 const DEFAULT_GALLERY_LABELS = ["Sticker", "On a product", "In a pack"];
@@ -293,112 +290,24 @@ function paintCardPanelsIn(container) {
 document.documentElement.classList.add("motion-ready");
 
 const STORAGE_KEY = "hickey-basket-v1";
-const CUSTOM_PACK_STORAGE_KEY = "hickey-custom-pack-v1";
-const CUSTOM_PACK_TIER_STORAGE_KEY = "hickey-custom-pack-tier-v1";
-const CUSTOM_PACK_TIERS = [
-  { size: 5, price: 129 },
-  { size: 10, price: 229 },
-  { size: 15, price: 319 },
-  { size: 20, price: 399 }
+
+// Single-sticker volume pricing. Keep in sync with STICKER_PRICE_TIERS in
+// functions/_catalog.js — the server recomputes every order with these rates.
+const STICKER_PRICE_TIERS = [
+  { min: 1, max: 4, price: 15 },
+  { min: 5, max: 6, price: 14 },
+  { min: 7, max: 8, price: 13 },
+  { min: 9, max: 10, price: 12 },
+  { min: 11, max: 12, price: 11 },
+  { min: 13, max: Infinity, price: 10 }
 ];
-const DEFAULT_CUSTOM_PACK_SIZE = window.HickeyStickers?.customPackSize || 5;
-function customPackRuleFor(size) {
-  return "A custom sticker pack needs exactly " + size + " different designs. Pick " + size + " unique stickers before checkout.";
-}
-function readCustomPackSize() {
-  try {
-    const saved = Number(localStorage.getItem(CUSTOM_PACK_TIER_STORAGE_KEY));
-    if (CUSTOM_PACK_TIERS.some((tier) => tier.size === saved)) return saved;
-  } catch (_) {}
-  return DEFAULT_CUSTOM_PACK_SIZE;
-}
-let customPackSize = readCustomPackSize();
-let customPackRule = customPackRuleFor(customPackSize);
-let customPackIds = readCustomPack();
 
-function activeCustomPackTier() {
-  return CUSTOM_PACK_TIERS.find((tier) => tier.size === customPackSize) || CUSTOM_PACK_TIERS[0];
+function stickerUnitPrice(count) {
+  const qty = Number(count);
+  if (!Number.isFinite(qty) || qty <= 0) return 0;
+  const tier = STICKER_PRICE_TIERS.find((entry) => qty >= entry.min && qty <= entry.max);
+  return tier ? tier.price : STICKER_PRICE_TIERS[STICKER_PRICE_TIERS.length - 1].price;
 }
-
-function syncCustomPackProduct() {
-  const product = PRODUCTS["custom-pack"];
-  if (!product) return;
-  const tier = activeCustomPackTier();
-  product.price = tier.price;
-  product.description = "Pick exactly " + customPackSize + " different designs from the sticker drops and we'll bundle them into one custom pack.";
-  product.specs = [
-    { label: "Contents", value: customPackSize + " different die-cut stickers" },
-    { label: "Material", value: "Waterproof matte vinyl" }
-  ];
-}
-
-const CUSTOM_PACK_NUMBER_WORDS = { 5: "five", 10: "ten", 15: "fifteen", 20: "twenty" };
-
-function renderCustomPackTiers() {
-  const wrap = document.getElementById("custom-pack-tiers");
-  if (!wrap) return;
-  const tier = activeCustomPackTier();
-  wrap.innerHTML = CUSTOM_PACK_TIERS.map((entry) => {
-    const active = entry.size === customPackSize;
-    return '<button type="button" class="custom-pack-tier' + (active ? " is-active" : "") + '" data-custom-tier="' + entry.size + '" role="radio" aria-checked="' + active + '" tabindex="' + (active ? "0" : "-1") + '">' +
-      '<span class="custom-pack-tier-top"><strong>' + entry.size + '</strong><small>stickers</small></span>' +
-      '<span class="custom-pack-tier-price">' + rupees.format(entry.price) + '</span>' +
-      '<span class="custom-pack-tier-each">' + rupeesExact.format(entry.price / entry.size) + ' each</span>' +
-      '</button>';
-  }).join("");
-  wrap.querySelectorAll("[data-custom-tier]").forEach((button) => {
-    button.addEventListener("click", () => {
-      selectCustomPackTier(Number(button.dataset.customTier), { announce: true });
-      wrap.querySelector('[data-custom-tier="' + button.dataset.customTier + '"]')?.focus();
-    });
-    button.addEventListener("keydown", (event) => {
-      if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"].includes(event.key)) return;
-      event.preventDefault();
-      const current = CUSTOM_PACK_TIERS.findIndex((entry) => entry.size === customPackSize);
-      let next = current;
-      if (event.key === "ArrowRight" || event.key === "ArrowDown") next = (current + 1) % CUSTOM_PACK_TIERS.length;
-      if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = (current - 1 + CUSTOM_PACK_TIERS.length) % CUSTOM_PACK_TIERS.length;
-      if (event.key === "Home") next = 0;
-      if (event.key === "End") next = CUSTOM_PACK_TIERS.length - 1;
-      selectCustomPackTier(CUSTOM_PACK_TIERS[next].size, { announce: true });
-      wrap.querySelector('[data-custom-tier="' + CUSTOM_PACK_TIERS[next].size + '"]')?.focus();
-    });
-  });
-  const kicker = document.getElementById("custom-pack-kicker");
-  const copy = document.getElementById("custom-pack-copy");
-  const pill = document.getElementById("custom-pack-price");
-  if (kicker) kicker.textContent = "PICK YOUR " + (CUSTOM_PACK_NUMBER_WORDS[customPackSize] || customPackSize).toUpperCase();
-  if (copy) copy.textContent = "Pick " + customPackSize + " different stickers, then add them here.";
-  if (pill) pill.textContent = rupees.format(tier.price) + " · " + customPackSize + " stickers";
-}
-
-function selectCustomPackTier(size, { announce = false } = {}) {
-  if (!CUSTOM_PACK_TIERS.some((entry) => entry.size === size)) return;
-  if (size === customPackSize) {
-    renderCustomPackTiers();
-    return;
-  }
-  const previousIds = customPackIds.slice();
-  const kept = previousIds.slice(0, size);
-  const dropped = previousIds.slice(size).filter(Boolean).length;
-  customPackSize = size;
-  customPackRule = customPackRuleFor(size);
-  customPackIds = Array(size).fill(null);
-  kept.forEach((id, index) => { customPackIds[index] = id; });
-  if (pendingSlotIndex !== null && pendingSlotIndex >= size) pendingSlotIndex = null;
-  try { localStorage.setItem(CUSTOM_PACK_TIER_STORAGE_KEY, String(size)); } catch (_) {}
-  syncCustomPackProduct();
-  renderCustomPackBuilder();
-  renderPreviewCustomButton();
-  renderBasket();
-  if (announce) {
-    showToast(dropped > 0
-      ? "Switched to " + size + " stickers — removed " + dropped + " pick" + (dropped === 1 ? "" : "s") + "."
-      : "Custom pack set to " + size + " stickers · " + rupees.format(activeCustomPackTier().price) + ".");
-  }
-}
-
-syncCustomPackProduct();
 const rupees = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 });
 const rupeesExact = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const nav = document.getElementById("float-nav");
@@ -407,7 +316,6 @@ const scrim = document.getElementById("scrim");
 const checkoutLayer = document.getElementById("checkout-layer");
 const productPreviewLayer = document.getElementById("product-preview-layer");
 const contactLayer = document.getElementById("contact-layer");
-const slotCategoryLayer = document.getElementById("slot-category-layer");
 const checkoutForm = document.getElementById("checkout-form");
 const contactForm = document.getElementById("contact-form");
 const toast = document.getElementById("toast");
@@ -421,8 +329,23 @@ let previewGalleryIndex = 0;
 let galleryPointerStart = null;
 let contactType = "suggestion";
 let contactReturnFocus = null;
-let pendingSlotIndex = null;
-let slotCategoryReturnFocus = null;
+
+function isSingleSticker(product) {
+  return product?.category === "sticker";
+}
+
+function singleStickerCount() {
+  return Object.entries(basket).reduce((sum, [id, qty]) => {
+    return isSingleSticker(PRODUCTS[id]) ? sum + qty : sum;
+  }, 0);
+}
+
+function lineTotal(id, quantity = basket[id] || 0) {
+  const product = PRODUCTS[id];
+  if (!product || !quantity) return 0;
+  const unit = isSingleSticker(product) ? stickerUnitPrice(singleStickerCount()) : product.price;
+  return unit * quantity;
+}
 
 const contactCopy = {
   suggestion: {
@@ -488,7 +411,6 @@ function saveBasket() {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(basket)); } catch (_) {}
   window.HickeyAuth?.persistCart(basket);
   renderBasket();
-  renderCustomPackBuilder();
   if (productPreviewLayer.classList.contains("is-open")) renderPreviewQuantity();
 }
 
@@ -497,7 +419,7 @@ function basketCount() {
 }
 
 function basketTotal() {
-  return Object.entries(basket).reduce((sum, [id, count]) => sum + PRODUCTS[id].price * count, 0);
+  return Object.entries(basket).reduce((sum, [id, count]) => sum + lineTotal(id, count), 0);
 }
 
 function renderBasket() {
@@ -513,11 +435,16 @@ function renderBasket() {
   const isEmpty = count === 0;
   empty.classList.toggle("is-empty", isEmpty);
   bottom.classList.toggle("is-hidden", isEmpty);
+  const singleRate = stickerUnitPrice(singleStickerCount());
   items.innerHTML = Object.entries(basket).map(([id, qty]) => {
     const product = PRODUCTS[id];
+    const unit = isSingleSticker(product) ? singleRate : product.price;
+    const unitNote = isSingleSticker(product)
+      ? '<span class="basket-unit">' + rupees.format(unit) + ' each × ' + qty + '</span>'
+      : (product.category === "sticker-pack" ? '<span class="basket-unit">Pack price × ' + qty + '</span>' : "");
     return '<article class="basket-row" data-row="' + id + '">' +
       '<div class="basket-thumb"><img src="' + product.image + '" alt="" loading="lazy"></div>' +
-      '<div class="basket-line"><h3>' + product.name + '</h3><strong>' + rupees.format(product.price) + '</strong>' +
+      '<div class="basket-line"><h3>' + product.name + '</h3><strong>' + rupees.format(unit * qty) + '</strong>' + unitNote +
       '<div class="quantity-controls"><button type="button" data-quantity="' + id + '" data-change="-1" aria-label="Remove one ' + product.name + '">−</button><span>' + qty + '</span><button type="button" data-quantity="' + id + '" data-change="1" aria-label="Add one ' + product.name + '">+</button></div></div>' +
       '<button type="button" class="remove-item" data-remove="' + id + '" aria-label="Remove ' + product.name + ' from basket"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m3 0-.8 13H6.8L6 7m4 4v5m4-5v5"/></svg></button></article>';
   }).join("");
@@ -570,16 +497,15 @@ function updateCheckoutSummary() {
 function renderCheckoutCart() {
   const target = document.getElementById("checkout-summary-items");
   if (!target) return;
+  const singles = singleStickerCount();
+  const singleRate = stickerUnitPrice(singles);
   target.innerHTML = Object.entries(basket).map(([id, quantity]) => {
     const product = PRODUCTS[id];
-    let row = '<div class="checkout-summary-item"><img src="' + product.image + '" alt=""><div><strong>' + product.name + '</strong><span>Qty ' + quantity + '</span></div><b>' + rupees.format(product.price * quantity) + '</b></div>';
-    if (id === "custom-pack") {
-      const message = customPackValidationMessage();
-      row += '<p class="checkout-pack-note' + (message ? ' is-warning' : '') + '">' +
-        (message || ("Ready: " + customPackSize + " different designs selected.")) + '</p>';
-    }
-    return row;
-  }).join("");
+    const unit = isSingleSticker(product) ? singleRate : product.price;
+    return '<div class="checkout-summary-item"><img src="' + product.image + '" alt=""><div><strong>' + product.name + '</strong><span>Qty ' + quantity + ' · ' + rupees.format(unit) + ' each</span></div><b>' + rupees.format(unit * quantity) + '</b></div>';
+  }).join("") + (singles >= 5
+    ? '<p class="checkout-pack-note">Volume price applied: ' + singles + ' single stickers at ' + rupees.format(singleRate) + ' each.</p>'
+    : "");
 }
 
 function showToast(message) {
@@ -587,290 +513,6 @@ function showToast(message) {
   toast.classList.add("is-visible");
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => toast.classList.remove("is-visible"), 2800);
-}
-
-function emptyCustomPack() {
-  return Array(customPackSize).fill(null);
-}
-
-function readCustomPack() {
-  const slots = emptyCustomPack();
-  try {
-    const saved = JSON.parse(localStorage.getItem(CUSTOM_PACK_STORAGE_KEY) || "[]");
-    if (!Array.isArray(saved)) return slots;
-    const seen = new Set();
-    let slot = 0;
-    for (const id of saved) {
-      if (typeof id !== "string" || seen.has(id) || PRODUCTS[id]?.category !== "sticker") continue;
-      seen.add(id);
-      slots[slot] = id;
-      slot += 1;
-      if (slot >= customPackSize) break;
-    }
-  } catch (_) {}
-  return slots;
-}
-
-function customPackDesigns() {
-  return customPackIds.filter(Boolean);
-}
-
-function saveCustomPack() {
-  try { localStorage.setItem(CUSTOM_PACK_STORAGE_KEY, JSON.stringify(customPackDesigns())); } catch (_) {}
-  renderCustomPackBuilder();
-  renderPreviewCustomButton();
-}
-
-function customPackValidationMessage() {
-  if (!basket["custom-pack"]) return "";
-  const ids = customPackDesigns();
-  if (ids.length !== customPackSize || new Set(ids).size !== ids.length) return customPackRule;
-  return "";
-}
-
-function guardCustomPackCheckout() {
-  const message = customPackValidationMessage();
-  if (!message) return true;
-  showToast(message);
-  const paymentMessage = document.getElementById("payment-message");
-  if (paymentMessage) paymentMessage.textContent = message;
-  return false;
-}
-
-function renderCustomPackBuilder() {
-  const slots = document.getElementById("custom-pack-slots");
-  if (!slots) return;
-  renderCustomPackTiers();
-  slots.style.setProperty("--custom-cols", String(Math.min(customPackSize, 10)));
-  slots.innerHTML = Array.from({ length: customPackSize }, (_, index) => {
-    const id = customPackIds[index];
-    const product = id ? PRODUCTS[id] : null;
-    if (!product) {
-      return '<div class="custom-pack-slot is-empty' + (pendingSlotIndex === index ? ' is-targeted' : '') + '" style="--slot-i:' + index + '">' +
-        '<span>' + (index + 1) + '</span>' +
-        '<button type="button" class="slot-add" data-slot-add="' + index + '" aria-label="Choose a sticker design for slot ' + (index + 1) + '">+</button>' +
-        '<em>Empty</em>' +
-        '</div>';
-    }
-    return '<div class="custom-pack-slot is-filled" style="--slot-i:' + index + '">' +
-      '<img src="' + product.image + '" alt="" loading="lazy">' +
-      '<span>' + (index + 1) + '</span>' +
-      '<button type="button" data-remove-custom="' + product.id + '" aria-label="Remove ' + product.title + ' from your custom pack">×</button>' +
-      '</div>';
-  }).join("");
-  const countEl = document.getElementById("custom-pack-count");
-  if (countEl) countEl.textContent = customPackDesigns().length + " of " + customPackSize + " designs chosen";
-  const addButton = document.getElementById("custom-pack-add");
-  if (addButton) addButton.textContent = basket["custom-pack"] ? "Custom pack in basket" : "Add custom pack to basket";
-  document.getElementById("custom-pack-section")?.classList.toggle("is-complete", customPackDesigns().length === customPackSize);
-  slots.querySelectorAll("[data-remove-custom]").forEach((button) => {
-    button.addEventListener("click", () => removeCustomPackDesign(button.dataset.removeCustom));
-  });
-  slots.querySelectorAll("[data-slot-add]").forEach((button) => {
-    button.addEventListener("click", () => openSlotCategoryPicker(Number(button.dataset.slotAdd)));
-  });
-  updatePackSlotHint();
-}
-
-function renderFeaturedPacks() {
-  const grid = document.getElementById("featured-pack-grid");
-  if (!grid) return;
-  const packs = window.HickeyStickers?.featuredPacks || [];
-  const section = document.querySelector(".featured-pack-section");
-  if (section) section.hidden = packs.length === 0;
-  grid.innerHTML = packs.map((pack, index) => (
-    '<article class="product-card featured-pack-card" style="--card-i:' + index + '" data-product-id="' + pack.id + '" tabindex="0" role="button" aria-haspopup="dialog" aria-label="View ' + pack.title + ' custom pack details">' +
-      '<div class="product-photo featured-pack-stage">' +
-        '<span class="badge sticker-badge">' + pack.badge + '</span>' +
-        '' + renderCardMediaMarkup(pack, pack.title + " five-sticker pack") + '' +
-        '<button class="add-button pack-add-button" data-add="' + pack.id + '" aria-label="Add ' + pack.name + ' to your basket">+</button>' +
-      '</div>' +
-      '<div class="product-info pack-info">' +
-        '<span class="sticker-pack-tag">' + pack.pack + '</span>' +
-        '<h3>' + pack.title + '</h3><p>' + pack.description + '</p>' +
-        '<div class="product-price"><strong>' + rupees.format(pack.price) + '</strong><span>· 5 stickers</span></div>' +
-      '</div>' +
-    '</article>'
-  )).join("");
-  bindProductGridEvents(grid);
-  paintCardPanelsIn(grid);
-}
-
-function removeCustomPackDesign(id) {
-  const index = customPackIds.indexOf(id);
-  if (index < 0) return;
-  customPackIds[index] = null;
-  if (pendingSlotIndex === index) pendingSlotIndex = null;
-  showToast("Removed " + (PRODUCTS[id]?.title || "that sticker") + " from your custom pack.");
-  updatePackSlotHint();
-  saveCustomPack();
-}
-
-function addCustomPackDesign(id, preferredSlot = pendingSlotIndex) {
-  const product = PRODUCTS[id];
-  if (!product || product.category !== "sticker") return;
-  const existingIndex = customPackIds.indexOf(id);
-  if (existingIndex >= 0 && (preferredSlot === null || preferredSlot === undefined || preferredSlot === existingIndex)) {
-    removeCustomPackDesign(id);
-    return;
-  }
-  const target = Number.isInteger(preferredSlot) ? preferredSlot : customPackIds.indexOf(null);
-  if (target < 0 || target >= customPackSize) {
-    showToast(customPackRule);
-    return;
-  }
-  if (customPackIds[target] && customPackIds[target] !== id) {
-    customPackIds[target] = null;
-  }
-  if (existingIndex >= 0) customPackIds[existingIndex] = null;
-  customPackIds[target] = id;
-  if (pendingSlotIndex === target) pendingSlotIndex = null;
-  showToast(existingIndex >= 0
-    ? "Moved " + product.title + " to slot " + (target + 1) + "."
-    : "Added " + product.title + " to your custom pack (" + customPackDesigns().length + " of " + customPackSize + ").");
-  updatePackSlotHint();
-  saveCustomPack();
-}
-
-function toggleCustomPackDesign(id, preferredSlot = pendingSlotIndex) {
-  const index = customPackIds.indexOf(id);
-  if (index >= 0 && (preferredSlot === null || preferredSlot === undefined || preferredSlot === index)) {
-    removeCustomPackDesign(id);
-    return;
-  }
-  addCustomPackDesign(id, preferredSlot);
-}
-
-function updatePackSlotHint() {
-  const hint = document.getElementById("pack-slot-hint");
-  const text = document.getElementById("pack-slot-hint-text");
-  if (!hint || !text) return;
-  hint.hidden = pendingSlotIndex === null;
-  if (pendingSlotIndex !== null) {
-    text.textContent = "Picking a sticker for slot " + (pendingSlotIndex + 1) + ". Choose a set below, then tap a sticker’s + to fill it.";
-  }
-}
-
-function renderSlotCategoryPicker() {
-  const grid = document.getElementById("slot-category-grid");
-  const intro = document.getElementById("slot-category-intro");
-  if (!grid) return;
-  if (intro) intro.textContent = "Slot " + (pendingSlotIndex + 1) + " is waiting. Pick a set to see its designs, then tap a sticker’s + to add it there.";
-  const allItems = window.HickeyStickers?.items || [];
-  const packs = shuffledPackOrder.length ? shuffledPackOrder : Object.keys(STICKER_PACK_META);
-  grid.innerHTML = packs.map((pack) => {
-    const previews = allItems.filter((item) => item.pack === pack).slice(0, 4);
-    const thumbs = previews.map((item) => '<img src="' + item.image + '" alt="" loading="lazy">').join("");
-    const count = shuffledByPack.get(pack)?.length || previews.length;
-    return '<button class="slot-category-option" type="button" data-slot-category="' + escapeHtml(pack) + '">' +
-      '<span class="slot-category-thumbs">' + thumbs + '</span>' +
-      '<span class="slot-category-copy"><strong>' + escapeHtml(pack) + '</strong><small>' + count + ' sticker' + (count === 1 ? "" : "s") + '</small></span>' +
-      '</button>';
-  }).join("");
-  grid.querySelectorAll("[data-slot-category]").forEach((button) => {
-    button.addEventListener("click", () => chooseSlotCategory(button.dataset.slotCategory));
-  });
-}
-
-function openSlotCategoryPicker(index) {
-  if (!Number.isInteger(index) || index < 0 || index >= customPackSize) return;
-  pendingSlotIndex = index;
-  slotCategoryReturnFocus = document.activeElement;
-  renderSlotCategoryPicker();
-  updatePackSlotHint();
-  renderCustomPackBuilder();
-  slotCategoryLayer.classList.add("is-open");
-  slotCategoryLayer.setAttribute("aria-hidden", "false");
-  document.body.classList.add("modal-open");
-  setTimeout(() => document.getElementById("close-slot-category")?.focus(), 80);
-}
-
-function closeSlotCategoryPicker(restoreFocus = true) {
-  slotCategoryLayer.classList.remove("is-open");
-  slotCategoryLayer.setAttribute("aria-hidden", "true");
-  if (!checkoutLayer.classList.contains("is-open") && !drawer.classList.contains("is-open") && !productPreviewLayer.classList.contains("is-open") && !contactLayer.classList.contains("is-open")) {
-    document.body.classList.remove("modal-open");
-  }
-  if (restoreFocus && slotCategoryReturnFocus && typeof slotCategoryReturnFocus.focus === "function") slotCategoryReturnFocus.focus();
-  slotCategoryReturnFocus = null;
-}
-
-function chooseSlotCategory(pack) {
-  closeSlotCategoryPicker(false);
-  activeStickerPack = pack;
-  document.querySelectorAll("#sticker-pack-filters .pack-pill").forEach((button) => {
-    const isActive = button.dataset.pack === pack;
-    button.classList.toggle("is-active", isActive);
-    button.setAttribute("aria-selected", String(isActive));
-  });
-  positionPackIndicator(false);
-  renderStickers({ direction: "right" });
-  updatePackSlotHint();
-  requestAnimationFrame(() => {
-    const group = Array.from(document.querySelectorAll("#sticker-showcase .sticker-category-group"))
-      .find((section) => section.dataset.categoryGroup === pack);
-    group?.scrollIntoView({ behavior: "smooth", block: "start" });
-  });
-}
-
-function addCustomPackToBasket() {
-  const customPack = window.HickeyStickers?.customPack;
-  if (!customPack) return;
-  const message = customPackValidationMessage();
-  if (!basket[customPack.id]) {
-    if (!window.HickeyAuth?.user) {
-      window.HickeyAuth?.request({ type: "add", id: customPack.id });
-      showToast(message || "Sign in to add your custom pack to the basket.");
-      return;
-    }
-    basket[customPack.id] = 1;
-    saveBasket();
-  }
-  showToast(message || "Custom pack with " + customPackSize + " different designs added to your basket.");
-}
-
-function renderPreviewCustomButton() {
-  const button = document.getElementById("preview-custom");
-  if (!button) return;
-  const product = previewProductId ? PRODUCTS[previewProductId] : null;
-  const isSticker = product?.category === "sticker";
-  button.hidden = !isSticker;
-  if (!isSticker) return;
-  const selected = customPackIds.includes(previewProductId);
-  button.innerHTML = (selected ? "Remove from your custom sticker pack" : "Add to your custom sticker pack") + ' <span aria-hidden="true">✦</span>';
-  button.classList.toggle("is-selected", selected);
-}
-
-function closeStickerAddMenus(exceptTrigger = null) {
-  document.querySelectorAll(".sticker-add-menu.is-open").forEach((menu) => {
-    menu.classList.remove("is-open");
-    menu.setAttribute("aria-hidden", "true");
-    const trigger = menu.parentElement?.querySelector("[data-sticker-add-trigger]");
-    if (trigger && trigger !== exceptTrigger) trigger.setAttribute("aria-expanded", "false");
-  });
-}
-
-function toggleStickerAddMenu(trigger) {
-  const id = trigger.dataset.stickerAddTrigger;
-  const stage = trigger.closest(".product-photo");
-  if (!id || !stage) return;
-  let menu = stage.querySelector(".sticker-add-menu");
-  const wasOpen = Boolean(menu?.classList.contains("is-open"));
-  closeStickerAddMenus();
-  if (wasOpen && menu) return;
-  if (!menu) {
-    menu = document.createElement("div");
-    menu.className = "sticker-add-menu";
-    menu.setAttribute("role", "menu");
-    stage.append(menu);
-  }
-  const selected = customPackIds.includes(id);
-  menu.setAttribute("aria-hidden", "false");
-  menu.innerHTML =
-    '<button type="button" role="menuitem" data-menu-add-cart="' + id + '"><strong>Add to cart</strong><small>Just this sticker</small></button>' +
-    '<button type="button" role="menuitem" data-menu-add-pack="' + id + '" class="' + (selected ? "is-selected" : "") + '"><strong>' + (selected ? "Remove from custom pack" : "Add to custom pack") + '</strong><small>' + (selected ? "Picked for your pack" : customPackDesigns().length + " of " + customPackSize + " chosen") + '</small></button>';
-  menu.classList.add("is-open");
-  trigger.setAttribute("aria-expanded", "true");
 }
 
 function openDrawer() {
@@ -892,7 +534,6 @@ function closeDrawer() {
 
 function openCheckout() {
   if (basketCount() === 0) return;
-  if (!guardCustomPackCheckout()) return;
   if (!window.HickeyAuth?.user) {
     closeDrawer();
     window.HickeyAuth?.request({ type: "checkout" });
@@ -1015,11 +656,7 @@ function openProductPreview(card) {
   previewReturnFocus = card;
   const isSticker = product.category === "sticker";
   const isPack = product.category === "sticker-pack";
-  const isCustomPack = product.id === "custom-pack";
-  const isFeaturedPack = isPack && !isCustomPack;
-  const packDesignCount = isCustomPack
-    ? customPackSize
-    : (Array.isArray(product.stickerIds) && product.stickerIds.length ? product.stickerIds.length : 5);
+  const packDesignCount = Array.isArray(product.stickerIds) && product.stickerIds.length ? product.stickerIds.length : 5;
   const image = card.querySelector(".product-photo img");
   renderPreviewGallery(product, image?.alt || product.name);
   const cardSlideIndex = Number(card.querySelector("[data-card-carousel]")?.dataset.slideIndex || 0);
@@ -1028,7 +665,7 @@ function openProductPreview(card) {
   if (eyebrowEl) {
     eyebrowEl.textContent = isSticker
       ? ("DIE-CUT VINYL · " + (product.pack || "STICKER").toUpperCase())
-      : (isCustomPack ? "CUSTOM PACK · " + customPackSize + " DIFFERENT DESIGNS" : (isFeaturedPack ? "PRE-MADE PACK · " + packDesignCount + " DESIGNS" : "A LITTLE CAMPUS LEGEND"));
+      : (isPack ? "PRE-MADE PACK · " + packDesignCount + " DESIGNS" : "A LITTLE CAMPUS LEGEND");
   }
   document.getElementById("preview-title").textContent = (isSticker || isPack) ? (product.title || product.name) : product.name;
   document.getElementById("preview-description").textContent = product.description || card.querySelector(".product-info p")?.textContent || "";
@@ -1040,8 +677,8 @@ function openProductPreview(card) {
   if (matEl) matEl.textContent = isSticker ? (product.badge === "Holo" ? "Holographic Vinyl" : "Waterproof Matte Vinyl") : (isPack ? "Waterproof Matte Vinyl" : "Acrylic");
   if (noteEl) {
     noteEl.textContent = isSticker
-      ? "Peel-and-stick waterproof vinyl for laptops, bottles, notebooks, and dorm doors."
-      : (isCustomPack ? "Choose " + customPackSize + " different designs and we'll bundle them into one custom pack." : (isFeaturedPack ? packDesignCount + " different designs, bundled together and ready to peel-and-stick." : "A small keepsake for your keys, bag, or favourite person."));
+      ? "Peel-and-stick waterproof vinyl for laptops, bottles, notebooks, and dorm doors. Singles: 5+ ₹14, 7+ ₹13, 9+ ₹12, 11+ ₹11, 13+ ₹10 each."
+      : (isPack ? packDesignCount + " different designs, bundled together and ready to peel-and-stick." : "A small keepsake for your keys, bag, or favourite person.");
   }
   if (fineprintEl) {
     fineprintEl.hidden = !(isSticker || isPack);
@@ -1049,10 +686,9 @@ function openProductPreview(card) {
       ? "Stickers are approximately 2 × 2 in (5 × 5 cm). Images are for representation only — the actual product may vary slightly."
       : "Images are for representation only — the actual product may vary slightly.";
   }
-  document.getElementById("preview-price").textContent = rupees.format(product.price);
+  const previewUnit = isSticker ? stickerUnitPrice(Math.max(1, singleStickerCount())) : product.price;
+  document.getElementById("preview-price").textContent = rupees.format(previewUnit);
   renderPreviewQuantity();
-  renderPreviewCustomButton();
-  closeStickerAddMenus();
   productPreviewLayer.classList.add("is-open");
   productPreviewLayer.setAttribute("aria-hidden", "false");
   document.body.classList.add("modal-open");
@@ -1070,6 +706,11 @@ function renderPreviewQuantity() {
   document.getElementById("preview-quantity-count").textContent = String(quantity);
   document.getElementById("preview-minus").setAttribute("aria-label", "Remove one " + product.name);
   document.getElementById("preview-plus").setAttribute("aria-label", "Add one " + product.name);
+  const priceEl = document.getElementById("preview-price");
+  if (priceEl) {
+    const unit = isSingleSticker(product) ? stickerUnitPrice(Math.max(1, singleStickerCount())) : product.price;
+    priceEl.textContent = rupees.format(unit) + (isSingleSticker(product) ? " each" : "");
+  }
 }
 
 function closeProductPreview() {
@@ -1089,7 +730,6 @@ function setBusy(isBusy) {
 async function startRazorpayCheckout(formData) {
   const message = document.getElementById("payment-message");
   message.textContent = "";
-  if (!guardCustomPackCheckout()) return;
   setBusy(true);
   const customerName = formData.customerName || window.HickeyAuth?.user?.name || "";
   const customerEmail = formData.email || window.HickeyAuth?.user?.email || "";
@@ -1099,8 +739,6 @@ async function startRazorpayCheckout(formData) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         items: Object.entries(basket).map(([id, quantity]) => ({ id, quantity })),
-        customPackDesigns: basket["custom-pack"] ? customPackDesigns() : undefined,
-        customPackSize: basket["custom-pack"] ? customPackSize : undefined,
         customerName,
         address: formData.address,
         phone: formData.phone
@@ -1172,27 +810,11 @@ async function startRazorpayCheckout(formData) {
 function bindProductGridEvents(gridElement) {
   if (!gridElement) return;
   gridElement.addEventListener("click", (event) => {
-    const menuCart = event.target.closest("[data-menu-add-cart]");
-    if (menuCart) {
-      event.preventDefault();
-      event.stopPropagation();
-      addToBasket(menuCart.dataset.menuAddCart);
-      closeStickerAddMenus();
-      return;
-    }
-    const menuPack = event.target.closest("[data-menu-add-pack]");
-    if (menuPack) {
-      event.preventDefault();
-      event.stopPropagation();
-      toggleCustomPackDesign(menuPack.dataset.menuAddPack);
-      closeStickerAddMenus();
-      return;
-    }
     const stickerTrigger = event.target.closest("[data-sticker-add-trigger]");
     if (stickerTrigger) {
       event.preventDefault();
       event.stopPropagation();
-      toggleStickerAddMenu(stickerTrigger);
+      addToBasket(stickerTrigger.dataset.stickerAddTrigger);
       return;
     }
     const quantityButton = event.target.closest("[data-product-action]");
@@ -1340,30 +962,6 @@ bindProductGridEvents(document.getElementById("sticker-showcase"));
   window.addEventListener("pointercancel", reset, { passive: true });
 })();
 
-renderFeaturedPacks();
-renderCustomPackBuilder();
-renderPreviewCustomButton();
-document.getElementById("preview-custom").addEventListener("click", () => {
-  if (previewProductId && PRODUCTS[previewProductId]?.category === "sticker") toggleCustomPackDesign(previewProductId);
-});
-document.getElementById("custom-pack-add").addEventListener("click", addCustomPackToBasket);
-document.getElementById("custom-pack-clear").addEventListener("click", () => {
-  customPackIds = emptyCustomPack();
-  pendingSlotIndex = null;
-  updatePackSlotHint();
-  saveCustomPack();
-  showToast("Custom pack picks cleared.");
-});
-document.getElementById("close-slot-category").addEventListener("click", () => closeSlotCategoryPicker());
-slotCategoryLayer.addEventListener("click", (event) => {
-  if (event.target === slotCategoryLayer) closeSlotCategoryPicker();
-});
-document.getElementById("pack-slot-hint-cancel").addEventListener("click", () => {
-  pendingSlotIndex = null;
-  updatePackSlotHint();
-  renderCustomPackBuilder();
-});
-
 // --- Collection Switcher & 60-Sticker Categorized Showcase (Randomized + High-FPS Motion) ---
 const STICKER_PACK_META = {
   "Campus & Hostel": { subtitle: "Attendance math, dorm life, and 2 AM Maggi runs.", accent: "#45baf0" },
@@ -1508,7 +1106,7 @@ const PACK_ACCENTS = {
   "Anime": "#45baf0", "Brands": "#f7c948", "Cartoons": "#ff7a59",
   "Characters": "#a855f7", "Featured": "#10b981", "Girlie Pop": "#ff5d8f",
   "Music": "#f59e0b", "Superheroes": "#ed2442", "TV Shows/Movies": "#7c5cff",
-  "Pre-made Packs": "#3b82f6", "Packs": "#3b82f6", "Custom Packs": "#e11d48"
+  "Pre-made Packs": "#3b82f6", "Packs": "#3b82f6"
 };
 const PACK_FALLBACK_ACCENTS = ["#3b82f6", "#ec4899", "#14b8a6", "#f97316", "#8b5cf6", "#06b6d4", "#ef4444"];
 function getPackAccent(pack) {
@@ -1533,8 +1131,6 @@ const PACK_PAPERS = {
   "Characters": "#f5eefc", "Featured": "#e9faf2", "Girlie Pop": "#ffeef4",
   "Music": "#fff3da", "Superheroes": "#ffecec", "TV Shows/Movies": "#efecff"
 };
-
-const CUSTOM_PACK_FILTER = "Custom Packs";
 
 let activeCollection = "keychains";
 let activeStickerPack = "All";
@@ -1593,7 +1189,7 @@ function positionPackIndicator(animate = true) {
 }
 
 function getOrderedFilterPacks() {
-  return ["All", ...shuffledPackOrder, CUSTOM_PACK_FILTER];
+  return ["All", ...shuffledPackOrder];
 }
 
 function setActiveCollection(nextCollection, options = {}) {
@@ -1616,17 +1212,11 @@ function setActiveCollection(nextCollection, options = {}) {
       randomizeStickerOrder();
       (function syncDynamicCatalogCounts() {
   const stickerCount = (window.HickeyStickers?.items || []).length;
-  const packCount = (window.HickeyStickers?.featuredPacks || []).length;
   const keychainCount = document.querySelectorAll("#panel-keychains .product-card").length || 14;
   const stickersTabCount = document.querySelector('[data-collection-tab="stickers"] .tab-count');
   const allTabCount = document.querySelector('[data-collection-tab="all"] .tab-count');
-  const packHeadCount = document.querySelector(".featured-pack-count");
-  if (stickersTabCount) stickersTabCount.textContent = String(stickerCount + packCount);
-  if (allTabCount) allTabCount.textContent = String(keychainCount + stickerCount + packCount);
-  if (packHeadCount) {
-    const packPrice = window.HickeyStickers?.featuredPacks?.[0]?.price || window.HickeyStickers?.customPack?.price || 129;
-    packHeadCount.textContent = packCount + (packCount === 1 ? " pack" : " packs") + " · " + rupees.format(packPrice) + " each";
-  }
+  if (stickersTabCount) stickersTabCount.textContent = String(stickerCount);
+  if (allTabCount) allTabCount.textContent = String(keychainCount + stickerCount);
 })();
 renderStickerPackFilters();
     }
@@ -1644,12 +1234,11 @@ function renderStickerPackFilters() {
   const packs = getOrderedFilterPacks();
   if (!wrap || !packs.length) return;
   wrap.innerHTML = '<span class="pack-pill-indicator" aria-hidden="true"></span>' + packs.map((pack) => {
-    const count = pack === "All" ? allItems.length : (pack === CUSTOM_PACK_FILTER ? (window.HickeyStickers?.featuredPacks?.length || 0) : (shuffledByPack.get(pack)?.length || 0));
+    const count = pack === "All" ? allItems.length : (shuffledByPack.get(pack)?.length || 0);
     const isActive = pack === activeStickerPack;
-    const pillClass = pack === CUSTOM_PACK_FILTER ? " pack-pill-custom" : "";
     const pillAccent = getPackAccent(pack);
     const pillTone = getPackPillTextTone(pillAccent);
-    return '<button class="pack-pill' + pillClass + (isActive ? ' is-active' : '') + '" type="button" role="tab" data-pack="' + pack + '" data-pill-tone="' + pillTone + '" style="--pill-accent:' + pillAccent + '" aria-selected="' + isActive + '">' + pack + ' <span>' + count + '</span></button>';
+    return '<button class="pack-pill' + (isActive ? ' is-active' : '') + '" type="button" role="tab" data-pack="' + pack + '" data-pill-tone="' + pillTone + '" style="--pill-accent:' + pillAccent + '" aria-selected="' + isActive + '">' + pack + ' <span>' + count + '</span></button>';
   }).join("");
   positionPackIndicator(false);
 }
@@ -1657,11 +1246,12 @@ function renderStickerPackFilters() {
 function renderStickerCardMarkup(item, index) {
   const badgeHtml = item.badge ? '<span class="badge sticker-badge">' + item.badge + '</span>' : "";
   const staggerIndex = Math.min(index, 14);
-  return '<article class="product-card sticker-card" style="--card-i:' + staggerIndex + '" data-product-id="' + item.id + '" tabindex="0" role="button" aria-haspopup="dialog" aria-label="View ' + item.title + ' sticker details">' +
+  const isPack = item.category === "sticker-pack";
+  return '<article class="product-card sticker-card' + (isPack ? " sticker-pack-product" : "") + '" style="--card-i:' + staggerIndex + '" data-product-id="' + item.id + '" tabindex="0" role="button" aria-haspopup="dialog" aria-label="View ' + item.title + ' details">' +
     '<div class="product-photo sticker-stage">' + badgeHtml +
-    '' + renderCardMediaMarkup(item, item.title + " die-cut vinyl sticker") + '' +
-    '<button class="add-button sticker-add-trigger" data-sticker-add-trigger="' + item.id + '" aria-haspopup="menu" aria-expanded="false" aria-label="Choose how to add ' + item.name + '">+</button></div>' +
-    '<div class="product-info sticker-info"><span class="sticker-pack-tag">' + item.pack + '</span><h3>' + item.title + '</h3><div class="product-price"><strong>' + rupees.format(item.price) + '</strong></div></div>' +
+    '' + renderCardMediaMarkup(item, item.title + (isPack ? " sticker pack" : " die-cut vinyl sticker")) + '' +
+    '<button class="add-button sticker-add-trigger" data-sticker-add-trigger="' + item.id + '" aria-label="Add ' + item.name + ' to your basket">+</button></div>' +
+    '<div class="product-info sticker-info"><span class="sticker-pack-tag">' + item.pack + '</span><h3>' + item.title + '</h3><div class="product-price"><strong>' + rupees.format(item.price) + '</strong>' + (isPack ? '<span>· 5 stickers</span>' : '') + '</div></div>' +
     '</article>';
 }
 
@@ -1744,13 +1334,7 @@ function observeStickerCategories(showcase) {
 
 function renderStickers(options = {}) {
   const showcase = document.getElementById("sticker-showcase");
-  const packShowcase = document.getElementById("custom-pack-showcase");
   if (!showcase || !shuffledPackOrder.length) return;
-
-  const showingPacks = activeStickerPack === CUSTOM_PACK_FILTER;
-  if (packShowcase) packShowcase.hidden = !showingPacks;
-  showcase.hidden = showingPacks;
-  if (showingPacks) return;
 
   const direction = options.direction || "up";
   const packsToShow = activeStickerPack === "All" ? shuffledPackOrder : [activeStickerPack];
@@ -1786,7 +1370,7 @@ function renderStickers(options = {}) {
           '</span>' +
           '<span class="pack-card-body">' +
             '<span class="pack-card-copy">' +
-              '<span class="pack-card-name">' + escapeHtml(pack) + '</span>' +
+              '<span class="pack-card-name" data-pack="' + escapeHtml(pack) + '">' + escapeHtml(pack) + '</span>' +
             '</span>' +
             '<span class="pack-card-preview" aria-hidden="true">' +
               '<span class="pack-card-preview-stage">' + previewFan + '</span>' +
@@ -1806,7 +1390,7 @@ function renderStickers(options = {}) {
       '<header class="sticker-cat-head">' +
         '<div class="sticker-cat-title-wrap">' +
           '<span class="sticker-cat-num">' + num + '</span>' +
-          '<div><h4>' + pack + '</h4><p>' + meta.subtitle + '</p></div>' +
+          '<div><h4 data-pack="' + escapeHtml(pack) + '">' + pack + '</h4><p>' + meta.subtitle + '</p></div>' +
         '</div>' +
         '<span class="sticker-cat-count">' + items.length + ' stickers</span>' +
       '</header>' +
@@ -1837,7 +1421,6 @@ function renderStickers(options = {}) {
 }
 
 document.addEventListener("click", (event) => {
-  if (!event.target.closest("[data-sticker-add-trigger]") && !event.target.closest(".sticker-add-menu")) closeStickerAddMenus();
   const anchor = event.target.closest('a[href^="#"]');
   if (anchor && !anchor.closest("[data-switch-collection]")) {
     const id = anchor.getAttribute("href").slice(1);
@@ -1891,10 +1474,7 @@ document.addEventListener("click", (event) => {
     });
     positionPackIndicator(false);
     renderStickers({ direction });
-    const scrollTarget = nextPack === CUSTOM_PACK_FILTER
-      ? document.getElementById("custom-pack-showcase")
-      : document.querySelector("#sticker-showcase .sticker-category-group");
-    scrollTarget?.scrollIntoView({ behavior: "smooth", block: "start" });
+    document.querySelector("#sticker-showcase .sticker-category-group")?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 });
 
@@ -1919,11 +1499,9 @@ renderStickerPackFilters();
 
 function applyHashRoute() {
   const hash = location.hash.replace(/^#/, "");
-  const wantsCustomPacks = hash === "custom-packs" || hash === "custom-pack-section";
-  const collection = hash === "keychains" ? "keychains" : (hash === "stickers" || wantsCustomPacks) ? "stickers" : null;
+  const collection = hash === "keychains" ? "keychains" : hash === "stickers" ? "stickers" : null;
   if (collection) setActiveCollection(collection, { scroll: false });
-  if (wantsCustomPacks) activeStickerPack = CUSTOM_PACK_FILTER;
-  else if (hash === "stickers") activeStickerPack = "All";
+  if (hash === "stickers") activeStickerPack = "All";
   if (collection) {
     document.querySelectorAll("#sticker-pack-filters .pack-pill").forEach((btn) => {
       const isActive = btn.dataset.pack === activeStickerPack;
@@ -1933,7 +1511,7 @@ function applyHashRoute() {
     renderStickers({ direction: "up" });
     positionPackIndicator(false);
   }
-  if (collection || wantsCustomPacks) {
+  if (collection) {
     document.getElementById("treasury")?.scrollIntoView({ behavior: "smooth", block: "start" });
     return true;
   }
@@ -2111,7 +1689,6 @@ contactForm.addEventListener("submit", async (event) => {
 checkoutForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   if (!checkoutForm.reportValidity()) return;
-  if (!guardCustomPackCheckout()) return;
   const formData = Object.fromEntries(new FormData(checkoutForm).entries());
   await startRazorpayCheckout(formData);
 });
@@ -2125,14 +1702,6 @@ checkoutLayer.addEventListener("click", (event) => {
 });
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") {
-    if (slotCategoryLayer.classList.contains("is-open")) {
-      closeSlotCategoryPicker();
-      return;
-    }
-    if (document.querySelector(".sticker-add-menu.is-open")) {
-      closeStickerAddMenus();
-      return;
-    }
     if (contactLayer.classList.contains("is-open")) closeContact();
     else if (productPreviewLayer.classList.contains("is-open")) closeProductPreview();
     else {

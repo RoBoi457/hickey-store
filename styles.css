@@ -3577,3 +3577,199 @@ html.motion-ready .sticker-category-group.st-category-visible .sticker-card {
     gap: 11px;
   }
 }
+
+/* --- Liquid glass product cards + graffiti pack ribbons (2026 refresh) --- */
+.product-card,
+.sticker-card {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid rgba(255, 255, 255, .92);
+  background:
+    radial-gradient(120% 105% at 10% 0%, rgba(255, 255, 255, .92) 0%, rgba(255, 255, 255, .28) 34%, transparent 62%),
+    radial-gradient(95% 85% at 92% 100%, rgba(255, 101, 174, .16) 0%, transparent 58%),
+    radial-gradient(85% 90% at 84% 0%, rgba(91, 199, 255, .18) 0%, transparent 56%),
+    linear-gradient(145deg, rgba(255, 255, 255, .70) 0%, rgba(237, 246, 255, .36) 46%, rgba(255, 255, 255, .56) 100%);
+  background-size: 160% 160%, 140% 140%, 140% 140%, 100% 100%;
+  box-shadow:
+    0 20px 48px rgba(32, 50, 88, .10),
+    0 2px 6px rgba(32, 50, 88, .045),
+    inset 0 1.5px 0 rgba(255, 255, 255, .98),
+    inset 0 -1.5px 0 rgba(255, 255, 255, .52),
+    inset 1px 0 0 rgba(255, 255, 255, .28),
+    inset -1px 0 0 rgba(255, 255, 255, .28);
+  transition: transform .4s cubic-bezier(.2, .8, .2, 1), box-shadow .4s ease, background-position .5s ease, border-color .4s ease;
+}
+.product-card::before,
+.sticker-card::before {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  content: "";
+  background:
+    linear-gradient(118deg, rgba(255, 255, 255, .60) 0%, rgba(255, 255, 255, .13) 20%, transparent 44%),
+    radial-gradient(62% 34% at 50% 0%, rgba(255, 255, 255, .52), transparent 72%);
+  opacity: .88;
+  mix-blend-mode: screen;
+}
+.product-card > *,
+.sticker-card > * { position: relative; z-index: 3; }
+.product-card:hover,
+.sticker-card:hover {
+  border-color: rgba(255, 255, 255, 1);
+  background-position: 100% 100%, 0 0, 100% 0, 0 0;
+  box-shadow:
+    0 30px 70px rgba(32, 50, 88, .16),
+    0 4px 12px rgba(32, 50, 88, .06),
+    inset 0 2px 0 rgba(255, 255, 255, 1),
+    inset 0 -2px 0 rgba(255, 255, 255, .62),
+    inset 2px 0 0 rgba(255, 255, 255, .34),
+    inset -2px 0 0 rgba(255, 255, 255, .34);
+  -webkit-backdrop-filter: blur(16px) saturate(165%);
+  backdrop-filter: blur(16px) saturate(165%);
+}
+:root[data-theme="dark"] .product-card,
+:root[data-theme="dark"] .sticker-card {
+  border-color: rgba(255, 255, 255, .20);
+  background:
+    radial-gradient(120% 105% at 10% 0%, rgba(255, 255, 255, .18) 0%, rgba(255, 255, 255, .04) 36%, transparent 64%),
+    radial-gradient(95% 85% at 92% 100%, rgba(255, 101, 174, .12) 0%, transparent 58%),
+    radial-gradient(85% 90% at 84% 0%, rgba(91, 199, 255, .12) 0%, transparent 56%),
+    linear-gradient(145deg, rgba(26, 40, 68, .76) 0%, rgba(14, 22, 40, .60) 55%, rgba(22, 34, 58, .68) 100%);
+  box-shadow:
+    0 22px 52px rgba(0, 0, 0, .42),
+    inset 0 1.5px 0 rgba(255, 255, 255, .24),
+    inset 0 -1.5px 0 rgba(255, 255, 255, .08);
+}
+:root[data-theme="dark"] .product-card::before,
+:root[data-theme="dark"] .sticker-card::before {
+  opacity: .40;
+  mix-blend-mode: screen;
+}
+
+/* Graffiti-spray pack ribbon headings */
+.pack-card-name,
+.sticker-cat-head h4[data-pack] {
+  position: relative;
+  isolation: isolate;
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+  font-family: "Rubik Spray Paint", "Permanent Marker", var(--serif);
+  font-size: clamp(2rem, 4.4vw, 3.7rem);
+  font-weight: 400;
+  letter-spacing: .015em;
+  line-height: 1;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+  color: transparent;
+  background: linear-gradient(180deg, #fffdf3 0%, #ffe35f 28%, #ff9b45 48%, #ff4d8d 68%, #b45cff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-stroke: 1.35px #121a2b;
+  filter:
+    drop-shadow(3px 3px 0 var(--cat-accent, #f7c948))
+    drop-shadow(6px 7px 0 rgba(18, 26, 43, .55))
+    drop-shadow(0 14px 18px rgba(18, 26, 43, .22));
+  transform: rotate(-2.2deg) skewX(-3deg);
+  transform-origin: left center;
+}
+.pack-card-name::before,
+.sticker-cat-head h4[data-pack] {
+  margin: 0 0 .24em;
+}
+.sticker-cat-head p {
+  position: relative;
+  z-index: 2;
+}
+.sticker-cat-head:has(h4[data-pack]) {
+  padding: 16px 20px 20px;
+}
+.sticker-cat-head h4[data-pack]::before {
+  position: absolute;
+  z-index: -1;
+  inset: -18% -12%;
+  border-radius: 26% 40% 32% 44%;
+  pointer-events: none;
+  content: "";
+  background:
+    radial-gradient(ellipse at 16% 28%, color-mix(in srgb, var(--cat-accent, #f7c948) 48%, transparent), transparent 48%),
+    radial-gradient(ellipse at 80% 22%, rgba(255, 77, 141, .38), transparent 46%),
+    radial-gradient(ellipse at 88% 72%, rgba(69, 186, 240, .34), transparent 48%),
+    radial-gradient(ellipse at 32% 82%, rgba(168, 85, 247, .32), transparent 46%),
+    radial-gradient(ellipse at 50% 52%, rgba(255, 227, 95, .28), transparent 62%);
+  filter: blur(14px);
+  opacity: .72;
+}
+.pack-card-name::after,
+.sticker-cat-head h4[data-pack]::after {
+  position: absolute;
+  right: -2%;
+  bottom: -12%;
+  left: -2%;
+  height: 10px;
+  border-radius: 999px;
+  pointer-events: none;
+  content: "";
+  background: linear-gradient(90deg, transparent 0%, var(--cat-accent, #f7c948) 14%, #ff4d8d 48%, #45baf0 82%, transparent 100%);
+  filter: blur(1px);
+  opacity: .75;
+  transform: rotate(-1.5deg);
+}
+:root[data-theme="dark"] .pack-card-name,
+:root[data-theme="dark"] .sticker-cat-head h4[data-pack] {
+  -webkit-text-stroke-color: #070b14;
+  filter:
+    drop-shadow(3px 3px 0 var(--cat-accent, #f7c948))
+    drop-shadow(6px 7px 0 rgba(0, 0, 0, .62))
+    drop-shadow(0 14px 20px rgba(0, 0, 0, .42));
+}
+@media (max-width: 760px) {
+  .pack-card-name,
+  .sticker-cat-head h4[data-pack] {
+    font-size: clamp(1.9rem, 11vw, 3rem);
+    -webkit-text-stroke-width: 1px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .product-card,
+  .sticker-card,
+  .pack-card-name,
+  .sticker-cat-head h4[data-pack] {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Single-sticker volume pricing note + basket breakdown */
+.sticker-price-note {
+  margin: -6px 0 20px;
+  padding: 12px 16px;
+  border: 1px solid rgba(255, 255, 255, .78);
+  border-radius: 16px;
+  background:
+    radial-gradient(120% 120% at 0% 0%, rgba(255, 255, 255, .64), transparent 62%),
+    rgba(255, 255, 255, .38);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .86), 0 8px 22px rgba(32, 50, 88, .05);
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.sticker-price-note strong { color: var(--ink); }
+:root[data-theme="dark"] .sticker-price-note {
+  border-color: rgba(255, 255, 255, .14);
+  background: rgba(255, 255, 255, .06);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .10);
+}
+:root[data-theme="dark"] .sticker-price-note strong { color: #fff; }
+.basket-line .basket-unit {
+  display: block;
+  margin: -3px 0 8px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+:root[data-theme="dark"] .basket-line .basket-unit { color: #9eaac0; }

@@ -572,36 +572,6 @@ export const STICKER_ENTRIES = [
     15
   ],
   [
-    "stk-pre-made-packs-anime",
-    "Anime",
-    15
-  ],
-  [
-    "stk-pre-made-packs-brands",
-    "bRands",
-    15
-  ],
-  [
-    "stk-pre-made-packs-cartoon",
-    "Cartoon",
-    15
-  ],
-  [
-    "stk-pre-made-packs-featured",
-    "featured",
-    15
-  ],
-  [
-    "stk-pre-made-packs-girly-pop",
-    "girly pop",
-    15
-  ],
-  [
-    "stk-pre-made-packs-superheros",
-    "superheros",
-    15
-  ],
-  [
     "stk-superheroes-bathman",
     "Bathman",
     15
@@ -753,6 +723,35 @@ export const STICKER_ENTRIES = [
   ]
 ];
 
+export const PRE_MADE_PACK_ENTRIES = [
+  ["stk-pre-made-packs-anime", "Anime Pack", 129],
+  ["stk-pre-made-packs-brands", "bRands Pack", 129],
+  ["stk-pre-made-packs-cartoon", "Cartoon Pack", 129],
+  ["stk-pre-made-packs-featured", "Featured Pack", 129],
+  ["stk-pre-made-packs-girly-pop", "Girly Pop Pack", 129],
+  ["stk-pre-made-packs-superheros", "Superheroes Pack", 129]
+];
+
+export const PRE_MADE_PACK_CATALOG = Object.fromEntries(
+  PRE_MADE_PACK_ENTRIES.map(([id, name, price]) => [id, { name, price, category: "sticker-pack" }])
+);
+
+export const STICKER_PRICE_TIERS = [
+  { min: 1, max: 4, price: 15 },
+  { min: 5, max: 6, price: 14 },
+  { min: 7, max: 8, price: 13 },
+  { min: 9, max: 10, price: 12 },
+  { min: 11, max: 12, price: 11 },
+  { min: 13, max: Infinity, price: 10 }
+];
+
+export function stickerUnitPrice(count) {
+  const qty = Number(count);
+  if (!Number.isFinite(qty) || qty <= 0) return 0;
+  const tier = STICKER_PRICE_TIERS.find((entry) => qty >= entry.min && qty <= entry.max);
+  return tier ? tier.price : STICKER_PRICE_TIERS[STICKER_PRICE_TIERS.length - 1].price;
+}
+
 export const STICKER_CATALOG = Object.fromEntries(
   STICKER_ENTRIES.map(([id, name, price]) => [id, { name: `${name} Sticker`, price, category: "sticker" }])
 );
@@ -767,23 +766,9 @@ export const FEATURED_PACK_CATALOG = Object.fromEntries(
   FEATURED_PACK_ENTRIES.map(([id, name, price]) => [id, { name, price, category: "sticker-pack" }])
 );
 
-export const CUSTOM_PACK_ID = "custom-pack";
-
-// Keep the prices and sizes in sync with CUSTOM_PACK_TIERS in script.js.
-export const CUSTOM_PACK_TIERS = {
-  5: 129,
-  10: 229,
-  15: 319,
-  20: 399
-};
-
-export const CUSTOM_PACK_CATALOG = {
-  [CUSTOM_PACK_ID]: { name: "Build Your Own Custom Sticker Pack", price: CUSTOM_PACK_TIERS[5], category: "sticker-pack" }
-};
-
 export const CATALOG = {
   ...KEYCHAIN_CATALOG,
   ...STICKER_CATALOG,
-  ...FEATURED_PACK_CATALOG,
-  ...CUSTOM_PACK_CATALOG
+  ...PRE_MADE_PACK_CATALOG,
+  ...FEATURED_PACK_CATALOG
 };

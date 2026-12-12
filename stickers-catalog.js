@@ -2334,15 +2334,20 @@
   },
   {
     "id": "stk-pre-made-packs-anime",
-    "title": "Anime",
-    "name": "Anime Sticker",
-    "price": 15,
+    "title": "Anime Pack",
+    "name": "Anime Pack",
+    "price": 129,
     "pack": "Pre-made Packs",
-    "description": "Die-cut waterproof matte vinyl sticker.",
-    "badge": "",
-    "category": "sticker",
+    "description": "Five hand-picked waterproof vinyl stickers, bundled by Hickey.",
+    "stickerIds": [],
+    "badge": "PACK",
+    "category": "sticker-pack",
     "image": "assets/stickers/pre-made-packs/anime/01-01-16k8bs-anime.webp",
     "specs": [
+      {
+        "label": "Contents",
+        "value": "5 die-cut stickers"
+      },
       {
         "label": "Material",
         "value": "Waterproof matte vinyl"
@@ -2355,15 +2360,20 @@
   },
   {
     "id": "stk-pre-made-packs-brands",
-    "title": "bRands",
-    "name": "bRands Sticker",
-    "price": 15,
+    "title": "bRands Pack",
+    "name": "bRands Pack",
+    "price": 129,
     "pack": "Pre-made Packs",
-    "description": "Die-cut waterproof matte vinyl sticker.",
-    "badge": "",
-    "category": "sticker",
+    "description": "Five hand-picked waterproof vinyl stickers, bundled by Hickey.",
+    "stickerIds": [],
+    "badge": "PACK",
+    "category": "sticker-pack",
     "image": "assets/stickers/pre-made-packs/brands/01-01-1jwuwm-brands.webp",
     "specs": [
+      {
+        "label": "Contents",
+        "value": "5 die-cut stickers"
+      },
       {
         "label": "Material",
         "value": "Waterproof matte vinyl"
@@ -2376,15 +2386,20 @@
   },
   {
     "id": "stk-pre-made-packs-cartoon",
-    "title": "Cartoon",
-    "name": "Cartoon Sticker",
-    "price": 15,
+    "title": "Cartoon Pack",
+    "name": "Cartoon Pack",
+    "price": 129,
     "pack": "Pre-made Packs",
-    "description": "Die-cut waterproof matte vinyl sticker.",
-    "badge": "",
-    "category": "sticker",
+    "description": "Five hand-picked waterproof vinyl stickers, bundled by Hickey.",
+    "stickerIds": [],
+    "badge": "PACK",
+    "category": "sticker-pack",
     "image": "assets/stickers/pre-made-packs/cartoon/01-01-1xpres-cartoon.webp",
     "specs": [
+      {
+        "label": "Contents",
+        "value": "5 die-cut stickers"
+      },
       {
         "label": "Material",
         "value": "Waterproof matte vinyl"
@@ -2397,15 +2412,20 @@
   },
   {
     "id": "stk-pre-made-packs-featured",
-    "title": "featured",
-    "name": "featured Sticker",
-    "price": 15,
+    "title": "Featured Pack",
+    "name": "Featured Pack",
+    "price": 129,
     "pack": "Pre-made Packs",
-    "description": "Die-cut waterproof matte vinyl sticker.",
-    "badge": "",
-    "category": "sticker",
+    "description": "Five hand-picked waterproof vinyl stickers, bundled by Hickey.",
+    "stickerIds": [],
+    "badge": "PACK",
+    "category": "sticker-pack",
     "image": "assets/stickers/pre-made-packs/featured/01-01-1ll-in-featured.webp",
     "specs": [
+      {
+        "label": "Contents",
+        "value": "5 die-cut stickers"
+      },
       {
         "label": "Material",
         "value": "Waterproof matte vinyl"
@@ -2418,15 +2438,20 @@
   },
   {
     "id": "stk-pre-made-packs-girly-pop",
-    "title": "girly pop",
-    "name": "girly pop Sticker",
-    "price": 15,
+    "title": "Girly Pop Pack",
+    "name": "Girly Pop Pack",
+    "price": 129,
     "pack": "Pre-made Packs",
-    "description": "Die-cut waterproof matte vinyl sticker.",
-    "badge": "",
-    "category": "sticker",
+    "description": "Five hand-picked waterproof vinyl stickers, bundled by Hickey.",
+    "stickerIds": [],
+    "badge": "PACK",
+    "category": "sticker-pack",
     "image": "assets/stickers/pre-made-packs/girly-pop/01-01-1yna5c-girly-pop.webp",
     "specs": [
+      {
+        "label": "Contents",
+        "value": "5 die-cut stickers"
+      },
       {
         "label": "Material",
         "value": "Waterproof matte vinyl"
@@ -2439,15 +2464,20 @@
   },
   {
     "id": "stk-pre-made-packs-superheros",
-    "title": "superheros",
-    "name": "superheros Sticker",
-    "price": 15,
+    "title": "Superheroes Pack",
+    "name": "Superheroes Pack",
+    "price": 129,
     "pack": "Pre-made Packs",
-    "description": "Die-cut waterproof matte vinyl sticker.",
-    "badge": "",
-    "category": "sticker",
+    "description": "Five hand-picked waterproof vinyl stickers, bundled by Hickey.",
+    "stickerIds": [],
+    "badge": "PACK",
+    "category": "sticker-pack",
     "image": "assets/stickers/pre-made-packs/superheros/01-01-1leycg-superheros.webp",
     "specs": [
+      {
+        "label": "Contents",
+        "value": "5 die-cut stickers"
+      },
       {
         "label": "Material",
         "value": "Waterproof matte vinyl"
@@ -3092,34 +3122,9 @@
 
   const FEATURED_PACKS = [];
 
-  const CUSTOM_PACK = {
-  "id": "custom-pack",
-  "title": "Build Your Own",
-  "name": "Build Your Own Custom Sticker Pack",
-  "price": 129,
-  "pack": "Your Mix",
-  "description": "Pick 5, 10, 15, or 20 different designs from the sticker drops and we'll bundle them into one custom pack.",
-  "stickerIds": [],
-  "badge": "CUSTOM",
-  "category": "sticker-pack",
-  "image": "assets/stickers/anime/brother/01-01-1nsnyu-2.webp",
-  "specs": [
-    {
-      "label": "Contents",
-      "value": "5–20 different die-cut stickers"
-    },
-    {
-      "label": "Material",
-      "value": "Waterproof matte vinyl"
-    }
-  ]
-};
-
   window.HickeyStickers = {
     items: STICKERS,
     packs: ["All", "Anime", "Brands", "Cartoons", "Characters", "Featured", "Girlie Pop", "Music", "Pre-made Packs", "Superheroes", "TV Shows/Movies"],
-    featuredPacks: FEATURED_PACKS,
-    customPack: CUSTOM_PACK,
-    customPackSize: 5
+    featuredPacks: FEATURED_PACKS
   };
 })();

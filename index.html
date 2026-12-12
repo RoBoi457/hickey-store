@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Rubik+Spray+Paint&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=1797051434">
+    <link rel="stylesheet" href="styles.css?v=1797052977">
     <script>
       try {
         if (localStorage.getItem("hickey-theme") === "dark") {
@@ -21,10 +21,10 @@
 
     <script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
     <script src="https://accounts.google.com/gsi/client" async defer></script>
-    <script src="stickers-catalog.js?v=1797051434" defer></script>
+    <script src="stickers-catalog.js?v=1797052977" defer></script>
     <script src="product-gallery.js?v=1797009791" defer></script>
     <script src="auth-client.js?v=1796090000" defer></script>
-    <script src="script.js?v=1797051434" defer></script>
+    <script src="script.js?v=1797052977" defer></script>
   </head>
   <body>
     <div class="page-glow" aria-hidden="true"></div>
@@ -182,44 +182,7 @@
             <div class="sticker-pack-filters" id="sticker-pack-filters" role="tablist" aria-label="Filter stickers by category"></div>
           </div>
 
-          <div class="pack-slot-hint" id="pack-slot-hint" hidden>
-            <span id="pack-slot-hint-text"></span>
-            <button type="button" id="pack-slot-hint-cancel">Cancel</button>
-          </div>
-
-          <div class="custom-pack-showcase" id="custom-pack-showcase" hidden>
-            <section class="featured-pack-section" aria-labelledby="featured-pack-title">
-              <header class="featured-pack-head">
-                <div>
-                  <span class="collection-kicker">MADE BY HICKEY</span>
-                  <h4 id="featured-pack-title">Five stickers, sorted by vibe.</h4>
-                  <p>Ready-to-go packs, each with five different designs picked by us.</p>
-                </div>
-                <span class="featured-pack-count">5 packs · ₹129 each</span>
-              </header>
-              <div class="featured-pack-grid" id="featured-pack-grid"></div>
-            </section>
-
-            <section class="custom-pack-section" id="custom-pack-section" aria-labelledby="custom-pack-title">
-              <div class="custom-pack-head">
-                <div>
-                  <span class="collection-kicker" id="custom-pack-kicker">PICK YOUR FIVE</span>
-                  <h4 id="custom-pack-title">Build your own sticker pack.</h4>
-                  <p><span id="custom-pack-copy">Pick five different stickers, then add them here.</span> <button class="text-link" type="button" data-show-stickers>Browse all stickers →</button></p>
-                </div>
-                <span class="custom-pack-price" id="custom-pack-price">₹129 · 5 stickers</span>
-              </div>
-              <div class="custom-pack-size" id="custom-pack-tiers" role="radiogroup" aria-label="Choose your custom pack size"></div>
-              <div class="custom-pack-slots" id="custom-pack-slots" aria-label="Your selected custom pack designs"></div>
-              <div class="custom-pack-actions">
-                <span class="custom-pack-count" id="custom-pack-count" aria-live="polite">0 of 5 designs chosen</span>
-                <div class="custom-pack-buttons">
-                  <button class="button button-quiet" id="custom-pack-clear" type="button">Clear picks</button>
-                  <button class="button button-dark" id="custom-pack-add" type="button">Add custom pack to basket</button>
-                </div>
-              </div>
-            </section>
-          </div>
+          <p class="sticker-price-note"><strong>Single stickers:</strong> 1–4 at ₹15 each · 5–6 at ₹14 · 7–8 at ₹13 · 9–10 at ₹12 · 11–12 at ₹11 · 13+ at ₹10 each. Packs are priced separately.</p>
 
           <div class="sticker-showcase" id="sticker-showcase"></div>
         </div>
@@ -361,20 +324,9 @@
           <p class="preview-fineprint" id="preview-fineprint" hidden></p>
           <div class="preview-purchase"><strong id="preview-price"></strong><span>· UPI via Razorpay</span></div>
           <button class="button button-dark preview-add" id="preview-add" type="button">Add to basket <span aria-hidden="true">＋</span></button>
-          <button class="button button-glass preview-custom" id="preview-custom" type="button">Add to your custom sticker pack <span aria-hidden="true">✦</span></button>
           <div class="preview-quantity" id="preview-quantity" aria-label="Product quantity" hidden><button type="button" id="preview-minus" aria-label="Remove one">−</button><span id="preview-quantity-count" aria-live="polite">1</span><button type="button" id="preview-plus" aria-label="Add one">+</button></div>
           <p class="preview-note" id="preview-note">A small keepsake for your keys, bag, or favourite person.</p>
         </div>
-      </section>
-    </div>
-
-    <div class="slot-category-layer" id="slot-category-layer" aria-hidden="true">
-      <section class="slot-category-card" role="dialog" aria-modal="true" aria-labelledby="slot-category-title">
-        <button class="icon-button slot-category-close" id="close-slot-category" type="button" aria-label="Close category picker">×</button>
-        <span class="eyebrow">PICK A DESIGN SET</span>
-        <h2 id="slot-category-title">What kind of sticker?</h2>
-        <p id="slot-category-intro">Choose a category, then tap a sticker's + to fill this slot.</p>
-        <div class="slot-category-grid" id="slot-category-grid"></div>
       </section>
     </div>
 

@@ -1,5 +1,5 @@
 import { getAuthenticatedUser, sameOriginRequest } from "../_auth.js";
-import { CATALOG as catalog, STICKER_CATALOG, FEATURED_PACK_DESIGNS, CUSTOM_PACK_ID, CUSTOM_PACK_TIERS } from "../_catalog.js";
+import { CATALOG as catalog, FEATURED_PACK_DESIGNS, stickerUnitPrice } from "../_catalog.js";
 
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
@@ -44,24 +44,8 @@ export async function onRequestPost({ request, env }) {
     return json({ error: "Your basket is empty or has too many line items." }, 400);
   }
 
-  const customPackRequested = body.items.some((item) => item?.id === CUSTOM_PACK_ID && Number(item?.quantity) > 0);
-  let customPackSize = 0;
-  let customPackDesigns = [];
-  if (customPackRequested) {
-    customPackSize = Number(body.customPackSize);
-    if (!Number.isInteger(customPackSize) || !CUSTOM_PACK_TIERS[customPackSize]) {
-      return json({ error: "Choose a valid custom pack size: 5, 10, 15, or 20 stickers." }, 400);
-    }
-    const submitted = body.customPackDesigns;
-    const unique = Array.isArray(submitted) ? new Set(submitted) : new Set();
-    if (!Array.isArray(submitted) || submitted.length !== customPackSize || unique.size !== customPackSize ||
-        submitted.some((id) => typeof id !== "string" || !STICKER_CATALOG[id])) {
-      return json({ error: "A custom sticker pack with " + customPackSize + " designs needs exactly " + customPackSize + " unique stickers. Pick " + customPackSize + " different designs before checkout." }, 400);
-    }
-    customPackDesigns = submitted.slice();
-  }
-
-  const savedItems = [];
+  const lineItems = [];
+  let singleStickerCount = 0;
   let totalRupees = 0;
   for (const item of body.items) {
     const product = catalog[item?.id];
@@ -69,13 +53,31 @@ export async function onRequestPost({ request, env }) {
     if (!product || !Number.isInteger(quantity) || quantity < 1 || quantity > 99) {
       return json({ error: "One of the items in your basket is invalid." }, 400);
     }
-    const unitPrice = item.id === CUSTOM_PACK_ID ? CUSTOM_PACK_TIERS[customPackSize] : product.price;
-    totalRupees += unitPrice * quantity;
-    const savedItem = { id: item.id, name: product.name, quantity, unitPrice };
-    if (item.id === CUSTOM_PACK_ID) savedItem.designs = customPackDesigns;
-    else if (FEATURED_PACK_DESIGNS[item.id]) savedItem.designs = FEATURED_PACK_DESIGNS[item.id];
-    savedItems.push(savedItem);
+    if (product.category === "sticker") {
+      singleStickerCount += quantity;
+    } else {
+      totalRupees += product.price * quantity;
+    }
+    lineItems.push({
+      id: item.id,
+      product,
+      quantity,
+      designs: FEATURED_PACK_DESIGNS[item.id]
+    });
   }
+
+  // Single stickers share one volume rate based on how many singles are in
+  // the basket. Packs and keychains always use their own listed price and are
+  // never folded into the single-sticker count.
+  const singleStickerRate = stickerUnitPrice(singleStickerCount);
+  const savedItems = lineItems.map(({ id, product, quantity, designs }) => {
+    const isSingle = product.category === "sticker";
+    const unitPrice = isSingle ? singleStickerRate : product.price;
+    if (isSingle) totalRupees += unitPrice * quantity;
+    const savedItem = { id, name: product.name, quantity, unitPrice };
+    if (designs) savedItem.designs = designs;
+    return savedItem;
+  });
 
   const amount = totalRupees * 100;
   if (!Number.isSafeInteger(amount) || amount < 100) {

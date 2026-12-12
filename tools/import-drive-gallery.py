@@ -61,11 +61,8 @@ def normalize(text: str) -> str:
 
 def load_catalog() -> tuple[set[str], dict[str, str]]:
     """Return product IDs plus normalized display-name aliases."""
-    ids: set[str] = {"custom-pack"}
-    aliases: dict[str, str] = {
-        "custom-pack": "custom-pack",
-        "build-your-own-custom-sticker-pack": "custom-pack",
-    }
+    ids: set[str] = set()
+    aliases: dict[str, str] = {}
     catalog = REPO / "functions" / "_catalog.js"
     if catalog.exists():
         text = catalog.read_text(encoding="utf-8")
