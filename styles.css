@@ -2867,7 +2867,7 @@ html.motion-ready .sticker-category-group.st-category-visible .sticker-card {
   justify-content: center;
   overflow: hidden;
   /* Keep artwork clear of the prev/next arrows on wide sticker graphics. */
-  padding: 0 38px;
+  padding: 0 44px;
 }
 .card-carousel-slide img {
   display: block;
@@ -2946,7 +2946,7 @@ html.motion-ready .sticker-category-group.st-category-visible .sticker-card {
   background: rgba(18,26,43,.94);
 }
 @media (hover: none), (max-width: 760px) {
-  .card-carousel-slide { padding: 0 32px; }
+  .card-carousel-slide { padding: 0 37px; }
   .card-carousel-arrow {
     width: 26px;
     height: 26px;
@@ -3629,7 +3629,9 @@ html.motion-ready .sticker-category-group.st-category-visible .sticker-card {
     linear-gradient(132deg, rgba(255, 255, 255, .30) 0%, rgba(255, 255, 255, .06) 15%, transparent 34%),
     linear-gradient(318deg, rgba(140, 220, 255, .12) 0%, transparent 24%);
   box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, .52),
+    inset 0 0 0 1px rgba(255, 255, 255, .55),
+    inset 0 0 0 5px rgba(255, 255, 255, .14),
+    inset 0 0 0 6px rgba(255, 255, 255, .38),
     inset 0 1px 0 rgba(255, 255, 255, .92);
   opacity: .9;
 }
@@ -3640,8 +3642,17 @@ html.motion-ready .sticker-category-group.st-category-visible .sticker-card {
     linear-gradient(318deg, rgba(140, 220, 255, .10) 0%, transparent 24%);
   box-shadow:
     inset 0 0 0 1px rgba(255, 255, 255, .18),
+    inset 0 0 0 5px rgba(255, 255, 255, .05),
+    inset 0 0 0 6px rgba(255, 255, 255, .13),
     inset 0 1px 0 rgba(255, 255, 255, .28);
   opacity: .8;
+}
+@media (hover: hover) {
+  .product-card:hover,
+  .sticker-card:hover {
+    -webkit-backdrop-filter: blur(18px) saturate(185%) !important;
+    backdrop-filter: blur(18px) saturate(185%) !important;
+  }
 }
 .product-card:hover,
 .sticker-card:hover {
@@ -3693,10 +3704,10 @@ html.motion-ready .sticker-category-group.st-category-visible .sticker-card {
   text-transform: uppercase;
   overflow-wrap: break-word;
   color: transparent;
-  background-image: linear-gradient(100deg, #0ec9c0 0%, #22d3ee 20%, #ff4d8d 47%, #ff8a3d 70%, #ffd23f 100%);
+  background-image: linear-gradient(96deg, #ffd23f 0%, #ff9a3d 17%, #ff4d8d 44%, #c05cff 72%, #6ee7ff 100%);
   -webkit-background-clip: text;
   background-clip: text;
-  -webkit-text-stroke: 1.5px #101828;
+  -webkit-text-stroke: .06em #101828;
   text-shadow: none;
   filter:
     drop-shadow(1.5px 0 0 #fffdf3)
@@ -3707,8 +3718,8 @@ html.motion-ready .sticker-category-group.st-category-visible .sticker-card {
     drop-shadow(-1.5px -1.5px 0 #fffdf3)
     drop-shadow(1.5px -1.5px 0 #fffdf3)
     drop-shadow(-1.5px 1.5px 0 #fffdf3)
-    drop-shadow(0 5px 0 var(--cat-accent, #f7c948))
-    drop-shadow(0 9px 14px rgba(16, 24, 40, .16));
+    drop-shadow(0 4px 0 rgba(16, 24, 40, .22))
+    drop-shadow(0 9px 14px rgba(16, 24, 40, .18));
   transform: none;
 }
 .sticker-cat-head h4[data-pack] {
@@ -3727,7 +3738,7 @@ html.motion-ready .sticker-category-group.st-category-visible .sticker-card {
 :root[data-theme="dark"] .sticker-cat-head h4[data-pack],
 :root[data-theme="dark"] .sticker-showcase.is-pack-cards .pack-card-name {
   color: transparent;
-  background-image: linear-gradient(100deg, #22d3ee 0%, #6ee7f9 18%, #ff6ba3 48%, #ffa25c 72%, #ffe066 100%);
+  background-image: linear-gradient(96deg, #ffe066 0%, #ffab52 19%, #ff6ba3 46%, #c98bff 72%, #7ceaff 100%);
   -webkit-text-stroke-color: #05070c;
   text-shadow: none;
   filter:
@@ -3739,12 +3750,12 @@ html.motion-ready .sticker-category-group.st-category-visible .sticker-card {
     drop-shadow(-1.5px -1.5px 0 rgba(255, 253, 243, .92))
     drop-shadow(1.5px -1.5px 0 rgba(255, 253, 243, .92))
     drop-shadow(-1.5px 1.5px 0 rgba(255, 253, 243, .92))
-    drop-shadow(0 5px 0 rgba(247, 201, 72, .85))
-    drop-shadow(0 10px 16px rgba(0, 0, 0, .34));
+    drop-shadow(0 4px 0 rgba(0, 0, 0, .38))
+    drop-shadow(0 10px 16px rgba(0, 0, 0, .42));
 }
 @media (max-width: 760px) {
-  .sticker-cat-head h4[data-pack] { font-size: clamp(1.3rem, 6.4vw, 1.8rem); -webkit-text-stroke-width: 1.2px; }
-  .pack-card-name { font-size: clamp(1.85rem, 9vw, 2.8rem); -webkit-text-stroke-width: 1.2px; }
+  .sticker-cat-head h4[data-pack] { font-size: clamp(1.3rem, 6.4vw, 1.8rem); }
+  .pack-card-name { font-size: clamp(1.85rem, 9vw, 2.8rem); }
 }
 @media (prefers-reduced-motion: reduce) {
   .product-card,
@@ -3763,7 +3774,9 @@ html.motion-ready .sticker-category-group.st-category-visible .sticker-card {
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 8px 20px;
+  gap: 8px 18px;
+  width: 100%;
+  max-width: 680px;
   margin: 0 auto 18px;
   padding: 12px 22px;
   overflow: hidden;
