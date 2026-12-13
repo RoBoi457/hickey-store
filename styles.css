@@ -3390,6 +3390,143 @@ html.motion-ready .sticker-category-group.st-category-visible .sticker-card {
   color: #121a2b;
 }
 
+/* --- Centred sticker category filter bar (flat panel, no glass) --- */
+#panel-stickers:not([hidden]) .stickers-toolbar {
+  display: flex;
+  justify-content: center;
+}
+#panel-stickers:not([hidden]) .sticker-pack-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  max-width: 100%;
+  margin-inline: auto;
+  padding: 8px;
+  border: 1px solid rgba(18, 26, 43, .09);
+  border-radius: 28px;
+  background: linear-gradient(180deg, #ffffff 0%, #eef2f9 100%);
+  box-shadow: 0 14px 34px rgba(18, 26, 43, .09);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+#panel-stickers:not([hidden]) .pack-pill {
+  min-height: 38px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  color: #33415c;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 650;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+#panel-stickers:not([hidden]) .pack-pill span {
+  min-width: 22px;
+  height: 20px;
+  padding: 0 6px;
+  border: 1px solid rgba(18, 26, 43, .07);
+  background: rgba(18, 26, 43, .07);
+  color: #5b6b84;
+  font-size: 11px;
+  font-weight: 800;
+}
+#panel-stickers:not([hidden]) .pack-pill:hover {
+  transform: translateY(-1px);
+  border-color: color-mix(in srgb, var(--pill-accent, #ed2442) 42%, transparent);
+  background: #ffffff;
+  color: #121a2b;
+  box-shadow: 0 7px 16px rgba(18, 26, 43, .12);
+}
+#panel-stickers:not([hidden]) .pack-pill:hover span {
+  background: color-mix(in srgb, var(--pill-accent, #ed2442) 16%, #ffffff);
+  color: #121a2b;
+}
+#panel-stickers:not([hidden]) .pack-pill:focus-visible {
+  outline: 2px solid var(--pill-accent, #ed2442);
+  outline-offset: 2px;
+}
+#panel-stickers:not([hidden]) .pack-pill.is-active {
+  border-color: color-mix(in srgb, var(--pill-accent, #ed2442) 55%, rgba(255,255,255,.6));
+  background: linear-gradient(180deg, var(--pill-accent, #ed2442) 0%, color-mix(in srgb, var(--pill-accent, #ed2442) 82%, #121a2b) 100%);
+  color: #ffffff;
+  box-shadow: 0 9px 20px -6px color-mix(in srgb, var(--pill-accent, #ed2442) 55%, transparent);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+#panel-stickers:not([hidden]) .pack-pill.is-active:hover {
+  transform: none;
+  box-shadow: 0 9px 20px -6px color-mix(in srgb, var(--pill-accent, #ed2442) 55%, transparent);
+}
+#panel-stickers:not([hidden]) .pack-pill.is-active span {
+  border-color: rgba(255,255,255,.3);
+  background: rgba(255,255,255,.22);
+  color: #ffffff;
+}
+#panel-stickers:not([hidden]) .pack-pill[data-pack="All"].is-active {
+  border-color: rgba(255,255,255,.35);
+  background: linear-gradient(180deg, #26324c 0%, #131b2e 100%);
+  color: #ffffff;
+  box-shadow: 0 9px 20px -6px rgba(15, 23, 42, .5);
+}
+#panel-stickers:not([hidden]) .pack-pill[data-pill-tone="dark"].is-active {
+  border-color: rgba(255,255,255,.7);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--pill-accent, #f7c948) 78%, #ffffff) 0%, var(--pill-accent, #f7c948) 100%);
+  color: #121a2b;
+}
+#panel-stickers:not([hidden]) .pack-pill[data-pill-tone="dark"].is-active span {
+  border-color: rgba(18,26,43,.12);
+  background: rgba(18,26,43,.14);
+  color: #121a2b;
+}
+:root[data-theme="dark"] #panel-stickers:not([hidden]) .sticker-pack-filters {
+  border-color: rgba(255,255,255,.13);
+  background: linear-gradient(180deg, #16213a 0%, #101828 100%);
+  box-shadow: 0 14px 34px rgba(0,0,0,.4);
+}
+:root[data-theme="dark"] #panel-stickers:not([hidden]) .pack-pill {
+  color: #c8d3e6;
+}
+:root[data-theme="dark"] #panel-stickers:not([hidden]) .pack-pill span {
+  border-color: rgba(255,255,255,.1);
+  background: rgba(255,255,255,.08);
+  color: #d6e0f0;
+}
+:root[data-theme="dark"] #panel-stickers:not([hidden]) .pack-pill:hover {
+  border-color: color-mix(in srgb, var(--pill-accent, #ed2442) 50%, transparent);
+  background: #1d273c;
+  color: #ffffff;
+}
+:root[data-theme="dark"] #panel-stickers:not([hidden]) .pack-pill:hover span {
+  background: color-mix(in srgb, var(--pill-accent, #ed2442) 22%, #1d273c);
+  color: #ffffff;
+}
+:root[data-theme="dark"] #panel-stickers:not([hidden]) .pack-pill.is-active {
+  border-color: color-mix(in srgb, var(--pill-accent, #ed2442) 60%, rgba(255,255,255,.4));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--pill-accent, #ed2442) 88%, #ffffff) 0%, var(--pill-accent, #ed2442) 100%);
+  color: #ffffff;
+}
+:root[data-theme="dark"] #panel-stickers:not([hidden]) .pack-pill.is-active span {
+  border-color: rgba(255,255,255,.3);
+  background: rgba(255,255,255,.22);
+  color: #ffffff;
+}
+:root[data-theme="dark"] #panel-stickers:not([hidden]) .pack-pill[data-pack="All"].is-active {
+  border-color: rgba(255,255,255,.75);
+  background: linear-gradient(180deg, #ffffff 0%, #e8eefb 100%);
+  color: #121a2b;
+}
+:root[data-theme="dark"] #panel-stickers:not([hidden]) .pack-pill[data-pack="All"].is-active span {
+  border-color: rgba(18,26,43,.12);
+  background: rgba(18,26,43,.12);
+  color: #121a2b;
+}
+@media (max-width: 760px) {
+  #panel-stickers:not([hidden]) .sticker-pack-filters { justify-content: flex-start; }
+}
+
 /* --- Curved liquid-glass bottom edges on sticker & pack cards --- */
 .sticker-card,
 .featured-pack-card {
