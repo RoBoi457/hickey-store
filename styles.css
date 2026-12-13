@@ -3904,10 +3904,9 @@ html.motion-ready .sticker-category-group.st-category-visible .sticker-card {
 .sticker-category-group:has(> .sticker-banner-head) { border-bottom: 0; }
 .pack-banner-img {
   display: block;
-  width: 88%;
+  width: 100%;
   height: auto;
-  margin-inline: auto;
-  aspect-ratio: 1291 / 410;
+  aspect-ratio: 1291 / 350;
   filter: drop-shadow(0 10px 18px rgba(18, 26, 43, .14));
 }
 .sticker-showcase .pack-card-hit:hover,
