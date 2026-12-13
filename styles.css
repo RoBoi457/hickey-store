@@ -3907,7 +3907,7 @@ html.motion-ready .sticker-category-group.st-category-visible .sticker-card {
   width: 100%;
   height: auto;
   aspect-ratio: 1291 / 410;
-  filter: drop-shadow(0 22px 28px rgba(18, 26, 43, .2));
+  filter: drop-shadow(0 10px 18px rgba(18, 26, 43, .14));
 }
 .sticker-showcase .pack-card-hit:hover,
 .sticker-showcase .pack-card-hit:focus-visible {
@@ -3929,7 +3929,7 @@ html.motion-ready .sticker-category-group.st-category-visible .sticker-card {
   box-shadow: none;
 }
 @media (max-width: 760px) {
-  .pack-banner-img { filter: drop-shadow(0 12px 16px rgba(18, 26, 43, .18)); }
+  .pack-banner-img { filter: drop-shadow(0 8px 14px rgba(18, 26, 43, .12)); }
 }
 @media (prefers-reduced-motion: reduce) {
   .sticker-showcase .pack-card-hit { transition: none !important; }
