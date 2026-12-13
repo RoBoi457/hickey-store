@@ -1142,55 +1142,21 @@ const PACK_PAPERS = {
   "Music": "#fff3da", "Superheroes": "#ffecec", "TV Shows/Movies": "#efecff", "Pre-made Packs": "#eaf1fe"
 };
 
-// Sticker-drop banners, rebuilt from the reference art: fixed numbering,
-// solid accent gradient, graffiti title gradient and the four fan stickers
-// shown on each reference banner.
-const PACK_BANNER_NUMBERS = {
-  "Featured": "01", "Anime": "02", "Brands": "03", "Cartoons": "04",
-  "Characters": "05", "Superheroes": "06", "TV Shows/Movies": "07",
-  "Music": "08", "Girlie Pop": "09", "Pre-made Packs": "10"
+// Sticker-drop banner artwork: the reference banners themselves, cropped
+// from the supplied art and normalised to the Cartoons banner size
+// (1291x410) so every drop banner displays at exactly the same size.
+const PACK_BANNER_IMAGES = {
+  "Featured": "assets/banners/featured.webp",
+  "Anime": "assets/banners/anime.webp",
+  "Brands": "assets/banners/brands.webp",
+  "Cartoons": "assets/banners/cartoons.webp",
+  "Characters": "assets/banners/characters.webp",
+  "Superheroes": "assets/banners/superheroes.webp",
+  "TV Shows/Movies": "assets/banners/tv-shows-movies.webp",
+  "Music": "assets/banners/music.webp",
+  "Girlie Pop": "assets/banners/girlie-pop.webp",
+  "Pre-made Packs": "assets/banners/pre-made-packs.webp"
 };
-const PACK_BANNER_GRADIENTS = {
-  "Featured": "linear-gradient(128deg,#25cf95 0%,#11b981 48%,#079668 100%)",
-  "Anime": "linear-gradient(128deg,#3db9f2 0%,#159cd9 55%,#0d8ac4 100%)",
-  "Brands": "linear-gradient(128deg,#ffd95e 0%,#f5c231 52%,#eaa90f 100%)",
-  "Cartoons": "linear-gradient(128deg,#ff8a68 0%,#f96d4a 55%,#ef5a34 100%)",
-  "Characters": "linear-gradient(128deg,#b06ef7 0%,#9b3ef5 52%,#8a2bd9 100%)",
-  "Superheroes": "linear-gradient(128deg,#f6536b 0%,#ec2f47 55%,#d81e35 100%)",
-  "TV Shows/Movies": "linear-gradient(128deg,#8b7bff 0%,#735cf5 52%,#6238e8 100%)",
-  "Music": "linear-gradient(128deg,#ffbe3d 0%,#f9a11b 55%,#ed9a08 100%)",
-  "Girlie Pop": "linear-gradient(128deg,#ff7aa8 0%,#fb4d8d 55%,#f23272 100%)",
-  "Pre-made Packs": "linear-gradient(128deg,#5b93f7 0%,#316ff0 55%,#2059dc 100%)"
-};
-const PACK_TITLE_GRADIENTS = {
-  "Featured": "linear-gradient(180deg,#eafff5 0%,#7fe3b8 45%,#0f9d6c 100%)",
-  "Anime": "linear-gradient(180deg,#ffffff 0%,#9fe3ff 40%,#27b6f0 100%)",
-  "Brands": "linear-gradient(180deg,#fff8e6 0%,#ffe9a8 45%,#ffab2e 100%)",
-  "Cartoons": "linear-gradient(92deg,#12a8e0 0%,#ffd23f 38%,#12a8e0 72%,#ffd23f 100%)",
-  "Characters": "linear-gradient(180deg,#ffffff 0%,#e3d7ff 50%,#9a7bd8 100%)",
-  "Superheroes": "linear-gradient(92deg,#3aa0ff 0%,#ffd23f 35%,#b06ef7 65%,#3aa0ff 100%)",
-  "TV Shows/Movies": "linear-gradient(92deg,#ff7ad9 0%,#b06ef7 45%,#5cc8ff 100%)",
-  "Music": "linear-gradient(92deg,#35d0ba 0%,#a06ef7 38%,#fb5da7 68%,#35d0ba 100%)",
-  "Girlie Pop": "linear-gradient(180deg,#fff0f6 0%,#ffb3d1 50%,#ff5d8f 100%)",
-  "Pre-made Packs": "linear-gradient(92deg,#ff9ecb 0%,#7fe3c3 36%,#ffe066 68%,#7cc7ff 100%)"
-};
-const PACK_BANNER_PREVIEWS = {
-  "Featured": ["11:11", "Alexander", "No Internet", "Skulltimate"],
-  "Anime": ["saitama-OK", "Go Die", "Naruto", "Daaaaamn"],
-  "Brands": ["Bad Bull", "HotMilfs", "Just Putitin", "I'm Fuckin It"],
-  "Cartoons": ["Real Rick", "Sleeping Bear", "Misaengry", "Acha ****?"],
-  "Characters": ["Godfather", "American Psycho", "The Joker", "Ross"],
-  "Superheroes": ["Iron Man", "Thanos", "You Him or Me", "Spidey"],
-  "TV Shows/Movies": ["The Hound", "Sissyphus", "Win or Die", "My Eyes"],
-  "Music": ["Weeknd", "Husn", "Radiohead", "Eminem"],
-  "Girlie Pop": ["Kaleshi Aurat", "Main Character", "Cute but Psycho", "Too pretty"],
-  "Pre-made Packs": ["Featured Pack", "Superheroes Pack", "Girly Pop Pack", "Cartoon Pack"]
-};
-function bannerTitleMarkup(pack) {
-  if (pack === "TV Shows/Movies") return "TV<br>Shows/Movies";
-  if (pack === "Pre-made Packs") return "Pre-made<br>Packs";
-  return escapeHtml(pack);
-}
 
 let activeCollection = "keychains";
 let activeStickerPack = "All";
@@ -1399,43 +1365,15 @@ function renderStickers(options = {}) {
   showcase.innerHTML = packsToShow.map((pack, groupIndex) => {
     const items = shuffledByPack.get(pack) || [];
     const meta = { subtitle: "Die-cut waterproof vinyl drops.", accent: getPackAccent(pack), paper: PACK_PAPERS[pack] || "#fffdf3" };
-    const num = PACK_BANNER_NUMBERS[pack] || String(groupIndex + 1).padStart(2, "0");
-    const catalogItems = (window.HickeyStickers?.items || []).filter((item) => item.pack === pack);
-    const previews = (PACK_BANNER_PREVIEWS[pack] || []).map((title) =>
-      catalogItems.find((item) => String(item.title || "").toLowerCase() === title.toLowerCase())
-    ).filter(Boolean);
-    catalogItems.forEach((item) => { if (previews.length < 4 && !previews.includes(item)) previews.push(item); });
-    const bannerStyle = "--banner-grad:" + (PACK_BANNER_GRADIENTS[pack] || meta.accent) + ";--title-grad:" + (PACK_TITLE_GRADIENTS[pack] || meta.accent) + ";";
-    const previewFan = previews.map((item, i) => {
-      const rot = [-11, -4, 5, 12][i] || 0;
-      const y = [10, -4, -2, 12][i] || 0;
-      const label = escapeHtml((item.name || item.title || "").replace(/\s+Sticker$/i, ""));
-      return '<span class="pack-preview-sticker" style="--pv-i:' + i + ';--pv-rot:' + rot + 'deg;--pv-y:' + y + 'px">' +
-        '<span class="pack-preview-paper">' +
-          '<img src="' + escapeHtml(item.image || "") + '" alt="" loading="lazy" draggable="false">' +
-          '<span class="pack-preview-meta" aria-hidden="true"><span class="pack-preview-idx">' + String(i + 1).padStart(2, "0") + '</span><span class="pack-preview-name">' + label + '</span></span>' +
-        '</span>' +
-      '</span>';
-    }).join("");
+    const bannerImage = PACK_BANNER_IMAGES[pack] || "";
+    const bannerMarkup = bannerImage
+      ? '<img class="pack-banner-img" src="' + bannerImage + '" alt="" width="1291" height="410" draggable="false">'
+      : '<span class="pack-card-name" data-pack="' + escapeHtml(pack) + '">' + escapeHtml(pack) + '</span>';
 
     if (showAsCards) {
-      const isTwoLine = pack === "TV Shows/Movies" || pack === "Pre-made Packs";
-      return '<section class="sticker-category-group sticker-pack-card" style="--cat-accent:' + meta.accent + ';--cat-paper:' + meta.paper + ';' + bannerStyle + '" data-category-group="' + pack + '">' +
-        '<button class="pack-card-hit" type="button" data-expand-pack="' + escapeHtml(pack) + '" aria-expanded="false" aria-controls="pack-grid-' + groupIndex + '">' +
-          '<span class="pack-card-top">' +
-            '<span class="pack-card-kicker"><span class="pack-card-num">' + num + '</span><span class="pack-card-label">STICKER DROP</span></span>' +
-            '<span class="pack-card-count">' + items.length + ' DESIGNS</span>' +
-          '</span>' +
-          '<span class="pack-card-body">' +
-            '<span class="pack-card-copy">' +
-              '<span class="banner-sparkle banner-sparkle-a" aria-hidden="true">&#10022;</span>' +
-              '<span class="banner-sparkle banner-sparkle-b" aria-hidden="true">&#10022;</span>' +
-              '<span class="pack-card-name' + (isTwoLine ? ' is-two-line' : ((pack === "Superheroes" || pack === "Characters") ? ' is-long' : '')) + '" data-pack="' + escapeHtml(pack) + '">' + bannerTitleMarkup(pack) + '</span>' +
-            '</span>' +
-            '<span class="pack-card-preview" aria-hidden="true">' +
-              '<span class="pack-card-preview-stage">' + previewFan + '</span>' +
-            '</span>' +
-          '</span>' +
+      return '<section class="sticker-category-group sticker-pack-card" style="--cat-accent:' + meta.accent + ';--cat-paper:' + meta.paper + '" data-category-group="' + pack + '">' +
+        '<button class="pack-card-hit" type="button" data-expand-pack="' + escapeHtml(pack) + '" aria-expanded="false" aria-controls="pack-grid-' + groupIndex + '" aria-label="' + escapeHtml(pack) + ' sticker drop banner, ' + items.length + ' designs. Show stickers.">' +
+          bannerMarkup +
         '</button>' +
         '<div class="pack-card-reveal" id="pack-grid-' + groupIndex + '">' +
           '<div class="pack-card-reveal-inner">' +
@@ -1445,23 +1383,10 @@ function renderStickers(options = {}) {
       '</section>';
     }
 
-    const isTwoLine = pack === "TV Shows/Movies" || pack === "Pre-made Packs";
-    return '<section class="sticker-category-group" style="--cat-accent:' + meta.accent + ';' + bannerStyle + '" data-category-group="' + pack + '">' +
+    return '<section class="sticker-category-group" style="--cat-accent:' + meta.accent + '" data-category-group="' + pack + '">' +
       '<header class="sticker-cat-head sticker-banner-head">' +
-        '<span class="pack-card-top">' +
-          '<span class="pack-card-kicker"><span class="pack-card-num">' + num + '</span><span class="pack-card-label">STICKER DROP</span></span>' +
-          '<span class="pack-card-count">' + items.length + ' DESIGNS</span>' +
-        '</span>' +
-        '<span class="pack-card-body">' +
-          '<span class="pack-card-copy">' +
-            '<span class="banner-sparkle banner-sparkle-a" aria-hidden="true">&#10022;</span>' +
-            '<span class="banner-sparkle banner-sparkle-b" aria-hidden="true">&#10022;</span>' +
-            '<h4 class="pack-card-name' + (isTwoLine ? ' is-two-line' : ((pack === "Superheroes" || pack === "Characters") ? ' is-long' : '')) + '" data-pack="' + escapeHtml(pack) + '">' + bannerTitleMarkup(pack) + '</h4>' +
-          '</span>' +
-          '<span class="pack-card-preview" aria-hidden="true">' +
-            '<span class="pack-card-preview-stage">' + previewFan + '</span>' +
-          '</span>' +
-        '</span>' +
+        '<h4 class="sr-only">' + escapeHtml(pack) + ' sticker drop, ' + items.length + ' designs</h4>' +
+        bannerMarkup +
       '</header>' +
       '<div class="sticker-grid">' + items.map((item, idx) => renderStickerCardMarkup(item, idx)).join("") + '</div>' +
     '</section>';
