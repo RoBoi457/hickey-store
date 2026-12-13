@@ -656,7 +656,7 @@ function openProductPreview(card) {
   previewReturnFocus = card;
   const isSticker = product.category === "sticker";
   const isPack = product.category === "sticker-pack";
-  const packDesignCount = Array.isArray(product.stickerIds) && product.stickerIds.length ? product.stickerIds.length : 5;
+  const packDesignCount = Number(product.designCount) || (Array.isArray(product.stickerIds) && product.stickerIds.length ? product.stickerIds.length : 5);
   const image = card.querySelector(".product-photo img");
   renderPreviewGallery(product, image?.alt || product.name);
   const cardSlideIndex = Number(card.querySelector("[data-card-carousel]")?.dataset.slideIndex || 0);
@@ -1250,11 +1250,12 @@ function renderStickerCardMarkup(item, index) {
   const badgeHtml = item.badge ? '<span class="badge sticker-badge">' + item.badge + '</span>' : "";
   const staggerIndex = Math.min(index, 14);
   const isPack = item.category === "sticker-pack";
+  const packCount = Number(item.designCount) || (Array.isArray(item.stickerIds) && item.stickerIds.length ? item.stickerIds.length : 5);
   return '<article class="product-card sticker-card' + (isPack ? " sticker-pack-product" : "") + '" style="--card-i:' + staggerIndex + '" data-product-id="' + item.id + '" tabindex="0" role="button" aria-haspopup="dialog" aria-label="View ' + item.title + ' details">' +
     '<div class="product-photo sticker-stage">' + badgeHtml +
     '' + renderCardMediaMarkup(item, item.title + (isPack ? " sticker pack" : " die-cut vinyl sticker")) + '' +
     '<button class="add-button sticker-add-trigger" data-sticker-add-trigger="' + item.id + '" aria-label="Add ' + item.name + ' to your basket">+</button></div>' +
-    '<div class="product-info sticker-info"><span class="sticker-pack-tag">' + item.pack + '</span><h3>' + item.title + '</h3><div class="product-price"><strong>' + rupees.format(item.price) + '</strong>' + (isPack ? '<span>· 5 stickers</span>' : '') + '</div></div>' +
+    '<div class="product-info sticker-info"><span class="sticker-pack-tag">' + item.pack + '</span><h3>' + item.title + '</h3><div class="product-price"><strong>' + rupees.format(item.price) + '</strong>' + (isPack ? '<span>· ' + packCount + ' stickers</span>' : '') + '</div></div>' +
     '</article>';
 }
 

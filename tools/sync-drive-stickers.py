@@ -71,6 +71,16 @@ MAX_EDGE_PX = 1600
 WEBP_QUALITY = 84
 USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
 
+# Pre-made packs are priced by how many stickers they contain.
+PRE_MADE_PACK_COUNTS = {
+    "anime pack": (6, 69),
+    "brands pack": (9, 99),
+    "cartoon pack": (6, 69),
+    "featured pack": (6, 69),
+    "girly pop pack": (6, 69),
+    "superheroes pack": (6, 69),
+}
+
 
 def slugify(text: str) -> str:
     slug = re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
@@ -507,20 +517,24 @@ def build_catalogs(root_dir: Path, sticker_price: int, pack_price: int) -> None:
                     }
                 )
             elif is_pre_made_folder:
+                pack_title = title if title.lower().endswith("pack") else f"{title} Pack"
+                pack_count, count_price = PRE_MADE_PACK_COUNTS.get(pack_title.lower(), (5, price))
+                count_word = {6: "Six", 9: "Nine"}.get(pack_count, str(pack_count))
                 sticker_items.append(
                     {
                         "id": item_id,
-                        "title": title if title.lower().endswith("pack") else f"{title} Pack",
-                        "name": title if title.lower().endswith("pack") else f"{title} Pack",
-                        "price": price,
+                        "title": pack_title,
+                        "name": pack_title,
+                        "price": count_price,
                         "pack": cat_name,
-                        "description": "Five hand-picked waterproof vinyl stickers, bundled by Hickey.",
+                        "description": f"{count_word} hand-picked waterproof vinyl stickers, bundled by Hickey.",
                         "stickerIds": [],
+                        "designCount": pack_count,
                         "badge": "PACK",
                         "category": "sticker-pack",
                         "image": primary_image,
                         "specs": [
-                            {"label": "Contents", "value": "5 die-cut stickers"},
+                            {"label": "Contents", "value": f"{pack_count} die-cut stickers"},
                             {"label": "Material", "value": "Waterproof matte vinyl"},
                             {"label": "Category", "value": cat_name},
                         ],

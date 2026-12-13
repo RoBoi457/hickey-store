@@ -724,12 +724,12 @@ export const STICKER_ENTRIES = [
 ];
 
 export const PRE_MADE_PACK_ENTRIES = [
-  ["stk-pre-made-packs-anime", "Anime Pack", 129],
-  ["stk-pre-made-packs-brands", "bRands Pack", 129],
-  ["stk-pre-made-packs-cartoon", "Cartoon Pack", 129],
-  ["stk-pre-made-packs-featured", "Featured Pack", 129],
-  ["stk-pre-made-packs-girly-pop", "Girly Pop Pack", 129],
-  ["stk-pre-made-packs-superheros", "Superheroes Pack", 129]
+  ["stk-pre-made-packs-anime", "Anime Pack", 69],
+  ["stk-pre-made-packs-brands", "bRands Pack", 99],
+  ["stk-pre-made-packs-cartoon", "Cartoon Pack", 69],
+  ["stk-pre-made-packs-featured", "Featured Pack", 69],
+  ["stk-pre-made-packs-girly-pop", "Girly Pop Pack", 69],
+  ["stk-pre-made-packs-superheros", "Superheroes Pack", 69]
 ];
 
 export const PRE_MADE_PACK_CATALOG = Object.fromEntries(

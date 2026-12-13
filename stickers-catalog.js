@@ -2336,17 +2336,18 @@
     "id": "stk-pre-made-packs-anime",
     "title": "Anime Pack",
     "name": "Anime Pack",
-    "price": 129,
+    "price": 69,
     "pack": "Pre-made Packs",
-    "description": "Five hand-picked waterproof vinyl stickers, bundled by Hickey.",
+    "description": "Six hand-picked waterproof vinyl stickers, bundled by Hickey.",
     "stickerIds": [],
+    "designCount": 6,
     "badge": "PACK",
     "category": "sticker-pack",
     "image": "assets/stickers/pre-made-packs/anime/01-01-16k8bs-anime.webp",
     "specs": [
       {
         "label": "Contents",
-        "value": "5 die-cut stickers"
+        "value": "6 die-cut stickers"
       },
       {
         "label": "Material",
@@ -2362,17 +2363,18 @@
     "id": "stk-pre-made-packs-brands",
     "title": "bRands Pack",
     "name": "bRands Pack",
-    "price": 129,
+    "price": 99,
     "pack": "Pre-made Packs",
-    "description": "Five hand-picked waterproof vinyl stickers, bundled by Hickey.",
+    "description": "Nine hand-picked waterproof vinyl stickers, bundled by Hickey.",
     "stickerIds": [],
+    "designCount": 9,
     "badge": "PACK",
     "category": "sticker-pack",
     "image": "assets/stickers/pre-made-packs/brands/01-01-1jwuwm-brands.webp",
     "specs": [
       {
         "label": "Contents",
-        "value": "5 die-cut stickers"
+        "value": "9 die-cut stickers"
       },
       {
         "label": "Material",
@@ -2388,17 +2390,18 @@
     "id": "stk-pre-made-packs-cartoon",
     "title": "Cartoon Pack",
     "name": "Cartoon Pack",
-    "price": 129,
+    "price": 69,
     "pack": "Pre-made Packs",
-    "description": "Five hand-picked waterproof vinyl stickers, bundled by Hickey.",
+    "description": "Six hand-picked waterproof vinyl stickers, bundled by Hickey.",
     "stickerIds": [],
+    "designCount": 6,
     "badge": "PACK",
     "category": "sticker-pack",
     "image": "assets/stickers/pre-made-packs/cartoon/01-01-1xpres-cartoon.webp",
     "specs": [
       {
         "label": "Contents",
-        "value": "5 die-cut stickers"
+        "value": "6 die-cut stickers"
       },
       {
         "label": "Material",
@@ -2414,17 +2417,18 @@
     "id": "stk-pre-made-packs-featured",
     "title": "Featured Pack",
     "name": "Featured Pack",
-    "price": 129,
+    "price": 69,
     "pack": "Pre-made Packs",
-    "description": "Five hand-picked waterproof vinyl stickers, bundled by Hickey.",
+    "description": "Six hand-picked waterproof vinyl stickers, bundled by Hickey.",
     "stickerIds": [],
+    "designCount": 6,
     "badge": "PACK",
     "category": "sticker-pack",
     "image": "assets/stickers/pre-made-packs/featured/01-01-1ll-in-featured.webp",
     "specs": [
       {
         "label": "Contents",
-        "value": "5 die-cut stickers"
+        "value": "6 die-cut stickers"
       },
       {
         "label": "Material",
@@ -2440,17 +2444,18 @@
     "id": "stk-pre-made-packs-girly-pop",
     "title": "Girly Pop Pack",
     "name": "Girly Pop Pack",
-    "price": 129,
+    "price": 69,
     "pack": "Pre-made Packs",
-    "description": "Five hand-picked waterproof vinyl stickers, bundled by Hickey.",
+    "description": "Six hand-picked waterproof vinyl stickers, bundled by Hickey.",
     "stickerIds": [],
+    "designCount": 6,
     "badge": "PACK",
     "category": "sticker-pack",
     "image": "assets/stickers/pre-made-packs/girly-pop/01-01-1yna5c-girly-pop.webp",
     "specs": [
       {
         "label": "Contents",
-        "value": "5 die-cut stickers"
+        "value": "6 die-cut stickers"
       },
       {
         "label": "Material",
@@ -2466,17 +2471,18 @@
     "id": "stk-pre-made-packs-superheros",
     "title": "Superheroes Pack",
     "name": "Superheroes Pack",
-    "price": 129,
+    "price": 69,
     "pack": "Pre-made Packs",
-    "description": "Five hand-picked waterproof vinyl stickers, bundled by Hickey.",
+    "description": "Six hand-picked waterproof vinyl stickers, bundled by Hickey.",
     "stickerIds": [],
+    "designCount": 6,
     "badge": "PACK",
     "category": "sticker-pack",
     "image": "assets/stickers/pre-made-packs/superheros/01-01-1leycg-superheros.webp",
     "specs": [
       {
         "label": "Contents",
-        "value": "5 die-cut stickers"
+        "value": "6 die-cut stickers"
       },
       {
         "label": "Material",
