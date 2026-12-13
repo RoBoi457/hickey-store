@@ -3579,23 +3579,19 @@ html.motion-ready .sticker-category-group.st-category-visible .sticker-card {
 .sticker-card {
   position: relative;
   isolation: isolate;
-  border: 1px solid rgba(255, 255, 255, .96);
+  border: 1px solid rgba(255, 255, 255, .72);
   background:
-    radial-gradient(130% 112% at 8% -6%, rgba(255, 255, 255, .98) 0%, rgba(255, 255, 255, .32) 35%, transparent 60%),
-    radial-gradient(105% 92% at 96% 106%, rgba(255, 101, 174, .22) 0%, transparent 56%),
-    radial-gradient(96% 96% at 92% -8%, rgba(91, 199, 255, .26) 0%, transparent 54%),
-    radial-gradient(76% 60% at 46% 108%, rgba(180, 92, 255, .13) 0%, transparent 62%),
+    radial-gradient(130% 112% at 8% -6%, rgba(255, 255, 255, .94) 0%, rgba(255, 255, 255, .30) 35%, transparent 60%),
+    radial-gradient(105% 92% at 96% 106%, rgba(255, 101, 174, .20) 0%, transparent 56%),
+    radial-gradient(96% 96% at 92% -8%, rgba(91, 199, 255, .24) 0%, transparent 54%),
+    radial-gradient(76% 60% at 46% 108%, rgba(180, 92, 255, .12) 0%, transparent 62%),
     linear-gradient(145deg, rgba(255, 255, 255, .58) 0%, rgba(233, 244, 255, .26) 48%, rgba(255, 255, 255, .46) 100%);
   background-size: 170% 170%, 150% 150%, 150% 150%, 150% 150%, 100% 100%;
   box-shadow:
     0 24px 56px rgba(32, 50, 88, .13),
     0 2px 8px rgba(32, 50, 88, .055),
-    0 0 0 1px rgba(255, 255, 255, .10),
-    inset 0 2px 0 rgba(255, 255, 255, 1),
-    inset 0 -2px 0 rgba(255, 255, 255, .58),
-    inset 2px 0 0 rgba(255, 255, 255, .40),
-    inset -2px 0 0 rgba(255, 255, 255, .40),
-    inset 0 0 30px rgba(255, 255, 255, .22);
+    inset 0 1px 0 rgba(255, 255, 255, .88),
+    inset 0 0 26px rgba(255, 255, 255, .18);
   -webkit-backdrop-filter: blur(20px) saturate(185%);
   backdrop-filter: blur(20px) saturate(185%);
   transition: transform .4s cubic-bezier(.2, .8, .2, 1), box-shadow .4s ease, background-position .5s ease, border-color .4s ease;
@@ -3628,11 +3624,6 @@ html.motion-ready .sticker-category-group.st-category-visible .sticker-card {
   background:
     linear-gradient(132deg, rgba(255, 255, 255, .30) 0%, rgba(255, 255, 255, .06) 15%, transparent 34%),
     linear-gradient(318deg, rgba(140, 220, 255, .12) 0%, transparent 24%);
-  box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, .55),
-    inset 0 0 0 5px rgba(255, 255, 255, .14),
-    inset 0 0 0 6px rgba(255, 255, 255, .38),
-    inset 0 1px 0 rgba(255, 255, 255, .92);
   opacity: .9;
 }
 :root[data-theme="dark"] .product-card::after,
@@ -3640,11 +3631,6 @@ html.motion-ready .sticker-category-group.st-category-visible .sticker-card {
   background:
     linear-gradient(132deg, rgba(255, 255, 255, .16) 0%, rgba(255, 255, 255, .03) 16%, transparent 34%),
     linear-gradient(318deg, rgba(140, 220, 255, .10) 0%, transparent 24%);
-  box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, .18),
-    inset 0 0 0 5px rgba(255, 255, 255, .05),
-    inset 0 0 0 6px rgba(255, 255, 255, .13),
-    inset 0 1px 0 rgba(255, 255, 255, .28);
   opacity: .8;
 }
 @media (hover: hover) {
@@ -3656,16 +3642,13 @@ html.motion-ready .sticker-category-group.st-category-visible .sticker-card {
 }
 .product-card:hover,
 .sticker-card:hover {
-  border-color: rgba(255, 255, 255, 1);
+  border-color: rgba(255, 255, 255, .85);
   background-position: 100% 100%, 0 0, 100% 0, 0 0;
   box-shadow:
     0 34px 80px rgba(32, 50, 88, .19),
     0 5px 14px rgba(32, 50, 88, .07),
-    inset 0 2.5px 0 rgba(255, 255, 255, 1),
-    inset 0 -2.5px 0 rgba(255, 255, 255, .70),
-    inset 2.5px 0 0 rgba(255, 255, 255, .44),
-    inset -2.5px 0 0 rgba(255, 255, 255, .44),
-    inset 0 0 38px rgba(255, 255, 255, .28);
+    inset 0 1.5px 0 rgba(255, 255, 255, .95),
+    inset 0 0 32px rgba(255, 255, 255, .20);
   -webkit-backdrop-filter: blur(28px) saturate(200%);
   backdrop-filter: blur(28px) saturate(200%);
 }
@@ -3680,8 +3663,7 @@ html.motion-ready .sticker-category-group.st-category-visible .sticker-card {
     linear-gradient(145deg, rgba(26, 40, 68, .62) 0%, rgba(14, 22, 40, .48) 55%, rgba(22, 34, 58, .56) 100%);
   box-shadow:
     0 26px 60px rgba(0, 0, 0, .46),
-    inset 0 2px 0 rgba(255, 255, 255, .30),
-    inset 0 -2px 0 rgba(255, 255, 255, .10),
+    inset 0 1px 0 rgba(255, 255, 255, .22),
     inset 0 0 32px rgba(120, 190, 255, .06);
   -webkit-backdrop-filter: blur(20px) saturate(185%);
   backdrop-filter: blur(20px) saturate(185%);
