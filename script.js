@@ -673,7 +673,15 @@ function openProductPreview(card) {
   const matEl = document.getElementById("preview-spec-material");
   const noteEl = document.getElementById("preview-note");
   const fineprintEl = document.getElementById("preview-fineprint");
-  if (sizeEl) sizeEl.textContent = isSticker ? "Approx. 2 × 2 in (5 × 5 cm)" : (isPack ? packDesignCount + " die-cut stickers" : "2.25cm radius");
+  const isItIzzSticker = isSticker && (
+    product.id === "stk-featured-it-izz-what-it-izz" ||
+    String(product.title || "").trim().toLowerCase() === "it izz what it izz"
+  );
+  if (sizeEl) {
+    sizeEl.textContent = isSticker
+      ? (isItIzzSticker ? "Approx. 3 × 1 in (7.5 × 2.5 cm)" : "Approx. 2 × 2 in (5 × 5 cm)")
+      : (isPack ? packDesignCount + " die-cut stickers" : "2.25cm radius");
+  }
   if (matEl) matEl.textContent = isSticker ? (product.badge === "Holo" ? "Holographic Vinyl" : "Waterproof Matte Vinyl") : (isPack ? "Waterproof Matte Vinyl" : "Acrylic");
   if (noteEl) {
     noteEl.textContent = isSticker
@@ -683,7 +691,9 @@ function openProductPreview(card) {
   if (fineprintEl) {
     fineprintEl.hidden = !(isSticker || isPack);
     fineprintEl.textContent = isSticker
-      ? "Stickers are approximately 2 × 2 in (5 × 5 cm). Images are for representation only — the actual product may vary slightly."
+      ? (isItIzzSticker
+          ? "This sticker is approximately 3 × 1 in (7.5 × 2.5 cm). Images are for representation only — the actual product may vary slightly."
+          : "Stickers are approximately 2 × 2 in (5 × 5 cm). Images are for representation only — the actual product may vary slightly.")
       : "Images are for representation only — the actual product may vary slightly.";
   }
   const previewUnit = isSticker ? stickerUnitPrice(Math.max(1, singleStickerCount())) : product.price;
@@ -1210,14 +1220,7 @@ function setActiveCollection(nextCollection, options = {}) {
   if (activeCollection === "stickers" || activeCollection === "all") {
     if (previous !== activeCollection || !shuffledPackOrder.length) {
       randomizeStickerOrder();
-      (function syncDynamicCatalogCounts() {
-  const stickerCount = (window.HickeyStickers?.items || []).length;
-  const keychainCount = document.querySelectorAll("#panel-keychains .product-card").length || 14;
-  const stickersTabCount = document.querySelector('[data-collection-tab="stickers"] .tab-count');
-  const allTabCount = document.querySelector('[data-collection-tab="all"] .tab-count');
-  if (stickersTabCount) stickersTabCount.textContent = String(stickerCount);
-  if (allTabCount) allTabCount.textContent = String(keychainCount + stickerCount);
-})();
+      syncDynamicCatalogCounts();
 renderStickerPackFilters();
     }
     renderStickers({ direction: "up" });
@@ -1494,7 +1497,19 @@ document.addEventListener("click", (event) => {
 
 window.addEventListener("resize", () => positionPackIndicator(false), { passive: true });
 
+function syncDynamicCatalogCounts() {
+  const stickerCount = (window.HickeyStickers?.items || []).length;
+  const keychainCount = document.querySelectorAll("#panel-keychains .product-card").length || 14;
+  const keychainsTabCount = document.querySelector('[data-collection-tab="keychains"] .tab-count');
+  const stickersTabCount = document.querySelector('[data-collection-tab="stickers"] .tab-count');
+  const allTabCount = document.querySelector('[data-collection-tab="all"] .tab-count');
+  if (keychainsTabCount) keychainsTabCount.textContent = String(keychainCount);
+  if (stickersTabCount) stickersTabCount.textContent = String(stickerCount);
+  if (allTabCount) allTabCount.textContent = String(keychainCount + stickerCount);
+}
+
 randomizeStickerOrder();
+syncDynamicCatalogCounts();
 renderStickerPackFilters();
 
 function applyHashRoute() {
