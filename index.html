@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Titan+One&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=1797191860">
+    <link rel="stylesheet" href="styles.css?v=1797192352">
     <script>
       try {
         if (localStorage.getItem("hickey-theme") === "dark") {
@@ -171,21 +171,46 @@
         </div>
 
         <div class="collection-panel" id="panel-stickers" data-collection-panel="stickers" hidden>
-          <div class="sticker-bundle-banner" role="note" aria-label="Sticker bundle offers">
-            <span class="bundle-banner-kicker">Bundle &amp; save</span>
-            <div class="bundle-banner-offers">
-              <span class="bundle-offer">
-                <span class="bundle-qty">5 stickers</span>
-                <strong class="bundle-price">₹70</strong>
-                <s class="bundle-was">₹75</s>
+          <div class="promo-tiles" aria-label="Custom die-cuts, bundle and save, and gift drops">
+            <button class="promo-tile promo-tile--custom" type="button" data-contact-type="custom" aria-label="Custom die-cuts: send us your design">
+              <span class="promo-pill"><i></i>01 • CUSTOM DIE-CUTS</span>
+              <span class="promo-title">Your Idea,<br><em>Your Sticker.</em></span>
+              <span class="promo-visual">
+                <img class="promo-photo promo-photo--laptop" src="assets/stickers/cartoons/acha/02-02-1b6mc3-hickey-laptop-sticker-inward-1.webp" alt="" loading="lazy" decoding="async">
+                <span class="promo-dropcard">
+                  <span class="promo-dropzone">
+                    <span class="promo-drop-arrow" aria-hidden="true">↑</span>
+                    <strong>DROP ARTWORK</strong>
+                    <small>PHOTO • MEME • SKETCH</small>
+                  </span>
+                  <span class="promo-drop-meta"><strong>CUSTOM DIE-CUT VINYL</strong><small>WATERPROOF • MATTE FINISH</small></span>
+                </span>
+                <img class="promo-sticker promo-sticker--skull" src="assets/stickers/featured/skulltimate/01-01-1ilw0k-12.webp" alt="" loading="lazy" decoding="async">
+                <img class="promo-sticker promo-sticker--dora" src="assets/stickers/cartoons/acha/01-01-1jei-z-doraemon-smiling-sticker-on-white-1.webp" alt="" loading="lazy" decoding="async">
               </span>
-              <span class="bundle-offer">
-                <span class="bundle-qty">10 stickers</span>
-                <strong class="bundle-price">₹120</strong>
-                <s class="bundle-was">₹150</s>
+              <span class="promo-foot">Send us any design – we'll make it stick</span>
+            </button>
+            <a class="promo-tile promo-tile--bundle" href="#sticker-showcase" aria-label="Bundle and save: buy 5 to 9 stickers for 12 rupees each, 10 or more for 10 rupees each">
+              <span class="promo-pill"><i></i>02 • BUNDLE &amp; SAVE</span>
+              <span class="promo-title">Stack &amp; Save.</span>
+              <span class="promo-sub">Mix any designs • Applied automatically</span>
+              <span class="promo-visual promo-visual--prices">
+                <span class="promo-pricebar"><span><strong>BUY 1 - 4</strong><small>ANY DESIGNS ACROSS DROPS</small></span><span class="promo-price">FOR <b>₹15</b> <em>/ea</em></span></span>
+                <span class="promo-pricebar is-mint"><span><span class="promo-tag">SAVE 20%</span><strong>BUY 5 - 9</strong><small>ANY DESIGNS ACROSS DROPS</small></span><span class="promo-price">FOR <b>₹12</b> <em>/ea</em></span></span>
+                <span class="promo-pricebar is-best"><span><span class="promo-tag is-lime">BEST VALUE</span><strong>BUY 10+</strong><small>ANY DESIGNS ACROSS DROPS</small></span><span class="promo-price">FOR <b>₹10</b> <em>/ea</em></span></span>
               </span>
-            </div>
-            <span class="bundle-banner-note">Mix any designs · applied automatically</span>
+              <span class="promo-foot">Campus stickers • Die-cut vinyl drops</span>
+            </a>
+            <a class="promo-tile promo-tile--gift" href="#treasury" data-switch-collection="keychains" aria-label="Gift drops: cool gifts for your favourite people, stickers and keychains ready to gift">
+              <span class="promo-pill"><i></i>03 • GIFT DROPS</span>
+              <span class="promo-title">Cool Gifts<br><em>for your favorite people.</em></span>
+              <span class="promo-visual">
+                <img class="promo-photo promo-photo--gift-left" src="assets/keychain-products-opt/08-baddie.jpg" alt="" loading="lazy" decoding="async">
+                <img class="promo-photo promo-photo--gift-right" src="assets/keychain-products-opt/14-clinger-cat-club.jpg" alt="" loading="lazy" decoding="async">
+                <img class="promo-sticker promo-sticker--daaa" src="assets/stickers/anime/daaaaamn/01-01-1udi6d-12.webp" alt="" loading="lazy" decoding="async">
+              </span>
+              <span class="promo-foot">Stickers &amp; keychains • Ready to gift</span>
+            </a>
           </div>
 
           <div class="collection-subhead" id="stickers">
