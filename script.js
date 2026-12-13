@@ -1145,7 +1145,7 @@ const PACK_PAPERS = {
 // Sticker-drop banner artwork: the reference banners themselves, cropped
 // from the supplied art and normalised to the Cartoons banner size
 // (1291x410) so every drop banner displays at exactly the same size.
-const PACK_BANNER_IMG_VERSION = "ref1";
+const PACK_BANNER_IMG_VERSION = "ref2";
 const PACK_BANNER_IMAGES = {
   "Featured": "assets/banners/featured.webp",
   "Anime": "assets/banners/anime.webp",
