@@ -128,10 +128,10 @@ function cardGalleryUrlsFor(item) {
 function renderCardMediaMarkup(item, altText) {
   const urls = cardGalleryUrlsFor(item);
   if (urls.length <= 1) {
-    return '<img src="' + escapeHtml(urls[0] || item.image || "") + '" alt="' + escapeHtml(altText) + '" loading="lazy">';
+    return '<img src="' + escapeHtml(urls[0] || item.image || "") + '" alt="' + escapeHtml(altText) + '" loading="lazy" decoding="async">';
   }
   const slides = urls.map((src, idx) =>
-    '<div class="card-carousel-slide"><img src="' + escapeHtml(src) + '" alt="' + escapeHtml(altText + (idx > 0 ? " — photo " + (idx + 1) : "")) + '" loading="lazy" draggable="false"></div>'
+    '<div class="card-carousel-slide"><img src="' + escapeHtml(src) + '" alt="' + escapeHtml(altText + (idx > 0 ? " — photo " + (idx + 1) : "")) + '" loading="lazy" decoding="async"' + (idx > 0 ? ' fetchpriority="low"' : '') + ' draggable="false"></div>'
   ).join("");
   const dots = urls.map((_, idx) =>
     '<button type="button" class="card-carousel-dot' + (idx === 0 ? " is-active" : "") + '" data-card-dot="' + idx + '" aria-label="Show photo ' + (idx + 1) + '"></button>'
@@ -1481,7 +1481,7 @@ function renderStickers(options = {}) {
     const meta = { subtitle: "Die-cut waterproof vinyl drops.", accent: getPackAccent(pack), paper: PACK_PAPERS[pack] || "#fffdf3" };
     const bannerImage = PACK_BANNER_IMAGES[pack] || "";
     const bannerMarkup = bannerImage
-      ? '<img class="pack-banner-img" src="' + bannerImage + '?v=' + PACK_BANNER_IMG_VERSION + '" alt="" width="3873" height="1050" draggable="false">'
+      ? '<img class="pack-banner-img" src="' + bannerImage + '?v=' + PACK_BANNER_IMG_VERSION + '" alt="" width="3873" height="1050" loading="lazy" decoding="async" draggable="false">'
       : '<span class="pack-card-name" data-pack="' + escapeHtml(pack) + '">' + escapeHtml(pack) + '</span>';
 
     if (showAsCards) {
@@ -1510,7 +1510,7 @@ function renderStickers(options = {}) {
     '<section class="sticker-category-group custom-stickers-group" data-category-group="Custom Stickers">' +
       '<header class="sticker-cat-head sticker-banner-head">' +
         '<h4 class="sr-only">Custom stickers</h4>' +
-        '<img class="pack-banner-img" src="assets/banners/custom-stickers.webp?v=' + PACK_BANNER_IMG_VERSION + '" alt="" width="3873" height="1050" draggable="false">' +
+        '<img class="pack-banner-img" src="assets/banners/custom-stickers.webp?v=' + PACK_BANNER_IMG_VERSION + '" alt="" width="3873" height="1050" loading="lazy" decoding="async" draggable="false">' +
       '</header>' +
       '<div class="custom-sticker-card-wrap">' +
         '<article class="product-card custom-sticker-card" data-custom-card tabindex="0" role="button" aria-haspopup="dialog" aria-label="Custom sticker — choose a size">' +
