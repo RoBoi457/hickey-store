@@ -1232,7 +1232,7 @@ const PACK_PAPERS = {
 // Sticker-drop banner artwork: the reference banners themselves, cropped
 // from the supplied art and normalised to the Cartoons banner size
 // (1291x410) so every drop banner displays at exactly the same size.
-const PACK_BANNER_IMG_VERSION = "ref9";
+const PACK_BANNER_IMG_VERSION = "ref10";
 const PACK_BANNER_IMAGES = {
   "Featured": "assets/banners/featured.webp",
   "Anime": "assets/banners/anime.webp",
@@ -1457,7 +1457,7 @@ function renderStickers(options = {}) {
     const meta = { subtitle: "Die-cut waterproof vinyl drops.", accent: getPackAccent(pack), paper: PACK_PAPERS[pack] || "#fffdf3" };
     const bannerImage = PACK_BANNER_IMAGES[pack] || "";
     const bannerMarkup = bannerImage
-      ? '<img class="pack-banner-img" src="' + bannerImage + '?v=' + PACK_BANNER_IMG_VERSION + '" alt="" width="2582" height="700" draggable="false">'
+      ? '<img class="pack-banner-img" src="' + bannerImage + '?v=' + PACK_BANNER_IMG_VERSION + '" alt="" width="3873" height="1050" draggable="false">'
       : '<span class="pack-card-name" data-pack="' + escapeHtml(pack) + '">' + escapeHtml(pack) + '</span>';
 
     if (showAsCards) {
