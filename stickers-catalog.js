@@ -2149,16 +2149,16 @@
     "name": "32_20261214_001630_0000 Pack",
     "price": 99,
     "pack": "Pre-made Packs",
-    "description": "5 hand-picked waterproof vinyl stickers, bundled by Hickey.",
+    "description": "7 hand-picked waterproof vinyl stickers, bundled by Hickey.",
     "stickerIds": [],
-    "designCount": 5,
+    "designCount": 7,
     "badge": "PACK",
     "category": "sticker-pack",
     "image": "assets/stickers/pre-made-packs/32-20261214-001630-0000/01-01-1fhqxp-32-20261214-001630-0000.webp",
     "specs": [
       {
         "label": "Contents",
-        "value": "5 die-cut stickers"
+        "value": "7 die-cut stickers"
       },
       {
         "label": "Material",
@@ -2176,16 +2176,16 @@
     "name": "33_20261214_001630_0001 Pack",
     "price": 99,
     "pack": "Pre-made Packs",
-    "description": "5 hand-picked waterproof vinyl stickers, bundled by Hickey.",
+    "description": "Six hand-picked waterproof vinyl stickers, bundled by Hickey.",
     "stickerIds": [],
-    "designCount": 5,
+    "designCount": 6,
     "badge": "PACK",
     "category": "sticker-pack",
     "image": "assets/stickers/pre-made-packs/33-20261214-001630-0001/01-01-1p1qmz-33-20261214-001630-0001.webp",
     "specs": [
       {
         "label": "Contents",
-        "value": "5 die-cut stickers"
+        "value": "6 die-cut stickers"
       },
       {
         "label": "Material",
@@ -2203,16 +2203,16 @@
     "name": "34_20261214_001630_0002 Pack",
     "price": 99,
     "pack": "Pre-made Packs",
-    "description": "5 hand-picked waterproof vinyl stickers, bundled by Hickey.",
+    "description": "Six hand-picked waterproof vinyl stickers, bundled by Hickey.",
     "stickerIds": [],
-    "designCount": 5,
+    "designCount": 6,
     "badge": "PACK",
     "category": "sticker-pack",
     "image": "assets/stickers/pre-made-packs/34-20261214-001630-0002/01-01-1cogej-34-20261214-001630-0002.webp",
     "specs": [
       {
         "label": "Contents",
-        "value": "5 die-cut stickers"
+        "value": "6 die-cut stickers"
       },
       {
         "label": "Material",
@@ -2230,16 +2230,16 @@
     "name": "37_20261214_001630_0005 Pack",
     "price": 99,
     "pack": "Pre-made Packs",
-    "description": "5 hand-picked waterproof vinyl stickers, bundled by Hickey.",
+    "description": "Six hand-picked waterproof vinyl stickers, bundled by Hickey.",
     "stickerIds": [],
-    "designCount": 5,
+    "designCount": 6,
     "badge": "PACK",
     "category": "sticker-pack",
     "image": "assets/stickers/pre-made-packs/37-20261214-001630-0005/01-01-1gf4es-37-20261214-001630-0005.webp",
     "specs": [
       {
         "label": "Contents",
-        "value": "5 die-cut stickers"
+        "value": "6 die-cut stickers"
       },
       {
         "label": "Material",
@@ -2257,16 +2257,16 @@
     "name": "38_20261214_001630_0006 Pack",
     "price": 99,
     "pack": "Pre-made Packs",
-    "description": "5 hand-picked waterproof vinyl stickers, bundled by Hickey.",
+    "description": "Six hand-picked waterproof vinyl stickers, bundled by Hickey.",
     "stickerIds": [],
-    "designCount": 5,
+    "designCount": 6,
     "badge": "PACK",
     "category": "sticker-pack",
     "image": "assets/stickers/pre-made-packs/38-20261214-001630-0006/01-01-1npchr-38-20261214-001630-0006.webp",
     "specs": [
       {
         "label": "Contents",
-        "value": "5 die-cut stickers"
+        "value": "6 die-cut stickers"
       },
       {
         "label": "Material",
@@ -2284,16 +2284,16 @@
     "name": "39_20261214_001630_0007 Pack",
     "price": 99,
     "pack": "Pre-made Packs",
-    "description": "5 hand-picked waterproof vinyl stickers, bundled by Hickey.",
+    "description": "Nine hand-picked waterproof vinyl stickers, bundled by Hickey.",
     "stickerIds": [],
-    "designCount": 5,
+    "designCount": 9,
     "badge": "PACK",
     "category": "sticker-pack",
     "image": "assets/stickers/pre-made-packs/39-20261214-001630-0007/01-01-1gy5qe-39-20261214-001630-0007.webp",
     "specs": [
       {
         "label": "Contents",
-        "value": "5 die-cut stickers"
+        "value": "9 die-cut stickers"
       },
       {
         "label": "Material",
@@ -2311,16 +2311,16 @@
     "name": "40_20261214_001630_0008 Pack",
     "price": 99,
     "pack": "Pre-made Packs",
-    "description": "5 hand-picked waterproof vinyl stickers, bundled by Hickey.",
+    "description": "Six hand-picked waterproof vinyl stickers, bundled by Hickey.",
     "stickerIds": [],
-    "designCount": 5,
+    "designCount": 6,
     "badge": "PACK",
     "category": "sticker-pack",
     "image": "assets/stickers/pre-made-packs/40-20261214-001630-0008/01-01-1hqniw-40-20261214-001630-0008.webp",
     "specs": [
       {
         "label": "Contents",
-        "value": "5 die-cut stickers"
+        "value": "6 die-cut stickers"
       },
       {
         "label": "Material",
@@ -2338,16 +2338,16 @@
     "name": "41_20261214_001630_0009 Pack",
     "price": 99,
     "pack": "Pre-made Packs",
-    "description": "5 hand-picked waterproof vinyl stickers, bundled by Hickey.",
+    "description": "Six hand-picked waterproof vinyl stickers, bundled by Hickey.",
     "stickerIds": [],
-    "designCount": 5,
+    "designCount": 6,
     "badge": "PACK",
     "category": "sticker-pack",
     "image": "assets/stickers/pre-made-packs/41-20261214-001630-0009/01-01-1jos-c-41-20261214-001630-0009.webp",
     "specs": [
       {
         "label": "Contents",
-        "value": "5 die-cut stickers"
+        "value": "6 die-cut stickers"
       },
       {
         "label": "Material",
@@ -2392,16 +2392,16 @@
     "name": "Baddie Pack",
     "price": 99,
     "pack": "Pre-made Packs",
-    "description": "5 hand-picked waterproof vinyl stickers, bundled by Hickey.",
+    "description": "Six hand-picked waterproof vinyl stickers, bundled by Hickey.",
     "stickerIds": [],
-    "designCount": 5,
+    "designCount": 6,
     "badge": "PACK",
     "category": "sticker-pack",
     "image": "assets/stickers/pre-made-packs/baddie-pack/01-01-182ntw-baddie-pack.webp",
     "specs": [
       {
         "label": "Contents",
-        "value": "5 die-cut stickers"
+        "value": "6 die-cut stickers"
       },
       {
         "label": "Material",
@@ -2500,16 +2500,16 @@
     "name": "Friends Pack",
     "price": 99,
     "pack": "Pre-made Packs",
-    "description": "5 hand-picked waterproof vinyl stickers, bundled by Hickey.",
+    "description": "Nine hand-picked waterproof vinyl stickers, bundled by Hickey.",
     "stickerIds": [],
-    "designCount": 5,
+    "designCount": 9,
     "badge": "PACK",
     "category": "sticker-pack",
     "image": "assets/stickers/pre-made-packs/friends/01-01-1byfct-friends.webp",
     "specs": [
       {
         "label": "Contents",
-        "value": "5 die-cut stickers"
+        "value": "9 die-cut stickers"
       },
       {
         "label": "Material",
@@ -2527,16 +2527,16 @@
     "name": "Girly Pack",
     "price": 99,
     "pack": "Pre-made Packs",
-    "description": "5 hand-picked waterproof vinyl stickers, bundled by Hickey.",
+    "description": "Six hand-picked waterproof vinyl stickers, bundled by Hickey.",
     "stickerIds": [],
-    "designCount": 5,
+    "designCount": 6,
     "badge": "PACK",
     "category": "sticker-pack",
     "image": "assets/stickers/pre-made-packs/girly-pack/01-01-1og6gk-girly-pack.webp",
     "specs": [
       {
         "label": "Contents",
-        "value": "5 die-cut stickers"
+        "value": "6 die-cut stickers"
       },
       {
         "label": "Material",
@@ -2581,16 +2581,16 @@
     "name": "Sticker_20261214_002333_0000 Pack",
     "price": 99,
     "pack": "Pre-made Packs",
-    "description": "5 hand-picked waterproof vinyl stickers, bundled by Hickey.",
+    "description": "Six hand-picked waterproof vinyl stickers, bundled by Hickey.",
     "stickerIds": [],
-    "designCount": 5,
+    "designCount": 6,
     "badge": "PACK",
     "category": "sticker-pack",
     "image": "assets/stickers/pre-made-packs/sticker-20261214-002333-0000/01-01-1vyfck-sticker-20261214-002333-0000.webp",
     "specs": [
       {
         "label": "Contents",
-        "value": "5 die-cut stickers"
+        "value": "6 die-cut stickers"
       },
       {
         "label": "Material",
@@ -2635,16 +2635,16 @@
     "name": "We Bare Bares Pack",
     "price": 99,
     "pack": "Pre-made Packs",
-    "description": "5 hand-picked waterproof vinyl stickers, bundled by Hickey.",
+    "description": "7 hand-picked waterproof vinyl stickers, bundled by Hickey.",
     "stickerIds": [],
-    "designCount": 5,
+    "designCount": 7,
     "badge": "PACK",
     "category": "sticker-pack",
     "image": "assets/stickers/pre-made-packs/we-bare-bares/01-01-1keknr-we-bare-bares.webp",
     "specs": [
       {
         "label": "Contents",
-        "value": "5 die-cut stickers"
+        "value": "7 die-cut stickers"
       },
       {
         "label": "Material",

@@ -865,9 +865,17 @@ export const FEATURED_PACK_CATALOG = Object.fromEntries(
   FEATURED_PACK_ENTRIES.map(([id, name, price]) => [id, { name, price, category: "sticker-pack" }])
 );
 
+export const CUSTOM_STICKER_CATALOG = {
+  "custom-sticker-2x2": { name: "Custom Sticker 2 × 2 in", price: 19, category: "custom-sticker" },
+  "custom-sticker-3x3": { name: "Custom Sticker 3 × 3 in", price: 29, category: "custom-sticker" },
+  "custom-sticker-4x4": { name: "Custom Sticker 4 × 4 in", price: 39, category: "custom-sticker" },
+  "custom-sticker-5x5": { name: "Custom Sticker 5 × 5 in", price: 59, category: "custom-sticker" }
+};
+
 export const CATALOG = {
   ...KEYCHAIN_CATALOG,
   ...STICKER_CATALOG,
   ...PRE_MADE_PACK_CATALOG,
-  ...FEATURED_PACK_CATALOG
+  ...FEATURED_PACK_CATALOG,
+  ...CUSTOM_STICKER_CATALOG
 };

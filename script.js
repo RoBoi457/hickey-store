@@ -24,6 +24,24 @@ if (window.HickeyStickers && Array.isArray(window.HickeyStickers.items)) {
   }
 }
 
+const CUSTOM_STICKER_SIZES = [
+  { id: "custom-sticker-2x2", size: "2 × 2 in", price: 19 },
+  { id: "custom-sticker-3x3", size: "3 × 3 in", price: 29 },
+  { id: "custom-sticker-4x4", size: "4 × 4 in", price: 39 },
+  { id: "custom-sticker-5x5", size: "5 × 5 in", price: 59 }
+];
+for (const customSize of CUSTOM_STICKER_SIZES) {
+  PRODUCTS[customSize.id] = {
+    name: "Custom Sticker " + customSize.size,
+    title: "Custom Sticker " + customSize.size,
+    price: customSize.price,
+    category: "custom-sticker",
+    pack: "Custom Stickers",
+    size: customSize.size,
+    image: "assets/custom/question-sticker.webp"
+  };
+}
+
 const DEFAULT_GALLERY_LABELS = ["Sticker", "On a product", "In a pack"];
 
 function escapeHtml(value) {
@@ -411,12 +429,16 @@ function applyCommissionContext() {
   if (body) body.textContent = copy.copy;
   const points = document.getElementById("commission-points");
   if (points) {
-    points.innerHTML = "";
-    copy.points.forEach((text) => {
-      const li = document.createElement("li");
-      li.textContent = text;
-      points.append(li);
-    });
+    const isKeychainCtx = commissionContext() === "keychains";
+    points.hidden = !isKeychainCtx;
+    if (isKeychainCtx) {
+      points.innerHTML = "";
+      copy.points.forEach((text) => {
+        const li = document.createElement("li");
+        li.textContent = text;
+        points.append(li);
+      });
+    }
   }
 }
 /* Limited-time custom stickers window. NOT started yet: set
@@ -766,22 +788,23 @@ function openProductPreview(card) {
   );
   if (sizeEl) {
     sizeEl.textContent = isSticker
-      ? (isItIzzSticker ? "Approx. 3 × 1 in (7.5 × 2.5 cm)" : "Approx. 2 × 2 in (5 × 5 cm)")
+      ? (isItIzzSticker ? "Approx. 3 × 1 in" : "Approx. 2 × 2 in")
       : (isPack ? packDesignCount + " die-cut stickers" : "2.25cm radius");
   }
   if (matEl) matEl.textContent = isSticker ? (product.badge === "Holo" ? "Holographic Vinyl" : "Waterproof Matte Vinyl") : (isPack ? "Waterproof Matte Vinyl" : "Acrylic");
   if (noteEl) {
+    noteEl.hidden = isSticker;
     noteEl.textContent = isSticker
-      ? "Peel-and-stick waterproof vinyl for laptops, bottles, notebooks, and dorm doors. Singles: 5+ ₹14, 7+ ₹13, 9+ ₹12, 11+ ₹11, 13+ ₹10 each."
+      ? ""
       : (isPack ? packDesignCount + " different designs, bundled together and ready to peel-and-stick." : "A small keepsake for your keys, bag, or favourite person.");
   }
   if (fineprintEl) {
     fineprintEl.hidden = !(isSticker || isPack);
     fineprintEl.textContent = isSticker
       ? (isItIzzSticker
-          ? "This sticker is approximately 3 × 1 in (7.5 × 2.5 cm). Images are for representation only — the actual product may vary slightly."
-          : "Stickers are approximately 2 × 2 in (5 × 5 cm). Images are for representation only — the actual product may vary slightly.")
-      : "Images are for representation only — the actual product may vary slightly.";
+          ? "This sticker is approximately 3 × 1 in. Images are for representation only. The actual product may vary slightly."
+          : "Stickers are approximately 2 × 2 in. Images are for representation only. The actual product may vary slightly.")
+      : "Images are for representation only. The actual product may vary slightly.";
   }
   const previewUnit = isSticker ? stickerUnitPrice(Math.max(1, singleStickerCount())) : product.price;
   document.getElementById("preview-price").textContent = rupees.format(previewUnit);
@@ -1447,7 +1470,11 @@ function renderStickers(options = {}) {
   if (!showcase || !shuffledPackOrder.length) return;
 
   const direction = options.direction || "up";
-  const packsToShow = activeStickerPack === "All" ? shuffledPackOrder : [activeStickerPack];
+  const packsToShow = activeStickerPack === "All" ? [...shuffledPackOrder] : [activeStickerPack];
+  if (activeStickerPack === "All") {
+    const premadeIdx = packsToShow.indexOf("Pre-made Packs");
+    if (premadeIdx >= 0) { packsToShow.splice(premadeIdx, 1); packsToShow.push("Pre-made Packs"); }
+  }
 
   showcase.dataset.slideDir = direction;
   const showAsCards = activeStickerPack === "All";
@@ -1481,6 +1508,20 @@ function renderStickers(options = {}) {
       '<div class="sticker-grid">' + items.map((item, idx) => renderStickerCardMarkup(item, idx)).join("") + '</div>' +
     '</section>';
   }).join("");
+
+  showcase.insertAdjacentHTML("beforeend",
+    '<section class="sticker-category-group custom-stickers-group" data-category-group="Custom Stickers">' +
+      '<header class="sticker-cat-head sticker-banner-head">' +
+        '<h4 class="sr-only">Custom stickers</h4>' +
+        '<img class="pack-banner-img" src="assets/banners/custom-stickers.webp?v=' + PACK_BANNER_IMG_VERSION + '" alt="" width="3873" height="1050" draggable="false">' +
+      '</header>' +
+      '<div class="custom-sticker-card-wrap">' +
+        '<article class="product-card custom-sticker-card" data-custom-card tabindex="0" role="button" aria-haspopup="dialog" aria-label="Custom sticker — choose a size">' +
+          '<div class="product-photo"><img src="assets/custom/question-sticker.webp" alt="Question mark custom sticker" loading="lazy" decoding="async"></div>' +
+          '<div class="product-info"><span class="sticker-pack-tag">Custom Stickers</span><h3>Make your own sticker</h3><div class="product-price"><strong>from ₹19</strong><span>· pick a size</span></div></div>' +
+        '</article>' +
+      '</div>' +
+    '</section>');
 
   if (showAsCards) {
     showcase.querySelectorAll(".sticker-pack-card").forEach((group) => {
@@ -1685,6 +1726,7 @@ function animateFaqAnswer() {
 }
 function selectFaqItem(item) {
   if (!item) return;
+  if (item.id && item.id.startsWith("custom-sticker-")) { openCustomSizeModal(item.id); return; }
   faqItems.forEach((question) => question.setAttribute("aria-pressed", String(question === item)));
   if (faqOpenCount) faqOpenCount.textContent = item.dataset.faqIndex || "01";
   document.getElementById("faq-answer-label").textContent = "NOW READING · QUESTION " + (item.dataset.faqIndex || "01");
@@ -2165,6 +2207,13 @@ function buildSearchIndex() {
     img: card.querySelector("img")?.getAttribute("src") || ""
   }));
   const all = [...stickers, ...keychains];
+  CUSTOM_STICKER_SIZES.forEach((s) => {
+    all.push({
+      type: "sticker", id: s.id, name: "Custom Sticker " + s.size, pack: "Custom Stickers",
+      desc: "Make your own custom die-cut vinyl sticker", price: "₹" + s.price,
+      img: "assets/custom/question-sticker.webp"
+    });
+  });
   all.forEach((it) => {
     it.nameTokens = new Set(searchTokens(it.name));
     it.packTokens = new Set(searchTokens(it.pack));
@@ -2456,5 +2505,49 @@ applyCommissionContext();
   });
   document.addEventListener("click", (e) => {
     if (panel.classList.contains("is-open") && !e.target.closest(".theme-housing")) closeSearch();
+  });
+})();
+
+/* ---- Custom sticker size picker ---- */
+function openCustomSizeModal(preselectId) {
+  const layer = document.getElementById("custom-size-layer");
+  if (!layer) return;
+  document.querySelectorAll(".custom-size-option").forEach((btn) => {
+    btn.classList.toggle("is-selected", btn.dataset.customSizeId === preselectId);
+  });
+  layer.classList.add("is-open");
+  layer.setAttribute("aria-hidden", "false");
+  document.body.classList.add("modal-open");
+  setTimeout(() => document.getElementById("close-custom-size")?.focus(), 60);
+}
+function closeCustomSizeModal() {
+  const layer = document.getElementById("custom-size-layer");
+  if (!layer) return;
+  layer.classList.remove("is-open");
+  layer.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("modal-open");
+}
+(function initCustomSizeModal() {
+  const layer = document.getElementById("custom-size-layer");
+  if (!layer) return;
+  document.getElementById("close-custom-size")?.addEventListener("click", closeCustomSizeModal);
+  layer.addEventListener("click", (e) => { if (e.target === layer) closeCustomSizeModal(); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && layer.classList.contains("is-open")) closeCustomSizeModal();
+  });
+  document.addEventListener("click", (e) => {
+    const card = e.target.closest("[data-custom-card]");
+    if (card) { openCustomSizeModal(null); return; }
+    const option = e.target.closest("[data-custom-size-id]");
+    if (option) {
+      closeCustomSizeModal();
+      addToBasket(option.dataset.customSizeId);
+    }
+  });
+  document.addEventListener("keydown", (e) => {
+    if ((e.key === "Enter" || e.key === " ") && e.target.closest?.("[data-custom-card]")) {
+      e.preventDefault();
+      openCustomSizeModal(null);
+    }
   });
 })();

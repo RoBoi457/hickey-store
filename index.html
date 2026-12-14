@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Titan+One&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=1797265704">
+    <link rel="stylesheet" href="styles.css?v=1797266666">
     <script>
       try {
         if (localStorage.getItem("hickey-theme") === "dark") {
@@ -21,10 +21,10 @@
 
     <script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
     <script src="https://accounts.google.com/gsi/client" async defer></script>
-    <script src="stickers-catalog.js?v=1797251960" defer></script>
-    <script src="product-gallery.js?v=1797251960" defer></script>
+    <script src="stickers-catalog.js?v=1797266666" defer></script>
+    <script src="product-gallery.js?v=1797266666" defer></script>
     <script src="auth-client.js?v=1796090000" defer></script>
-    <script src="script.js?v=1797265704" defer></script>
+    <script src="script.js?v=1797266666" defer></script>
   </head>
   <body>
     <div class="page-glow" aria-hidden="true"></div>
@@ -235,8 +235,7 @@
         <div class="collection-panel" id="panel-stickers" data-collection-panel="stickers" hidden>
           <div class="collection-subhead" id="stickers">
             <div>
-              <span class="collection-kicker">DIE-CUT VINYL DROPS</span>
-              <h3>Campus Stickers</h3>
+                            <h3>Campus Stickers</h3>
             </div>
           </div>
 
@@ -313,6 +312,11 @@
               <span class="custom-timer-chip" data-custom-timer hidden>Custom stickers close in <strong data-custom-timer-text>72:00:00</strong></span>
               <h3 id="commission-title">Your design.<br><em>Made once.</em></h3>
               <p id="commission-copy">Send finished artwork, a rough sketch, or a reference. We’ll proof it with you and press a small, exclusive run — the design stays yours.</p>
+              <ul class="join-commission-points" id="commission-points">
+                <li>Finished artwork, sketch, or reference</li>
+                <li>You approve the proof before we print</li>
+                <li>Limited run · quote within 24 hours</li>
+              </ul>
 
             </div>
             <button class="button join-commission-cta" type="button" data-contact-type="custom">Send us your design <span aria-hidden="true">✳</span></button>
@@ -378,6 +382,21 @@
       </section>
     </div>
     <div class="scrim" id="scrim"></div>
+    <div class="custom-size-layer" id="custom-size-layer" aria-hidden="true">
+      <section class="custom-size-card" role="dialog" aria-modal="true" aria-labelledby="custom-size-title">
+        <button class="icon-button custom-size-close" id="close-custom-size" type="button" aria-label="Close size choices">×</button>
+        <img class="custom-size-img" src="assets/custom/question-sticker.webp" alt="" width="1080" height="1080" loading="lazy" decoding="async">
+        <h2 id="custom-size-title">Make your own <em>sticker.</em></h2>
+        <p>Pick a size — we'll make it from your artwork.</p>
+        <div class="custom-size-options" role="group" aria-label="Custom sticker sizes">
+          <button class="custom-size-option" type="button" data-custom-size-id="custom-sticker-2x2"><span><strong>2 × 2 in</strong><small>Perfect for laptops &amp; bottles</small></span><b>₹19</b></button>
+          <button class="custom-size-option" type="button" data-custom-size-id="custom-sticker-3x3"><span><strong>3 × 3 in</strong><small>Our most popular pick</small></span><b>₹29</b></button>
+          <button class="custom-size-option" type="button" data-custom-size-id="custom-sticker-4x4"><span><strong>4 × 4 in</strong><small>Big, bold &amp; unmissable</small></span><b>₹39</b></button>
+          <button class="custom-size-option" type="button" data-custom-size-id="custom-sticker-5x5"><span><strong>5 × 5 in</strong><small>The statement piece</small></span><b>₹59</b></button>
+        </div>
+        <p class="custom-size-note">Add your artwork with the custom design form any time — checkout works just like a regular sticker.</p>
+      </section>
+    </div>
     <div class="product-preview-layer" id="product-preview-layer" aria-hidden="true">
       <section class="product-preview" role="dialog" aria-modal="true" aria-labelledby="preview-title">
         <button class="icon-button preview-close" id="close-product-preview" aria-label="Close product preview">×</button>
