@@ -1438,6 +1438,12 @@ window.HICKEY_GALLERIES = {
       "label": "Pack preview"
     }
   ],
+  "stk-pre-made-packs-assorted-brands-pack": [
+    {
+      "src": "assets/stickers/pre-made-packs/assorted-brands-pack/01-01-1jwuwm-assorted-brands-pack.webp",
+      "label": "Pack preview"
+    }
+  ],
   "stk-pre-made-packs-baddie-pack": [
     {
       "src": "assets/stickers/pre-made-packs/baddie-pack/01-01-182ntw-baddie-pack.webp",
@@ -1446,23 +1452,7 @@ window.HICKEY_GALLERIES = {
   ],
   "stk-pre-made-packs-brands-pack": [
     {
-      "src": "assets/stickers/pre-made-packs/brands-pack/01-01-1gy5qe-brands-pack.webp",
-      "label": "Pack preview"
-    },
-    {
-      "src": "assets/stickers/pre-made-packs/brands-pack/02-01-1jwuwm-brands-pack.webp",
-      "label": "Close-up"
-    }
-  ],
-  "stk-pre-made-packs-brands-pack-2": [
-    {
-      "src": "assets/stickers/pre-made-packs/brands-pack-2/01-01-1npchr-brands-pack-2.webp",
-      "label": "Pack preview"
-    }
-  ],
-  "stk-pre-made-packs-brands-pack-3": [
-    {
-      "src": "assets/stickers/pre-made-packs/brands-pack-3/01-01-1gf4es-brands-pack-3.webp",
+      "src": "assets/stickers/pre-made-packs/brands-pack/01-01-1gf4es-brands-pack.webp",
       "label": "Pack preview"
     }
   ],
@@ -1478,6 +1468,18 @@ window.HICKEY_GALLERIES = {
       "label": "Pack preview"
     }
   ],
+  "stk-pre-made-packs-daredevil-pack": [
+    {
+      "src": "assets/stickers/pre-made-packs/daredevil-pack/01-01-1npchr-daredevil-pack.webp",
+      "label": "Pack preview"
+    }
+  ],
+  "stk-pre-made-packs-for-fun-s-sake": [
+    {
+      "src": "assets/stickers/pre-made-packs/for-fun-s-sake/01-01-1ll-in-for-fun-s-sake.webp",
+      "label": "Pack preview"
+    }
+  ],
   "stk-pre-made-packs-friends-pack": [
     {
       "src": "assets/stickers/pre-made-packs/friends-pack/01-01-1byfct-friends-pack.webp",
@@ -1490,27 +1492,33 @@ window.HICKEY_GALLERIES = {
       "label": "Pack preview"
     }
   ],
-  "stk-pre-made-packs-girly-pack-1": [
+  "stk-pre-made-packs-girly-pack": [
     {
-      "src": "assets/stickers/pre-made-packs/girly-pack-1/01-01-1yna5c-girly-pack-1.webp",
+      "src": "assets/stickers/pre-made-packs/girly-pack/01-01-1yna5c-girly-pack.webp",
       "label": "Pack preview"
     }
   ],
-  "stk-pre-made-packs-girly-pack-2": [
+  "stk-pre-made-packs-girly-pop": [
     {
-      "src": "assets/stickers/pre-made-packs/girly-pack-2/01-01-1og6gk-girly-pack-2.webp",
+      "src": "assets/stickers/pre-made-packs/girly-pop/01-01-1og6gk-girly-pop.webp",
       "label": "Pack preview"
     }
   ],
-  "stk-pre-made-packs-personality-pack-1": [
+  "stk-pre-made-packs-large-brands-pack": [
     {
-      "src": "assets/stickers/pre-made-packs/personality-pack-1/01-01-1vyfck-personality-pack-1.webp",
+      "src": "assets/stickers/pre-made-packs/large-brands-pack/01-01-1gy5qe-large-brands-pack.webp",
       "label": "Pack preview"
     }
   ],
-  "stk-pre-made-packs-personality-pack-2": [
+  "stk-pre-made-packs-marvel-meme-pack": [
     {
-      "src": "assets/stickers/pre-made-packs/personality-pack-2/01-01-1ll-in-personality-pack-2.webp",
+      "src": "assets/stickers/pre-made-packs/marvel-meme-pack/01-01-1p1qmz-marvel-meme-pack.webp",
+      "label": "Pack preview"
+    }
+  ],
+  "stk-pre-made-packs-meme-pack": [
+    {
+      "src": "assets/stickers/pre-made-packs/meme-pack/01-01-1vyfck-meme-pack.webp",
       "label": "Pack preview"
     }
   ],
@@ -1529,12 +1537,6 @@ window.HICKEY_GALLERIES = {
   "stk-pre-made-packs-superheroes-pack": [
     {
       "src": "assets/stickers/pre-made-packs/superheroes-pack/01-01-1leycg-superheroes-pack.webp",
-      "label": "Pack preview"
-    }
-  ],
-  "stk-pre-made-packs-superheroes-pack-2": [
-    {
-      "src": "assets/stickers/pre-made-packs/superheroes-pack-2/01-01-1p1qmz-superheroes-pack-2.webp",
       "label": "Pack preview"
     }
   ],

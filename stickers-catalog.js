@@ -2171,6 +2171,33 @@
     ]
   },
   {
+    "id": "stk-pre-made-packs-assorted-brands-pack",
+    "title": "Assorted Brands Pack",
+    "name": "Assorted Brands Pack",
+    "price": 99,
+    "pack": "Pre-made Packs",
+    "description": "5 hand-picked waterproof vinyl stickers, bundled by Hickey.",
+    "stickerIds": [],
+    "designCount": 5,
+    "badge": "PACK",
+    "category": "sticker-pack",
+    "image": "assets/stickers/pre-made-packs/assorted-brands-pack/01-01-1jwuwm-assorted-brands-pack.webp",
+    "specs": [
+      {
+        "label": "Contents",
+        "value": "5 die-cut stickers"
+      },
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "Pre-made Packs"
+      }
+    ]
+  },
+  {
     "id": "stk-pre-made-packs-baddie-pack",
     "title": "Baddie Pack",
     "name": "Baddie Pack",
@@ -2208,65 +2235,11 @@
     "designCount": 9,
     "badge": "PACK",
     "category": "sticker-pack",
-    "image": "assets/stickers/pre-made-packs/brands-pack/01-01-1gy5qe-brands-pack.webp",
+    "image": "assets/stickers/pre-made-packs/brands-pack/01-01-1gf4es-brands-pack.webp",
     "specs": [
       {
         "label": "Contents",
         "value": "9 die-cut stickers"
-      },
-      {
-        "label": "Material",
-        "value": "Waterproof matte vinyl"
-      },
-      {
-        "label": "Category",
-        "value": "Pre-made Packs"
-      }
-    ]
-  },
-  {
-    "id": "stk-pre-made-packs-brands-pack-2",
-    "title": "Brands Pack 2 Pack",
-    "name": "Brands Pack 2 Pack",
-    "price": 99,
-    "pack": "Pre-made Packs",
-    "description": "5 hand-picked waterproof vinyl stickers, bundled by Hickey.",
-    "stickerIds": [],
-    "designCount": 5,
-    "badge": "PACK",
-    "category": "sticker-pack",
-    "image": "assets/stickers/pre-made-packs/brands-pack-2/01-01-1npchr-brands-pack-2.webp",
-    "specs": [
-      {
-        "label": "Contents",
-        "value": "5 die-cut stickers"
-      },
-      {
-        "label": "Material",
-        "value": "Waterproof matte vinyl"
-      },
-      {
-        "label": "Category",
-        "value": "Pre-made Packs"
-      }
-    ]
-  },
-  {
-    "id": "stk-pre-made-packs-brands-pack-3",
-    "title": "Brands Pack 3 Pack",
-    "name": "Brands Pack 3 Pack",
-    "price": 99,
-    "pack": "Pre-made Packs",
-    "description": "5 hand-picked waterproof vinyl stickers, bundled by Hickey.",
-    "stickerIds": [],
-    "designCount": 5,
-    "badge": "PACK",
-    "category": "sticker-pack",
-    "image": "assets/stickers/pre-made-packs/brands-pack-3/01-01-1gf4es-brands-pack-3.webp",
-    "specs": [
-      {
-        "label": "Contents",
-        "value": "5 die-cut stickers"
       },
       {
         "label": "Material",
@@ -2317,6 +2290,60 @@
     "badge": "PACK",
     "category": "sticker-pack",
     "image": "assets/stickers/pre-made-packs/characters-pack/01-01-1jos-c-characters-pack.webp",
+    "specs": [
+      {
+        "label": "Contents",
+        "value": "5 die-cut stickers"
+      },
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "Pre-made Packs"
+      }
+    ]
+  },
+  {
+    "id": "stk-pre-made-packs-daredevil-pack",
+    "title": "Daredevil Pack",
+    "name": "Daredevil Pack",
+    "price": 99,
+    "pack": "Pre-made Packs",
+    "description": "5 hand-picked waterproof vinyl stickers, bundled by Hickey.",
+    "stickerIds": [],
+    "designCount": 5,
+    "badge": "PACK",
+    "category": "sticker-pack",
+    "image": "assets/stickers/pre-made-packs/daredevil-pack/01-01-1npchr-daredevil-pack.webp",
+    "specs": [
+      {
+        "label": "Contents",
+        "value": "5 die-cut stickers"
+      },
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "Pre-made Packs"
+      }
+    ]
+  },
+  {
+    "id": "stk-pre-made-packs-for-fun-s-sake",
+    "title": "For Fun's Sake Pack",
+    "name": "For Fun's Sake Pack",
+    "price": 99,
+    "pack": "Pre-made Packs",
+    "description": "5 hand-picked waterproof vinyl stickers, bundled by Hickey.",
+    "stickerIds": [],
+    "designCount": 5,
+    "badge": "PACK",
+    "category": "sticker-pack",
+    "image": "assets/stickers/pre-made-packs/for-fun-s-sake/01-01-1ll-in-for-fun-s-sake.webp",
     "specs": [
       {
         "label": "Contents",
@@ -2387,9 +2414,63 @@
     ]
   },
   {
-    "id": "stk-pre-made-packs-girly-pack-1",
-    "title": "Girly Pack 1 Pack",
-    "name": "Girly Pack 1 Pack",
+    "id": "stk-pre-made-packs-girly-pack",
+    "title": "Girly Pack",
+    "name": "Girly Pack",
+    "price": 69,
+    "pack": "Pre-made Packs",
+    "description": "Six hand-picked waterproof vinyl stickers, bundled by Hickey.",
+    "stickerIds": [],
+    "designCount": 6,
+    "badge": "PACK",
+    "category": "sticker-pack",
+    "image": "assets/stickers/pre-made-packs/girly-pack/01-01-1yna5c-girly-pack.webp",
+    "specs": [
+      {
+        "label": "Contents",
+        "value": "6 die-cut stickers"
+      },
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "Pre-made Packs"
+      }
+    ]
+  },
+  {
+    "id": "stk-pre-made-packs-girly-pop",
+    "title": "Girly Pop Pack",
+    "name": "Girly Pop Pack",
+    "price": 69,
+    "pack": "Pre-made Packs",
+    "description": "Six hand-picked waterproof vinyl stickers, bundled by Hickey.",
+    "stickerIds": [],
+    "designCount": 6,
+    "badge": "PACK",
+    "category": "sticker-pack",
+    "image": "assets/stickers/pre-made-packs/girly-pop/01-01-1og6gk-girly-pop.webp",
+    "specs": [
+      {
+        "label": "Contents",
+        "value": "6 die-cut stickers"
+      },
+      {
+        "label": "Material",
+        "value": "Waterproof matte vinyl"
+      },
+      {
+        "label": "Category",
+        "value": "Pre-made Packs"
+      }
+    ]
+  },
+  {
+    "id": "stk-pre-made-packs-large-brands-pack",
+    "title": "Large Brands Pack",
+    "name": "Large Brands Pack",
     "price": 99,
     "pack": "Pre-made Packs",
     "description": "5 hand-picked waterproof vinyl stickers, bundled by Hickey.",
@@ -2397,7 +2478,7 @@
     "designCount": 5,
     "badge": "PACK",
     "category": "sticker-pack",
-    "image": "assets/stickers/pre-made-packs/girly-pack-1/01-01-1yna5c-girly-pack-1.webp",
+    "image": "assets/stickers/pre-made-packs/large-brands-pack/01-01-1gy5qe-large-brands-pack.webp",
     "specs": [
       {
         "label": "Contents",
@@ -2414,9 +2495,9 @@
     ]
   },
   {
-    "id": "stk-pre-made-packs-girly-pack-2",
-    "title": "Girly Pack 2 Pack",
-    "name": "Girly Pack 2 Pack",
+    "id": "stk-pre-made-packs-marvel-meme-pack",
+    "title": "Marvel Meme Pack",
+    "name": "Marvel Meme Pack",
     "price": 99,
     "pack": "Pre-made Packs",
     "description": "5 hand-picked waterproof vinyl stickers, bundled by Hickey.",
@@ -2424,7 +2505,7 @@
     "designCount": 5,
     "badge": "PACK",
     "category": "sticker-pack",
-    "image": "assets/stickers/pre-made-packs/girly-pack-2/01-01-1og6gk-girly-pack-2.webp",
+    "image": "assets/stickers/pre-made-packs/marvel-meme-pack/01-01-1p1qmz-marvel-meme-pack.webp",
     "specs": [
       {
         "label": "Contents",
@@ -2441,9 +2522,9 @@
     ]
   },
   {
-    "id": "stk-pre-made-packs-personality-pack-1",
-    "title": "Personality Pack 1 Pack",
-    "name": "Personality Pack 1 Pack",
+    "id": "stk-pre-made-packs-meme-pack",
+    "title": "Meme Pack",
+    "name": "Meme Pack",
     "price": 99,
     "pack": "Pre-made Packs",
     "description": "5 hand-picked waterproof vinyl stickers, bundled by Hickey.",
@@ -2451,34 +2532,7 @@
     "designCount": 5,
     "badge": "PACK",
     "category": "sticker-pack",
-    "image": "assets/stickers/pre-made-packs/personality-pack-1/01-01-1vyfck-personality-pack-1.webp",
-    "specs": [
-      {
-        "label": "Contents",
-        "value": "5 die-cut stickers"
-      },
-      {
-        "label": "Material",
-        "value": "Waterproof matte vinyl"
-      },
-      {
-        "label": "Category",
-        "value": "Pre-made Packs"
-      }
-    ]
-  },
-  {
-    "id": "stk-pre-made-packs-personality-pack-2",
-    "title": "Personality Pack 2 Pack",
-    "name": "Personality Pack 2 Pack",
-    "price": 99,
-    "pack": "Pre-made Packs",
-    "description": "5 hand-picked waterproof vinyl stickers, bundled by Hickey.",
-    "stickerIds": [],
-    "designCount": 5,
-    "badge": "PACK",
-    "category": "sticker-pack",
-    "image": "assets/stickers/pre-made-packs/personality-pack-2/01-01-1ll-in-personality-pack-2.webp",
+    "image": "assets/stickers/pre-made-packs/meme-pack/01-01-1vyfck-meme-pack.webp",
     "specs": [
       {
         "label": "Contents",
@@ -2564,33 +2618,6 @@
       {
         "label": "Contents",
         "value": "6 die-cut stickers"
-      },
-      {
-        "label": "Material",
-        "value": "Waterproof matte vinyl"
-      },
-      {
-        "label": "Category",
-        "value": "Pre-made Packs"
-      }
-    ]
-  },
-  {
-    "id": "stk-pre-made-packs-superheroes-pack-2",
-    "title": "Superheroes Pack 2 Pack",
-    "name": "Superheroes Pack 2 Pack",
-    "price": 99,
-    "pack": "Pre-made Packs",
-    "description": "5 hand-picked waterproof vinyl stickers, bundled by Hickey.",
-    "stickerIds": [],
-    "designCount": 5,
-    "badge": "PACK",
-    "category": "sticker-pack",
-    "image": "assets/stickers/pre-made-packs/superheroes-pack-2/01-01-1p1qmz-superheroes-pack-2.webp",
-    "specs": [
-      {
-        "label": "Contents",
-        "value": "5 die-cut stickers"
       },
       {
         "label": "Material",
