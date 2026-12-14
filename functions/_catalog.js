@@ -114,11 +114,8 @@ export const PRE_MADE_PACK_CATALOG = Object.fromEntries(
 
 export const STICKER_PRICE_TIERS = [
   { min: 1, max: 4, price: 15 },
-  { min: 5, max: 6, price: 14 },
-  { min: 7, max: 8, price: 13 },
-  { min: 9, max: 10, price: 12 },
-  { min: 11, max: 12, price: 11 },
-  { min: 13, max: Infinity, price: 10 }
+  { min: 5, max: 9, price: 12 },
+  { min: 10, max: Infinity, price: 10 }
 ];
 
 export function stickerUnitPrice(count) {
