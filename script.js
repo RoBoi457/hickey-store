@@ -1371,7 +1371,7 @@ function renderStickerPackFilters() {
     const pillAccent = getPackAccent(pack);
     const pillTone = getPackPillTextTone(pillAccent);
     return '<button class="pack-pill' + (isActive ? ' is-active' : '') + '" type="button" role="tab" data-pack="' + pack + '" data-pill-tone="' + pillTone + '" style="--pill-accent:' + pillAccent + '" aria-selected="' + isActive + '">' + pack + ' <span>' + count + '</span></button>';
-  }).join("") + '<button class="pack-pill" type="button" role="tab" data-pack="Custom Stickers" data-pill-tone="dark" style="--pill-accent:#7c3aed" aria-selected="false">Custom Stickers <span>₹19+</span></button>';
+  }).join("") + '<button class="pack-pill" type="button" role="tab" data-pack="Custom Stickers" data-pill-tone="dark" style="--pill-accent:#7c3aed" aria-selected="false">Custom Stickers</button>';
   positionPackIndicator(false);
 }
 

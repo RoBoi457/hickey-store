@@ -2257,6 +2257,19 @@ html.motion-ready .sticker-category-group.st-category-visible .sticker-card {
 :root[data-theme="dark"] .sticker-stage::before {
   background: linear-gradient(130deg, rgba(255,255,255,.14) 0%, rgba(255,255,255,.02) 40%, transparent 65%);
 }
+/* Dark mode: sticker photos fill the stage like keychains (no glass layer) */
+:root[data-theme="dark"] .sticker-stage {
+  background: #ffffff;
+  border-bottom-color: rgba(255,255,255,.35);
+}
+:root[data-theme="dark"] .sticker-stage::before,
+:root[data-theme="dark"] .sticker-stage::after {
+  display: none;
+  content: none;
+}
+:root[data-theme="dark"] .sticker-stage img {
+  object-fit: cover;
+}
 
 /* --- Scroll & Paint Performance Optimizations (60/120fps) --- */
 /* Disable full-screen SVG feTurbulence overlay that forces repaint on every scroll frame */
