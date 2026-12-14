@@ -1503,7 +1503,7 @@ function renderStickers(options = {}) {
   }).join("");
 
   showcase.insertAdjacentHTML("beforeend",
-    '<section class="sticker-category-group custom-stickers-group" data-category-group="Custom Stickers">' +
+    '<section class="sticker-category-group custom-stickers-group" id="custom-stickers" data-category-group="Custom Stickers">' +
       '<header class="sticker-cat-head sticker-banner-head">' +
         '<h4 class="sr-only">Custom stickers</h4>' +
         '<img class="pack-banner-img" src="assets/banners/custom-stickers.webp?v=' + PACK_BANNER_IMG_VERSION + '" alt="" width="3873" height="1050" loading="lazy" decoding="async" draggable="false">' +
@@ -2630,6 +2630,18 @@ async function finishCustomOrder(withArtwork) {
     }
   });
   document.addEventListener("click", (e) => {
+    const tile = e.target.closest("[data-custom-tile]");
+    if (tile) {
+      e.preventDefault();
+      const goToCustom = () => document.querySelector(".custom-stickers-group")?.scrollIntoView({ behavior: "instant", block: "start" });
+      if (activeCollection !== "stickers") {
+        setActiveCollection("stickers", { scroll: false });
+        setTimeout(goToCustom, 450);
+      } else {
+        goToCustom();
+      }
+      return;
+    }
     const card = e.target.closest("[data-custom-card]");
     if (card) { openCustomSizeModal(null); return; }
     const option = e.target.closest("[data-custom-size-id]");
