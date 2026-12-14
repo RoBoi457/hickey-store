@@ -463,6 +463,8 @@ def build_catalogs(root_dir: Path, sticker_price: int, pack_price: int) -> None:
         normalized_cat = cat_name.lower()
         is_packs_folder = normalized_cat in {"packs", "pack", "sticker packs"}
         is_pre_made_folder = normalized_cat in {"pre-made packs", "premade packs", "pre made packs"}
+        if is_pre_made_folder:
+            continue
         cat_slug = slugify(cat_name)
 
         design_dirs = sorted(

@@ -1285,7 +1285,7 @@ function shuffleArray(items) {
 
 function randomizeStickerOrder() {
   const allItems = window.HickeyStickers?.items || [];
-  const packs = (window.HickeyStickers?.packs || []).filter((p) => p !== "All");
+  const packs = (window.HickeyStickers?.packs || []).filter((p) => p !== "All" && p !== "Pre-made Packs");
   shuffledPackOrder = shuffleArray(packs);
   shuffledByPack = new Map();
   for (const pack of shuffledPackOrder) {
@@ -1323,7 +1323,7 @@ function positionPackIndicator(animate = true) {
 }
 
 function getOrderedFilterPacks() {
-  return ["All", ...shuffledPackOrder];
+  return ["All", ...shuffledPackOrder.filter((pack) => pack !== "Pre-made Packs")];
 }
 
 function setActiveCollection(nextCollection, options = {}) {
@@ -1468,10 +1468,6 @@ function renderStickers(options = {}) {
 
   const direction = options.direction || "up";
   const packsToShow = activeStickerPack === "All" ? [...shuffledPackOrder] : [activeStickerPack];
-  if (activeStickerPack === "All") {
-    const premadeIdx = packsToShow.indexOf("Pre-made Packs");
-    if (premadeIdx >= 0) { packsToShow.splice(premadeIdx, 1); packsToShow.push("Pre-made Packs"); }
-  }
 
   showcase.dataset.slideDir = direction;
   const showAsCards = activeStickerPack === "All";
