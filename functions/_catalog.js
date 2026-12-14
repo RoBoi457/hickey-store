@@ -34,7 +34,7 @@ export const PRE_MADE_PACK_ENTRIES = [
   [
     "stk-pre-made-packs-brands-pack",
     "Brands Pack",
-    99
+    69
   ],
   [
     "stk-pre-made-packs-cartoon-pack",
@@ -44,17 +44,17 @@ export const PRE_MADE_PACK_ENTRIES = [
   [
     "stk-pre-made-packs-characters-pack",
     "Characters Pack",
-    99
+    69
   ],
   [
     "stk-pre-made-packs-daredevil-pack",
     "Daredevil Pack",
-    99
+    69
   ],
   [
     "stk-pre-made-packs-for-fun-s-sake",
     "For Fun's Sake Pack",
-    99
+    69
   ],
   [
     "stk-pre-made-packs-friends-pack",
@@ -64,7 +64,7 @@ export const PRE_MADE_PACK_ENTRIES = [
   [
     "stk-pre-made-packs-game-of-thrones-pack",
     "Game of Thrones Pack",
-    99
+    69
   ],
   [
     "stk-pre-made-packs-girly-pack",
@@ -84,22 +84,22 @@ export const PRE_MADE_PACK_ENTRIES = [
   [
     "stk-pre-made-packs-marvel-meme-pack",
     "Marvel Meme Pack",
-    99
+    69
   ],
   [
     "stk-pre-made-packs-meme-pack",
     "Meme Pack",
-    99
+    69
   ],
   [
     "stk-pre-made-packs-shinchan-pack",
     "Shinchan Pack",
-    99
+    79
   ],
   [
     "stk-pre-made-packs-spider-pack",
     "Spider Pack",
-    99
+    69
   ],
   [
     "stk-pre-made-packs-superheroes-pack",
@@ -109,7 +109,7 @@ export const PRE_MADE_PACK_ENTRIES = [
   [
     "stk-pre-made-packs-we-bare-bears-pack",
     "We Bare Bears Pack",
-    99
+    79
   ]
 ];
 
