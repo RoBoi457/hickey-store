@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Titan+One&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=1797241067">
+    <link rel="stylesheet" href="styles.css?v=1797241430">
     <script>
       try {
         if (localStorage.getItem("hickey-theme") === "dark") {
@@ -24,7 +24,7 @@
     <script src="stickers-catalog.js?v=1797172795" defer></script>
     <script src="product-gallery.js?v=1797172795" defer></script>
     <script src="auth-client.js?v=1796090000" defer></script>
-    <script src="script.js?v=1797241067" defer></script>
+    <script src="script.js?v=1797241430" defer></script>
   </head>
   <body>
     <div class="page-glow" aria-hidden="true"></div>
@@ -47,9 +47,6 @@
       <a class="nav-item" href="#treasury" aria-label="Shop the treasury" title="Shop">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 8h15l1.2 12a1 1 0 0 1-1 1.1H4.3a1 1 0 0 1-1-1.1zM8 8V6a4 4 0 0 1 8 0v2"/><path d="M9 12v.2M15 12v.2"/></svg>
       </a>
-      <button class="nav-item" id="float-nav-search" type="button" aria-label="Search stickers and keychains" title="Search">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.3 15.3 20.5 20.5"/></svg>
-      </button>
       <a class="nav-item" href="#faq" aria-label="Frequently asked questions" title="FAQs">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.7 9a2.35 2.35 0 1 1 3.55 2.03c-.8.46-1.25.96-1.25 1.97M12 16.5v.1"/></svg>
       </a>
@@ -64,6 +61,18 @@
         <span class="bag-count" id="bag-count" aria-live="polite" hidden>0</span>
       </button>
     </nav>
+    <div class="float-search" id="float-search" hidden>
+      <button class="float-search-toggle" id="float-search-toggle" type="button" aria-label="Search stickers and keychains" aria-expanded="false" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.3 15.3 20.5 20.5"/></svg>
+      </button>
+      <div class="float-search-panel" id="float-search-panel" hidden>
+        <svg class="site-search-icon" viewBox="0 0 24 24" aria-hidden="true" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.3 15.3 20.5 20.5"/></svg>
+        <input id="float-search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search stickers &amp; keychains" aria-label="Search stickers and keychains">
+        <button id="float-search-go" type="button">Search</button>
+        <button id="float-search-close" type="button" aria-label="Close search">×</button>
+        <div class="float-search-suggest" id="float-search-suggest" role="listbox" aria-label="Search suggestions" hidden></div>
+      </div>
+    </div>
 
     <main>
       <section class="hero section-wrap" id="home">

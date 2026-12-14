@@ -2353,10 +2353,106 @@ function submitSmartSearch() {
 })();
 applyCommissionContext();
 
-/* Floating-nav search button: jump to the search box from anywhere */
-document.getElementById("float-nav-search")?.addEventListener("click", () => {
-  const box = document.getElementById("site-search");
-  const input = document.getElementById("site-search-input");
-  box?.scrollIntoView({ behavior: "smooth", block: "center" });
-  setTimeout(() => { input?.focus({ preventScroll: true }); input?.select(); }, 550);
-});
+/* ---- Floating top-right search (appears after scrolling past the main search bar) ---- */
+(function initFloatSearch() {
+  const wrap = document.getElementById("float-search");
+  const mainSearch = document.getElementById("site-search");
+  if (!wrap || !mainSearch) return;
+  const toggle = document.getElementById("float-search-toggle");
+  const panel = document.getElementById("float-search-panel");
+  const input = document.getElementById("float-search-input");
+  const suggest = document.getElementById("float-search-suggest");
+  let floatItems = [];
+  let floatHighlight = -1;
+  let floatDebounce = null;
+
+  function openFloatSearch() {
+    wrap.classList.add("is-open");
+    wrap.hidden = false;
+    if (panel) panel.hidden = false;
+    if (toggle) toggle.setAttribute("aria-expanded", "true");
+    setTimeout(() => input?.focus(), 30);
+  }
+  function closeFloatSearch() {
+    wrap.classList.remove("is-open");
+    if (panel) panel.hidden = true;
+    if (suggest) suggest.hidden = true;
+    if (toggle) toggle.setAttribute("aria-expanded", "false");
+  }
+  function renderFloatSuggest(items) {
+    floatItems = items;
+    floatHighlight = -1;
+    if (!suggest) return;
+    suggest.innerHTML = "";
+    if (!items.length) {
+      const empty = document.createElement("div");
+      empty.className = "search-suggest-empty";
+      empty.textContent = "No matches — try “pokemon”, “cat” or “anime”.";
+      suggest.append(empty);
+    } else {
+      items.forEach((item) => {
+        const row = document.createElement("button");
+        row.type = "button";
+        row.className = "search-suggest-item";
+        row.setAttribute("role", "option");
+        row.innerHTML = `<img src="${escapeHtml(item.img)}" alt=""><span><span class="search-suggest-name">${escapeHtml(item.name)}</span><span class="search-suggest-meta">${escapeHtml(item.pack)}${item.price ? " · " + escapeHtml(item.price) : ""}</span></span><span class="search-type${item.type === "keychain" ? " is-keychain" : ""}">${item.type === "keychain" ? "Keychain" : "Sticker"}</span>`;
+        row.addEventListener("click", () => { closeFloatSearch(); navigateToSearchItem(item); });
+        suggest.append(row);
+      });
+    }
+    suggest.hidden = false;
+  }
+  function submitFloatSearch() {
+    const q = (input?.value || "").trim();
+    if (!q) return;
+    const mainInput = document.getElementById("site-search-input");
+    if (mainInput) mainInput.value = q;
+    closeFloatSearch();
+    submitSmartSearch();
+  }
+
+  toggle?.addEventListener("click", openFloatSearch);
+  document.getElementById("float-search-close")?.addEventListener("click", closeFloatSearch);
+  document.getElementById("float-search-go")?.addEventListener("click", submitFloatSearch);
+  input?.addEventListener("input", () => {
+    const q = input.value.trim();
+    clearTimeout(floatDebounce);
+    floatDebounce = setTimeout(() => {
+      if (q.length < 2) { if (suggest) suggest.hidden = true; return; }
+      renderFloatSuggest(runSmartSearch(q).slice(0, 6));
+    }, 130);
+  });
+  input?.addEventListener("keydown", (e) => {
+    if (suggest && !suggest.hidden && floatItems.length) {
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        floatHighlight = e.key === "ArrowDown"
+          ? Math.min(floatHighlight + 1, floatItems.length - 1)
+          : Math.max(floatHighlight - 1, 0);
+        [...suggest.querySelectorAll(".search-suggest-item")].forEach((row, idx) => row.classList.toggle("is-highlight", idx === floatHighlight));
+        return;
+      }
+      if (e.key === "Enter" && floatHighlight >= 0) {
+        e.preventDefault();
+        const item = floatItems[floatHighlight];
+        closeFloatSearch();
+        navigateToSearchItem(item);
+        return;
+      }
+    }
+    if (e.key === "Enter") { e.preventDefault(); submitFloatSearch(); }
+    if (e.key === "Escape") closeFloatSearch();
+  });
+  document.addEventListener("click", (e) => {
+    if (wrap.classList.contains("is-open") && !e.target.closest(".float-search")) closeFloatSearch();
+  });
+
+  /* Show only after the main search bar has scrolled out of view (above) */
+  const observer = new IntersectionObserver((entries) => {
+    const entry = entries[0];
+    const pastMainSearch = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+    wrap.hidden = !pastMainSearch;
+    if (!pastMainSearch) closeFloatSearch();
+  }, { threshold: 0 });
+  observer.observe(mainSearch);
+})();
