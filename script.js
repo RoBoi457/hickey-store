@@ -1363,6 +1363,7 @@ function renderStickerPackFilters() {
     return '<button class="pack-pill' + (isActive ? ' is-active' : '') + '" type="button" role="tab" data-pack="' + pack + '" data-pill-tone="' + pillTone + '" style="--pill-accent:' + pillAccent + '" aria-selected="' + isActive + '">' + pack + ' <span>' + count + '</span></button>';
   }).join("") + '<button class="pack-pill" type="button" role="tab" data-pack="Custom Stickers" data-pill-tone="dark" style="--pill-accent:#7c3aed" aria-selected="false">Custom Stickers</button>';
   positionPackIndicator(false);
+  renderStickyPackPills();
 }
 
 function renderStickerCardMarkup(item, index) {
@@ -1586,6 +1587,7 @@ document.addEventListener("click", (event) => {
       btn.classList.toggle("is-active", isAct);
       btn.setAttribute("aria-selected", String(isAct));
     });
+    renderStickyPackPills();
     positionPackIndicator(false);
     renderStickers({ direction });
     document.querySelector("#sticker-showcase .sticker-category-group")?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -2294,7 +2296,7 @@ function navigateToSearchItem(item) {
   }
 }
 function submitSmartSearch() {
-  const q = (searchInputEl?.value || "").trim();
+  const q = (searchInputEl?.value || document.getElementById("float-search-input")?.value || "").trim();
   if (!q) return;
   hideSearchSuggest();
   const results = runSmartSearch(q);
@@ -2329,7 +2331,7 @@ function submitSmartSearch() {
   searchResultsEl = document.getElementById("search-results");
   searchGridEl = document.getElementById("search-results-grid");
   searchTitleEl = document.getElementById("search-results-title");
-  if (!searchInputEl || !searchSuggestEl || !searchResultsEl) return;
+  if (!searchResultsEl) return;
   let debounce = null;
   const renderSuggest = (items) => {
     suggestItemsCache = items;
@@ -2355,7 +2357,7 @@ function submitSmartSearch() {
     searchSuggestEl.hidden = false;
     searchInputEl.setAttribute("aria-expanded", "true");
   };
-  searchInputEl.addEventListener("input", () => {
+  searchInputEl?.addEventListener("input", () => {
     const q = searchInputEl.value.trim();
     if (searchClearBtn) searchClearBtn.hidden = !q;
     clearTimeout(debounce);
@@ -2364,7 +2366,7 @@ function submitSmartSearch() {
       renderSuggest(runSmartSearch(q).slice(0, 6));
     }, 130);
   });
-  searchInputEl.addEventListener("keydown", (e) => {
+  searchInputEl?.addEventListener("keydown", (e) => {
     if (!searchSuggestEl.hidden && suggestItemsCache.length) {
       if (e.key === "ArrowDown" || e.key === "ArrowUp") {
         e.preventDefault();
@@ -2387,7 +2389,7 @@ function submitSmartSearch() {
   searchClearBtn?.addEventListener("click", () => { searchInputEl.value = ""; if (searchClearBtn) searchClearBtn.hidden = true; hideSearchSuggest(); clearSearchView(); setActiveCollection(activeCollection, { scroll: false }); });
   document.getElementById("search-results-clear")?.addEventListener("click", () => { clearSearchView(); setActiveCollection(activeCollection, { scroll: false }); });
   document.addEventListener("click", (e) => {
-    if (!searchSuggestEl.hidden && !e.target.closest(".site-search-box")) hideSearchSuggest();
+    if (searchSuggestEl && !searchSuggestEl.hidden && !e.target.closest(".site-search-box")) hideSearchSuggest();
   });
 })();
 applyCommissionContext();
@@ -2691,3 +2693,39 @@ async function refreshStockBadges() {
   } catch (_) {}
 }
 refreshStockBadges();
+/* ---- Sticky top-centre pack filter bar (visible after scrolling past the main filter bar) ---- */
+function renderStickyPackPills() {
+  const mainWrap = document.getElementById("sticker-pack-filters");
+  const stickyWrap = document.getElementById("sticky-pack-filters");
+  if (!mainWrap || !stickyWrap) return;
+  stickyWrap.innerHTML = "";
+  mainWrap.querySelectorAll(".pack-pill").forEach((pill) => stickyWrap.appendChild(pill.cloneNode(true)));
+}
+function updateStickyPackBar() {
+  const bar = document.getElementById("sticky-pack-bar");
+  const toolbar = document.querySelector(".stickers-toolbar");
+  const panel = document.getElementById("panel-stickers");
+  if (!bar || !toolbar || !panel) return;
+  const past = !panel.hidden && toolbar.getBoundingClientRect().bottom < 0;
+  bar.classList.toggle("is-visible", past);
+  bar.setAttribute("aria-hidden", String(!past));
+}
+(function initStickyPackBar() {
+  const stickyWrap = document.getElementById("sticky-pack-filters");
+  stickyWrap?.addEventListener("click", (e) => {
+    const pill = e.target.closest(".pack-pill");
+    if (!pill) return;
+    document.querySelector(`#sticker-pack-filters .pack-pill[data-pack="${pill.dataset.pack}"]`)?.click();
+  });
+  let ticking = false;
+  window.addEventListener("scroll", () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => { ticking = false; updateStickyPackBar(); });
+  }, { passive: true });
+  const toolbar = document.querySelector(".stickers-toolbar");
+  if (toolbar && "IntersectionObserver" in window) {
+    new IntersectionObserver(updateStickyPackBar, { threshold: 0 }).observe(toolbar);
+  }
+  updateStickyPackBar();
+})();
