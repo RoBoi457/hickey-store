@@ -1012,6 +1012,27 @@ html.motion-ready .faq-item.snap-tile.is-snapped {
   background: transparent;
   cursor: pointer;
 }
+.theme-slider-icon { position: relative; z-index: 2; display: grid; width: 20px; height: 20px; place-items: center; color: #6e788a; transition: color .25s ease; }
+.theme-slider-icon svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.theme-slider[aria-checked="false"] .theme-sun { color: var(--ink); }
+.theme-slider[aria-checked="true"] .theme-moon { color: #fff; }
+.theme-slider-thumb {
+  position: absolute;
+  z-index: 1;
+  top: 3px;
+  left: 3px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.96);
+  box-shadow: 0 3px 10px rgba(18,26,43,.14);
+  transition: transform .32s cubic-bezier(.2,.85,.25,1), background .28s ease;
+}
+.theme-slider[aria-checked="true"] .theme-slider-thumb {
+  transform: translateX(32px);
+  background: var(--red);
+  box-shadow: 0 3px 12px rgba(237,36,66,.35);
+}
 .theme-housing-divider { flex: 0 0 auto; width: 1px; height: 22px; margin: 0 3px; background: rgba(18,26,43,.16); }
 :root[data-theme="dark"] .theme-housing-divider { background: rgba(255,255,255,.18); }
 .theme-search-btn {
@@ -1039,7 +1060,7 @@ html.motion-ready .faq-item.snap-tile.is-snapped {
   overflow: hidden;
   opacity: 0;
   visibility: hidden;
-  transition: width .38s cubic-bezier(.2,.8,.2,1), opacity .25s ease, visibility .38s;
+  transition: width .68s cubic-bezier(.22,1,.36,1), opacity .45s ease, visibility .68s;
 }
 .theme-search-panel.is-open {
   width: min(340px, calc(100vw - 150px));
@@ -1093,7 +1114,9 @@ html.motion-ready .faq-item.snap-tile.is-snapped {
   cursor: pointer;
 }
 :root[data-theme="dark"] #float-search-close { background: rgba(255,255,255,.1); }
+@keyframes suggestIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 .theme-housing .float-search-suggest {
+  animation: suggestIn .22s ease;
   position: absolute;
   left: 0;
   top: calc(100% + 8px);
