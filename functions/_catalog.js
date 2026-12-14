@@ -555,11 +555,6 @@ export const STICKER_ENTRIES = [
     15
   ],
   [
-    "stk-music-ac-dc",
-    "AC DC",
-    15
-  ],
-  [
     "stk-music-arijit-singh",
     "Arijit Singh",
     15

@@ -4423,6 +4423,25 @@ html.motion-ready .sticker-category-group.st-category-visible .sticker-card {
 .custom-size-option.is-selected { border-color: #ed2442; background: rgba(237,36,66,.1); }
 .custom-size-note { margin-top: 14px; font-size: 12px; color: var(--muted); line-height: 1.5; }
 
+.custom-size-step[hidden] { display: none !important; }
+.custom-upload-title { font-family: var(--serif); font-size: 28px; line-height: 1.1; margin-top: 10px; }
+.custom-size-back {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 2px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.custom-upload-actions { display: flex; gap: 10px; margin-top: 18px; }
+.custom-upload-actions .button { flex: 1; min-height: 50px; }
+.custom-upload-actions .button-outline { border: 1.5px solid rgba(18,26,43,.28); background: transparent; color: #14213d; }
+:root[data-theme="dark"] .custom-upload-actions .button-outline { border-color: rgba(255,255,255,.35); color: #eef2fb; }
+
 /* Basket line price breakdown */
 .basket-line .basket-unit {
   display: block;

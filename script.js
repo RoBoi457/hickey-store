@@ -1371,7 +1371,7 @@ function renderStickerPackFilters() {
     const pillAccent = getPackAccent(pack);
     const pillTone = getPackPillTextTone(pillAccent);
     return '<button class="pack-pill' + (isActive ? ' is-active' : '') + '" type="button" role="tab" data-pack="' + pack + '" data-pill-tone="' + pillTone + '" style="--pill-accent:' + pillAccent + '" aria-selected="' + isActive + '">' + pack + ' <span>' + count + '</span></button>';
-  }).join("");
+  }).join("") + '<button class="pack-pill" type="button" role="tab" data-pack="Custom Stickers" data-pill-tone="dark" style="--pill-accent:#7c3aed" aria-selected="false">Custom Stickers <span>₹19+</span></button>';
   positionPackIndicator(false);
 }
 
@@ -1584,6 +1584,10 @@ document.addEventListener("click", (event) => {
   const packBtn = event.target.closest("[data-pack]");
   if (packBtn) {
     const nextPack = packBtn.dataset.pack;
+    if (nextPack === "Custom Stickers") {
+      document.querySelector(".custom-stickers-group")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
     if (nextPack === activeStickerPack) return;
     const ordered = getOrderedFilterPacks();
     const prevIdx = ordered.indexOf(activeStickerPack);
@@ -2508,13 +2512,68 @@ applyCommissionContext();
   });
 })();
 
-/* ---- Custom sticker size picker ---- */
+/* ---- Custom sticker size picker + artwork upload ---- */
+var customUploadFiles = [];
+var selectedCustomSizeId = null;
+function showCustomStep(step) {
+  const sizesStep = document.getElementById("custom-size-step-sizes");
+  const uploadStep = document.getElementById("custom-size-step-upload");
+  if (sizesStep) sizesStep.hidden = step !== "sizes";
+  if (uploadStep) uploadStep.hidden = step !== "upload";
+}
+function clearCustomUploads() {
+  customUploadFiles.forEach((entry) => URL.revokeObjectURL(entry.url));
+  customUploadFiles = [];
+  const input = document.getElementById("custom-upload-input");
+  if (input) input.value = "";
+  renderCustomUploadThumbs();
+  const note = document.getElementById("custom-upload-note");
+  if (note) note.textContent = "";
+}
+function renderCustomUploadThumbs() {
+  const list = document.getElementById("custom-upload-list");
+  if (!list) return;
+  list.innerHTML = "";
+  customUploadFiles.forEach((entry, idx) => {
+    const thumb = document.createElement("div");
+    thumb.className = "contact-attach-thumb";
+    const img = document.createElement("img");
+    img.src = entry.url;
+    img.alt = entry.file.name;
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.textContent = "×";
+    remove.setAttribute("aria-label", "Remove " + entry.file.name);
+    remove.addEventListener("click", () => {
+      URL.revokeObjectURL(entry.url);
+      customUploadFiles.splice(idx, 1);
+      renderCustomUploadThumbs();
+    });
+    thumb.append(img, remove);
+    list.append(thumb);
+  });
+}
+function addCustomUploadFiles(fileList) {
+  const note = document.getElementById("custom-upload-note");
+  const incoming = [...(fileList || [])].filter((f) => f.type && f.type.startsWith("image/"));
+  if (!incoming.length) { if (note) note.textContent = "Please choose image files (PNG or JPG)."; return; }
+  for (const file of incoming) {
+    if (customUploadFiles.length >= 4) { if (note) note.textContent = "You can attach up to 4 images."; break; }
+    if (file.size > 12 * 1024 * 1024) { if (note) note.textContent = `"${file.name}" is too large — max 12MB per image.`; continue; }
+    customUploadFiles.push({ file, url: URL.createObjectURL(file) });
+  }
+  if (note) note.textContent = "";
+  renderCustomUploadThumbs();
+}
 function openCustomSizeModal(preselectId) {
   const layer = document.getElementById("custom-size-layer");
   if (!layer) return;
+  selectedCustomSizeId = preselectId || null;
   document.querySelectorAll(".custom-size-option").forEach((btn) => {
     btn.classList.toggle("is-selected", btn.dataset.customSizeId === preselectId);
   });
+  clearCustomUploads();
+  showCustomStep("sizes");
   layer.classList.add("is-open");
   layer.setAttribute("aria-hidden", "false");
   document.body.classList.add("modal-open");
@@ -2527,6 +2586,44 @@ function closeCustomSizeModal() {
   layer.setAttribute("aria-hidden", "true");
   document.body.classList.remove("modal-open");
 }
+function selectCustomSize(id) {
+  selectedCustomSizeId = id;
+  document.querySelectorAll(".custom-size-option").forEach((btn) => {
+    btn.classList.toggle("is-selected", btn.dataset.customSizeId === id);
+  });
+  const size = CUSTOM_STICKER_SIZES.find((s) => s.id === id);
+  const label = document.getElementById("custom-upload-size-label");
+  if (label) label.textContent = size ? `${size.size} custom sticker` : "custom sticker";
+  showCustomStep("upload");
+}
+async function finishCustomOrder(withArtwork) {
+  const id = selectedCustomSizeId;
+  if (!id) return;
+  const size = CUSTOM_STICKER_SIZES.find((s) => s.id === id);
+  const user = window.HickeyAuth?.user;
+  if (withArtwork && customUploadFiles.length) {
+    try {
+      const atts = [];
+      for (const entry of customUploadFiles) atts.push(await compressOneContactImage(entry.file));
+      await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          type: "custom",
+          message: `Custom sticker artwork for ${size ? size.size : id} (${id})`,
+          name: user?.name || "",
+          email: user?.email || "",
+          quantity: "1",
+          context: "stickers",
+          attachments: atts.filter(Boolean)
+        })
+      });
+    } catch (err) {}
+  }
+  closeCustomSizeModal();
+  addToBasket(id);
+  if (user) openDrawer();
+}
 (function initCustomSizeModal() {
   const layer = document.getElementById("custom-size-layer");
   if (!layer) return;
@@ -2534,20 +2631,26 @@ function closeCustomSizeModal() {
   layer.addEventListener("click", (e) => { if (e.target === layer) closeCustomSizeModal(); });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && layer.classList.contains("is-open")) closeCustomSizeModal();
-  });
-  document.addEventListener("click", (e) => {
-    const card = e.target.closest("[data-custom-card]");
-    if (card) { openCustomSizeModal(null); return; }
-    const option = e.target.closest("[data-custom-size-id]");
-    if (option) {
-      closeCustomSizeModal();
-      addToBasket(option.dataset.customSizeId);
-    }
-  });
-  document.addEventListener("keydown", (e) => {
     if ((e.key === "Enter" || e.key === " ") && e.target.closest?.("[data-custom-card]")) {
       e.preventDefault();
       openCustomSizeModal(null);
     }
   });
+  document.addEventListener("click", (e) => {
+    const card = e.target.closest("[data-custom-card]");
+    if (card) { openCustomSizeModal(null); return; }
+    const option = e.target.closest("[data-custom-size-id]");
+    if (option) { selectCustomSize(option.dataset.customSizeId); }
+  });
+  const uploadInput = document.getElementById("custom-upload-input");
+  const uploadZone = document.getElementById("custom-upload-zone");
+  uploadInput?.addEventListener("change", () => { addCustomUploadFiles(uploadInput.files); uploadInput.value = ""; });
+  if (uploadZone) {
+    ["dragenter", "dragover"].forEach((name) => uploadZone.addEventListener(name, (e) => { e.preventDefault(); uploadZone.classList.add("is-dragover"); }));
+    ["dragleave", "drop"].forEach((name) => uploadZone.addEventListener(name, (e) => { e.preventDefault(); uploadZone.classList.remove("is-dragover"); }));
+    uploadZone.addEventListener("drop", (e) => addCustomUploadFiles(e.dataTransfer?.files));
+  }
+  document.getElementById("custom-upload-back")?.addEventListener("click", () => showCustomStep("sizes"));
+  document.getElementById("custom-upload-skip")?.addEventListener("click", () => finishCustomOrder(false));
+  document.getElementById("custom-upload-continue")?.addEventListener("click", () => finishCustomOrder(true));
 })();
