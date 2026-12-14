@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Titan+One&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=1797193496">
+    <link rel="stylesheet" href="styles.css?v=1797240529">
     <script>
       try {
         if (localStorage.getItem("hickey-theme") === "dark") {
@@ -24,7 +24,7 @@
     <script src="stickers-catalog.js?v=1797172795" defer></script>
     <script src="product-gallery.js?v=1797172795" defer></script>
     <script src="auth-client.js?v=1796090000" defer></script>
-    <script src="script.js?v=1797191860" defer></script>
+    <script src="script.js?v=1797240529" defer></script>
   </head>
   <body>
     <div class="page-glow" aria-hidden="true"></div>
@@ -88,6 +88,17 @@
           <p class="treasury-description">We made your inside jokes and memes wearable! Carry them around with you to celebrate the moments and people that make your campus feel like yours.</p>
         </div>
 
+        <div class="site-search" id="site-search">
+          <div class="site-search-box">
+            <svg class="site-search-icon" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+            <input id="site-search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search stickers &amp; keychains — try “pokemon” or “pikachu”" aria-label="Search stickers and keychains" aria-expanded="false" aria-controls="site-search-suggest">
+            <button id="site-search-clear" type="button" aria-label="Clear search" hidden>×</button>
+            <button id="site-search-btn" type="button">Search</button>
+            <div class="site-search-suggest" id="site-search-suggest" role="listbox" aria-label="Search suggestions" hidden></div>
+          </div>
+          <p class="site-search-hint">Smart search — related designs count too, so “pokemon” also finds Pikachu and friends.</p>
+        </div>
+
         <div class="collection-bar-wrap" id="collection-bar-wrap">
           <div class="collection-bar" role="tablist" aria-label="Shop categories">
             <button class="collection-tab is-active" type="button" role="tab" aria-selected="true" data-collection-tab="keychains" data-switch-collection="keychains">
@@ -101,6 +112,42 @@
             </button>
           </div>
         </div>
+
+        <div class="promo-tiles" aria-label="Custom die-cuts, bundle and save, and gift drops">
+            <button class="promo-tile promo-tile--custom" type="button" data-contact-type="custom" aria-label="Custom die-cuts: send us your design">
+              <span class="promo-title">Your Idea,<br><em>Your Sticker.</em></span>
+              <span class="custom-timer-chip" data-custom-timer hidden>Custom stickers close in <strong data-custom-timer-text>72:00:00</strong></span>
+              <span class="promo-visual">
+                <img class="promo-photo promo-photo--laptop" src="assets/stickers/cartoons/acha/02-02-1b6mc3-hickey-laptop-sticker-inward-1.webp" alt="" loading="lazy" decoding="async">
+                <span class="promo-dropcard">
+                  <span class="promo-dropzone">
+                    <span class="promo-drop-arrow" aria-hidden="true">↑</span>
+                    <strong>DROP ARTWORK</strong>
+                    <small>PHOTO • MEME • SKETCH</small>
+                  </span>
+                  <span class="promo-drop-meta"><strong>CUSTOM DIE-CUT VINYL</strong><small>WATERPROOF • MATTE FINISH</small></span>
+                </span>
+                <img class="promo-sticker promo-sticker--skull" src="assets/stickers/featured/skulltimate/01-01-1ilw0k-12.webp" alt="" loading="lazy" decoding="async">
+                <img class="promo-sticker promo-sticker--dora" src="assets/stickers/cartoons/acha/01-01-1jei-z-doraemon-smiling-sticker-on-white-1.webp" alt="" loading="lazy" decoding="async">
+              </span>
+            </button>
+            <a class="promo-tile promo-tile--bundle" href="#sticker-showcase" aria-label="Bundle and save: buy 5 to 9 stickers for 12 rupees each, 10 or more for 10 rupees each">
+              <span class="promo-title">Stack &amp; Save.</span>
+              <span class="promo-visual promo-visual--prices">
+                <span class="promo-pricebar"><span><strong>BUY 1 - 4</strong><small>ANY DESIGNS ACROSS STICKERS</small></span><span class="promo-price">FOR <b>₹15</b> <em>/piece</em></span></span>
+                <span class="promo-pricebar is-mint"><span><span class="promo-tag">SAVE 20%</span><strong>BUY 5 - 9</strong><small>ANY DESIGNS ACROSS STICKERS</small></span><span class="promo-price">FOR <b>₹12</b> <em>/piece</em></span></span>
+                <span class="promo-pricebar is-best"><span><span class="promo-tag is-lime">BEST VALUE</span><strong>BUY 10+</strong><small>ANY DESIGNS ACROSS STICKERS</small></span><span class="promo-price">FOR <b>₹10</b> <em>/piece</em></span></span>
+              </span>
+            </a>
+            <a class="promo-tile promo-tile--gift" href="#treasury" data-switch-collection="keychains" aria-label="Gift drops: cool gifts for your favourite people, stickers and keychains ready to gift">
+              <span class="promo-title">Cool Gifts<br><em>for your favorite people.</em></span>
+              <span class="promo-visual">
+                <img class="promo-photo promo-photo--gift-left" src="assets/keychain-products-opt/08-baddie.jpg" alt="" loading="lazy" decoding="async">
+                <img class="promo-photo promo-photo--gift-right" src="assets/keychain-products-opt/14-clinger-cat-club.jpg" alt="" loading="lazy" decoding="async">
+                <img class="promo-sticker promo-sticker--daaa" src="assets/stickers/anime/daaaaamn/01-01-1udi6d-12.webp" alt="" loading="lazy" decoding="async">
+              </span>
+            </a>
+          </div>
 
         <div class="collection-panel" id="panel-keychains" data-collection-panel="keychains">
           <div class="collection-subhead" id="keychains">
@@ -171,41 +218,6 @@
         </div>
 
         <div class="collection-panel" id="panel-stickers" data-collection-panel="stickers" hidden>
-          <div class="promo-tiles" aria-label="Custom die-cuts, bundle and save, and gift drops">
-            <button class="promo-tile promo-tile--custom" type="button" data-contact-type="custom" aria-label="Custom die-cuts: send us your design">
-              <span class="promo-title">Your Idea,<br><em>Your Sticker.</em></span>
-              <span class="promo-visual">
-                <img class="promo-photo promo-photo--laptop" src="assets/stickers/cartoons/acha/02-02-1b6mc3-hickey-laptop-sticker-inward-1.webp" alt="" loading="lazy" decoding="async">
-                <span class="promo-dropcard">
-                  <span class="promo-dropzone">
-                    <span class="promo-drop-arrow" aria-hidden="true">↑</span>
-                    <strong>DROP ARTWORK</strong>
-                    <small>PHOTO • MEME • SKETCH</small>
-                  </span>
-                  <span class="promo-drop-meta"><strong>CUSTOM DIE-CUT VINYL</strong><small>WATERPROOF • MATTE FINISH</small></span>
-                </span>
-                <img class="promo-sticker promo-sticker--skull" src="assets/stickers/featured/skulltimate/01-01-1ilw0k-12.webp" alt="" loading="lazy" decoding="async">
-                <img class="promo-sticker promo-sticker--dora" src="assets/stickers/cartoons/acha/01-01-1jei-z-doraemon-smiling-sticker-on-white-1.webp" alt="" loading="lazy" decoding="async">
-              </span>
-            </button>
-            <a class="promo-tile promo-tile--bundle" href="#sticker-showcase" aria-label="Bundle and save: buy 5 to 9 stickers for 12 rupees each, 10 or more for 10 rupees each">
-              <span class="promo-title">Stack &amp; Save.</span>
-              <span class="promo-visual promo-visual--prices">
-                <span class="promo-pricebar"><span><strong>BUY 1 - 4</strong><small>ANY DESIGNS ACROSS DROPS</small></span><span class="promo-price">FOR <b>₹15</b> <em>/piece</em></span></span>
-                <span class="promo-pricebar is-mint"><span><span class="promo-tag">SAVE 20%</span><strong>BUY 5 - 9</strong><small>ANY DESIGNS ACROSS DROPS</small></span><span class="promo-price">FOR <b>₹12</b> <em>/piece</em></span></span>
-                <span class="promo-pricebar is-best"><span><span class="promo-tag is-lime">BEST VALUE</span><strong>BUY 10+</strong><small>ANY DESIGNS ACROSS DROPS</small></span><span class="promo-price">FOR <b>₹10</b> <em>/piece</em></span></span>
-              </span>
-            </a>
-            <a class="promo-tile promo-tile--gift" href="#treasury" data-switch-collection="keychains" aria-label="Gift drops: cool gifts for your favourite people, stickers and keychains ready to gift">
-              <span class="promo-title">Cool Gifts<br><em>for your favorite people.</em></span>
-              <span class="promo-visual">
-                <img class="promo-photo promo-photo--gift-left" src="assets/keychain-products-opt/08-baddie.jpg" alt="" loading="lazy" decoding="async">
-                <img class="promo-photo promo-photo--gift-right" src="assets/keychain-products-opt/14-clinger-cat-club.jpg" alt="" loading="lazy" decoding="async">
-                <img class="promo-sticker promo-sticker--daaa" src="assets/stickers/anime/daaaaamn/01-01-1udi6d-12.webp" alt="" loading="lazy" decoding="async">
-              </span>
-            </a>
-          </div>
-
           <div class="collection-subhead" id="stickers">
             <div>
               <span class="collection-kicker">DIE-CUT VINYL DROPS</span>
@@ -218,6 +230,14 @@
           </div>
 
           <div class="sticker-showcase" id="sticker-showcase"></div>
+        </div>
+
+        <div class="search-results" id="search-results" hidden>
+          <div class="search-results-head">
+            <h3 id="search-results-title">Results</h3>
+            <button id="search-results-clear" type="button">Clear search ✕</button>
+          </div>
+          <div class="search-results-grid" id="search-results-grid"></div>
         </div>
       </section>
 
@@ -274,10 +294,11 @@
 
           <div class="join-commission">
             <div class="join-commission-copy">
-              <span class="join-commission-kicker">ONE-OFF COMMISSIONS</span>
-              <h3>Your design.<br><em>Made once.</em></h3>
-              <p>Send finished artwork, a rough sketch, or a reference. We’ll proof it with you and press a small, exclusive run — the design stays yours.</p>
-              <ul class="join-commission-points">
+              <span class="join-commission-kicker" id="commission-kicker">ONE-OFF COMMISSIONS</span>
+              <span class="custom-timer-chip" data-custom-timer hidden>Custom stickers close in <strong data-custom-timer-text>72:00:00</strong></span>
+              <h3 id="commission-title">Your design.<br><em>Made once.</em></h3>
+              <p id="commission-copy">Send finished artwork, a rough sketch, or a reference. We’ll proof it with you and press a small, exclusive run — the design stays yours.</p>
+              <ul class="join-commission-points" id="commission-points">
                 <li>Finished artwork, sketch, or reference</li>
                 <li>You approve the proof before we print</li>
                 <li>Limited run · quote within 24 hours</li>
@@ -318,6 +339,16 @@
             <input id="contact-name" name="name" autocomplete="name" maxlength="100" placeholder="What should we call you?">
             <label class="contact-field-label" for="contact-quantity" id="contact-quantity-label" hidden>Small production run <span>(rough estimate)</span></label>
             <input id="contact-quantity" name="quantity" type="number" min="2" max="100" placeholder="How many pieces?" hidden>
+          </div>
+          <div class="contact-attach" id="contact-attach-wrap" hidden>
+            <span class="contact-field-label" id="contact-attach-label">Attach your artwork <span>(images, optional)</span></span>
+            <label class="contact-dropzone" id="contact-dropzone">
+              <input type="file" id="contact-files" accept="image/*" multiple hidden>
+              <span class="contact-dropzone-title">Drag images here or tap to attach</span>
+              <span class="contact-dropzone-sub">PNG or JPG · up to 4 images</span>
+            </label>
+            <div class="contact-attach-list" id="contact-attach-list"></div>
+            <p class="contact-attach-note" id="contact-attach-note" role="status"></p>
           </div>
           <button class="button button-dark contact-submit" id="contact-submit" type="submit">Send</button>
           <p class="contact-note" id="contact-note" role="status">Your message goes directly to our team in our store dashboard.</p>

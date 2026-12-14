@@ -273,6 +273,27 @@
         content.style.whiteSpace = "pre-wrap";
         content.style.lineHeight = "1.5";
         content.style.fontSize = "13px";
+        let attachments = [];
+        try { attachments = JSON.parse(msg.attachments || "[]"); } catch (_) {}
+        if (Array.isArray(attachments) && attachments.length) {
+          const strip = document.createElement("div");
+          strip.style.cssText = "display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;";
+          attachments.slice(0, 4).forEach((att) => {
+            if (!att || typeof att.dataUrl !== "string" || !att.dataUrl.startsWith("data:image/")) return;
+            const link = document.createElement("a");
+            link.href = att.dataUrl;
+            link.target = "_blank";
+            link.rel = "noopener";
+            link.title = att.name || "Attachment";
+            const img = document.createElement("img");
+            img.src = att.dataUrl;
+            img.alt = att.name || "Customer attachment";
+            img.style.cssText = "width:88px;height:88px;object-fit:cover;border-radius:10px;border:1px solid #d8dee9;display:block;";
+            link.append(img);
+            strip.append(link);
+          });
+          if (strip.children.length) content.append(strip);
+        }
 
         const extra = cell("td", msg.quantity ? "Pieces: " + msg.quantity : "—", "");
         extra.style.color = "var(--muted)";

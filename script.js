@@ -371,6 +371,78 @@ const contactCopy = {
   }
 };
 
+/* Commission context: stickers = literally one piece, keychains = limited run */
+const COMMISSION_COPY = {
+  stickers: {
+    kicker: "SINGLE-PIECE STICKER COMMISSIONS",
+    title: "Your design.<br><em>Just one.</em>",
+    copy: "Send finished artwork, a rough sketch, or a reference. For stickers we can press literally one piece — made only for you, and nobody else gets it.",
+    points: ["Finished artwork, sketch, or reference", "Even a single piece — no minimum order", "You approve the proof before we print"],
+    eyebrow: "ONE-OFF · SINGLE PIECE",
+    intro: "Finished artwork, a rough sketch, or a reference — tell us what you want made, even if it's just one piece. We'll reply with a proof and a quote.",
+    quantityLabel: "How many pieces? <span>(even just 1)</span>",
+    quantityPlaceholder: "Just 1, or a few…",
+    quantityMin: "1",
+    attachLabel: "Attach your artwork <span>(images, optional)</span>"
+  },
+  keychains: {
+    kicker: "ONE-OFF COMMISSIONS",
+    title: "Your design.<br><em>Made once.</em>",
+    copy: "Send finished artwork, a rough sketch, or a reference. We'll proof it with you and press a small, exclusive run — the design stays yours.",
+    points: ["Finished artwork, sketch, or reference", "You approve the proof before we print", "Limited run · quote within 24 hours"],
+    eyebrow: "ONE-OFF · SMALL BATCH",
+    intro: "Finished artwork, a rough sketch, or a reference — tell us what you want made and roughly how many pieces you have in mind. We'll reply with a proof and a quote.",
+    quantityLabel: "Small production run <span>(rough estimate)</span>",
+    quantityPlaceholder: "How many pieces?",
+    quantityMin: "2",
+    attachLabel: "Attach your artwork <span>(images, optional)</span>"
+  }
+};
+function commissionContext() {
+  return activeCollection === "keychains" ? "keychains" : "stickers";
+}
+function applyCommissionContext() {
+  const copy = COMMISSION_COPY[commissionContext()];
+  const kicker = document.getElementById("commission-kicker");
+  if (kicker) kicker.textContent = copy.kicker;
+  const title = document.getElementById("commission-title");
+  if (title) title.innerHTML = copy.title;
+  const body = document.getElementById("commission-copy");
+  if (body) body.textContent = copy.copy;
+  const points = document.getElementById("commission-points");
+  if (points) {
+    points.innerHTML = "";
+    copy.points.forEach((text) => {
+      const li = document.createElement("li");
+      li.textContent = text;
+      points.append(li);
+    });
+  }
+}
+/* Limited-time custom stickers window. NOT started yet: set
+   CUSTOM_STICKER_LAUNCH_AT to an ISO timestamp when launching and the
+   72-hour countdown chips ([data-custom-timer]) will appear automatically. */
+const CUSTOM_STICKER_LAUNCH_AT = null;
+const CUSTOM_STICKER_WINDOW_HOURS = 72;
+function updateCustomStickerTimer() {
+  const chips = [...document.querySelectorAll("[data-custom-timer]")];
+  if (!CUSTOM_STICKER_LAUNCH_AT || !chips.length) return;
+  const start = new Date(CUSTOM_STICKER_LAUNCH_AT).getTime();
+  const end = start + CUSTOM_STICKER_WINDOW_HOURS * 3600 * 1000;
+  const remaining = end - Date.now();
+  const pad = (n) => String(n).padStart(2, "0");
+  chips.forEach((chip) => {
+    if (remaining <= 0) { chip.hidden = true; return; }
+    const totalSec = Math.floor(remaining / 1000);
+    const text = `${pad(Math.floor(totalSec / 3600))}:${pad(Math.floor((totalSec % 3600) / 60))}:${pad(totalSec % 60)}`;
+    const strong = chip.querySelector("[data-custom-timer-text]");
+    if (strong) strong.textContent = text;
+    chip.hidden = false;
+  });
+}
+updateCustomStickerTimer();
+if (CUSTOM_STICKER_LAUNCH_AT) setInterval(updateCustomStickerTimer, 1000);
+
 function openContact(type, trigger) {
   contactType = contactCopy[type] ? type : "suggestion";
   contactReturnFocus = trigger || document.activeElement;
@@ -383,6 +455,21 @@ function openContact(type, trigger) {
   extras.hidden = contactType === "suggestion";
   document.getElementById("contact-quantity-label").hidden = contactType !== "custom";
   document.getElementById("contact-quantity").hidden = contactType !== "custom";
+  if (contactType === "custom") {
+    const ctxCopy = COMMISSION_COPY[commissionContext()];
+    document.getElementById("contact-eyebrow").textContent = ctxCopy.eyebrow;
+    document.getElementById("contact-intro").textContent = ctxCopy.intro;
+    const qLabel = document.getElementById("contact-quantity-label");
+    qLabel.innerHTML = ctxCopy.quantityLabel;
+    const qInput = document.getElementById("contact-quantity");
+    qInput.min = ctxCopy.quantityMin;
+    qInput.placeholder = ctxCopy.quantityPlaceholder;
+    const aLabel = document.getElementById("contact-attach-label");
+    if (aLabel) aLabel.innerHTML = ctxCopy.attachLabel;
+  }
+  const attachWrap = document.getElementById("contact-attach-wrap");
+  if (attachWrap) attachWrap.hidden = contactType !== "custom";
+  if (typeof clearContactAttachments === "function") clearContactAttachments();
   document.getElementById("contact-note").textContent = "Your message will be sent directly to our team.";
   contactForm.reset();
   contactLayer.classList.add("is-open");
@@ -1243,6 +1330,8 @@ renderStickerPackFilters();
     renderStickers({ direction: "up" });
     positionPackIndicator(false);
   }
+  if (typeof applyCommissionContext === "function") applyCommissionContext();
+  if (typeof clearSearchView === "function") clearSearchView();
   if (options.scroll) {
     document.getElementById("treasury")?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
@@ -1665,12 +1754,24 @@ contactForm.addEventListener("submit", async (event) => {
   if (noteEl) noteEl.textContent = "Sending your message directly to our team…";
 
   const fields = Object.fromEntries(new FormData(contactForm).entries());
+  let attachments = [];
+  if (contactType === "custom" && typeof compressContactAttachments === "function") {
+    try {
+      attachments = await compressContactAttachments();
+    } catch (err) {
+      if (noteEl) noteEl.textContent = "We couldn't read one of the images — please re-attach it, or just send the message without it.";
+      if (submitBtn) submitBtn.disabled = false;
+      return;
+    }
+  }
   const payload = {
     type: contactType,
     message: fields.message,
     name: fields.name || window.HickeyAuth?.user?.name || "",
     email: window.HickeyAuth?.user?.email || "",
-    quantity: contactType === "custom" ? fields.quantity : ""
+    quantity: contactType === "custom" ? fields.quantity : "",
+    context: contactType === "custom" ? commissionContext() : "",
+    attachments
   };
 
   try {
@@ -1683,6 +1784,7 @@ contactForm.addEventListener("submit", async (event) => {
     if (!res.ok) throw new Error(data.error || "Could not send message.");
     if (noteEl) noteEl.textContent = data.message || "Message sent! We received it directly.";
     contactForm.reset();
+    if (typeof clearContactAttachments === "function") clearContactAttachments();
     showToast("Message sent directly to our team!");
     setTimeout(() => closeContact(), 1600);
   } catch (err) {
@@ -1904,3 +2006,349 @@ if (themeToggle) {
     applyTheme(current === "dark" ? "light" : "dark");
   });
 }
+
+/* ---- Contact form image attachments (custom designs) ---- */
+var contactAttachState = { files: [] };
+function setAttachNote(text) {
+  const note = document.getElementById("contact-attach-note");
+  if (note) note.textContent = text || "";
+}
+function renderContactAttachments() {
+  const list = document.getElementById("contact-attach-list");
+  if (!list) return;
+  list.innerHTML = "";
+  contactAttachState.files.forEach((entry, idx) => {
+    const thumb = document.createElement("div");
+    thumb.className = "contact-attach-thumb";
+    const img = document.createElement("img");
+    img.src = entry.url;
+    img.alt = entry.file.name;
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.textContent = "×";
+    remove.setAttribute("aria-label", "Remove " + entry.file.name);
+    remove.addEventListener("click", () => {
+      URL.revokeObjectURL(entry.url);
+      contactAttachState.files.splice(idx, 1);
+      renderContactAttachments();
+    });
+    thumb.append(img, remove);
+    list.append(thumb);
+  });
+}
+function clearContactAttachments() {
+  contactAttachState.files.forEach((entry) => URL.revokeObjectURL(entry.url));
+  contactAttachState.files = [];
+  const input = document.getElementById("contact-files");
+  if (input) input.value = "";
+  renderContactAttachments();
+  setAttachNote("");
+}
+function addContactFiles(fileList) {
+  const incoming = [...(fileList || [])].filter((f) => f.type && f.type.startsWith("image/"));
+  if (!incoming.length) { setAttachNote("Please choose image files (PNG or JPG)."); return; }
+  for (const file of incoming) {
+    if (contactAttachState.files.length >= 4) { setAttachNote("You can attach up to 4 images."); break; }
+    if (file.size > 12 * 1024 * 1024) { setAttachNote(`"${file.name}" is too large — max 12MB per image.`); continue; }
+    contactAttachState.files.push({ file, url: URL.createObjectURL(file) });
+  }
+  renderContactAttachments();
+}
+function compressOneContactImage(file) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      const maxDim = 1000;
+      const scale = Math.min(1, maxDim / Math.max(img.naturalWidth || 1, img.naturalHeight || 1));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round((img.naturalWidth || 1) * scale));
+      canvas.height = Math.max(1, Math.round((img.naturalHeight || 1) * scale));
+      canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+      URL.revokeObjectURL(url);
+      resolve({ name: String(file.name || "image").slice(0, 100), type: "image/jpeg", dataUrl: canvas.toDataURL("image/jpeg", 0.82) });
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("bad image")); };
+    img.src = url;
+  });
+}
+async function compressContactAttachments() {
+  const out = [];
+  for (const entry of contactAttachState.files) out.push(await compressOneContactImage(entry.file));
+  return out.filter(Boolean);
+}
+(function initContactAttachments() {
+  const input = document.getElementById("contact-files");
+  const zone = document.getElementById("contact-dropzone");
+  if (!input || !zone) return;
+  input.addEventListener("change", () => { addContactFiles(input.files); input.value = ""; });
+  ["dragenter", "dragover"].forEach((name) => zone.addEventListener(name, (e) => { e.preventDefault(); zone.classList.add("is-dragover"); }));
+  ["dragleave", "drop"].forEach((name) => zone.addEventListener(name, (e) => { e.preventDefault(); zone.classList.remove("is-dragover"); }));
+  zone.addEventListener("drop", (e) => addContactFiles(e.dataTransfer?.files));
+})();
+
+/* ---- Smart search (stickers + keychains, alias-aware) ---- */
+var searchResultsEl = null, searchGridEl = null, searchTitleEl = null, searchInputEl = null, searchSuggestEl = null, searchClearBtn = null;
+var searchIndexCache = null, suggestItemsCache = [], suggestHighlight = -1;
+const SEARCH_ALIAS_GROUPS = [
+  ["pokemon", "pikachu", "pikacute", "charizard", "bulbasaur", "ivysaur", "venusaur", "charmander", "charmeleon", "eevee", "gengar", "snorlax", "jigglypuff", "psyduck", "mewtwo", "mew", "trainer", "pokeball", "pokedex"],
+  ["spiderman", "spider-man", "spidey", "spider", "marvel"],
+  ["batman", "bathman", "dark", "knight"],
+  ["superman", "superhero", "superheroes", "dc", "supergirl"],
+  ["naruto", "ninja", "uzumaki", "sasuke", "sakura", "boruto"],
+  ["one", "piece", "luffy", "zoro", "pirate", "mugiwara", "strawhat"],
+  ["dragon", "ball", "dragonball", "goku", "vegeta", "gohan", "kamehameha"],
+  ["cat", "kitty", "meow", "ginger", "gingerrrrr", "paw", "whiskers"],
+  ["dog", "puppy", "pup"],
+  ["gym", "workout", "fitness", "training", "exercise", "muscle"],
+  ["study", "exam", "college", "notes", "hostel", "student", "backlog"],
+  ["love", "couple", "valentine", "heart", "romance", "crush"],
+  ["funny", "meme", "joke", "comedy"],
+  ["horror", "scary", "ghost", "haunted", "creepy"],
+  ["music", "song", "singer", "rapper", "eminem", "weeknd", "radiohead"],
+  ["cricket", "ipl", "kohli", "dhoni", "batting"],
+  ["football", "soccer", "fifa", "messi", "ronaldo"],
+  ["anime", "manga", "otaku", "weeb"],
+  ["marvel", "avengers", "ironman", "iron-man", "thanos", "hulk", "thor"],
+  ["doraemon", "nobita", "shizuka", "gian", "doremon"],
+  ["shinchan", "shin-chan", "crayon"],
+  ["sleep", "sleepy", "tired", "nap", "snooze"],
+  ["money", "rich", "billionaire", "sigma", "hustle"],
+  ["cricket", "ipl"]
+];
+const searchAliasMap = new Map();
+SEARCH_ALIAS_GROUPS.forEach((group) => {
+  const stems = group.map((w) => searchStemWord(w));
+  group.forEach((word, i) => {
+    const key = stems[i];
+    if (!searchAliasMap.has(key)) searchAliasMap.set(key, new Set());
+    stems.forEach((other) => searchAliasMap.get(key).add(other));
+  });
+});
+function searchStemWord(t) {
+  t = String(t || "").toLowerCase();
+  if (t.length > 4 && t.endsWith("ies")) return t.slice(0, -3) + "y";
+  if (t.length > 3 && t.endsWith("es") && !t.endsWith("ss")) return t.slice(0, -2);
+  if (t.length > 3 && t.endsWith("s") && !t.endsWith("ss")) return t.slice(0, -1);
+  return t;
+}
+function searchTokens(text) {
+  return (String(text || "").toLowerCase().match(/[a-z0-9]+/g) || []).map(searchStemWord).filter(Boolean);
+}
+function searchLevenshtein(a, b) {
+  if (Math.abs(a.length - b.length) > 2) return 99;
+  const row = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    let prev = row[0];
+    row[0] = i;
+    for (let j = 1; j <= b.length; j++) {
+      const tmp = row[j];
+      row[j] = Math.min(row[j] + 1, row[j - 1] + 1, prev + (a[i - 1] === b[j - 1] ? 0 : 1));
+      prev = tmp;
+    }
+  }
+  return row[b.length];
+}
+function buildSearchIndex() {
+  if (searchIndexCache) return searchIndexCache;
+  const stickers = (window.HickeyStickers?.items || []).map((it) => ({
+    type: "sticker", id: it.id || "", name: it.name || it.title || "", pack: it.pack || "",
+    desc: it.description || "", price: it.price ? "₹" + it.price : "", img: it.image || ""
+  }));
+  const keychains = [...document.querySelectorAll("#panel-keychains .product-card")].map((card) => ({
+    type: "keychain",
+    id: card.dataset.productId || "",
+    name: card.querySelector("h3")?.textContent.trim() || "",
+    pack: "Keychains",
+    desc: card.querySelector(".product-info p")?.textContent.trim() || "",
+    price: card.querySelector(".product-price strong")?.textContent.trim() || "",
+    img: card.querySelector("img")?.getAttribute("src") || ""
+  }));
+  const all = [...stickers, ...keychains];
+  all.forEach((it) => {
+    it.nameTokens = new Set(searchTokens(it.name));
+    it.packTokens = new Set(searchTokens(it.pack));
+    it.descTokens = new Set(searchTokens(it.desc));
+    it.idTokens = new Set(searchTokens(String(it.id).replace(/-/g, " ")));
+    const expanded = new Set();
+    [...it.nameTokens, ...it.packTokens, ...it.idTokens].forEach((t) => {
+      (searchAliasMap.get(t) || []).forEach((a) => expanded.add(a));
+    });
+    it.aliasTokens = expanded;
+  });
+  searchIndexCache = all;
+  return all;
+}
+function scoreSearchItem(it, qTokens, phrase) {
+  let score = 0;
+  const matchSet = (set, qt, exactW, subW) => {
+    if (set.has(qt)) return exactW;
+    if (qt.length >= 4) for (const t of set) if (t.length >= 4 && (t.includes(qt) || qt.includes(t))) return subW;
+    return 0;
+  };
+  for (const qt of qTokens) {
+    let best = 0;
+    best = Math.max(best, matchSet(it.nameTokens, qt, 6, 4));
+    best = Math.max(best, matchSet(it.aliasTokens, qt, 6, 4));
+    best = Math.max(best, matchSet(it.packTokens, qt, 4, 3));
+    best = Math.max(best, matchSet(it.idTokens, qt, 3, 2));
+    best = Math.max(best, matchSet(it.descTokens, qt, 2, 1));
+    if (!best && qt.length >= 5) {
+      for (const t of [...it.nameTokens, ...it.aliasTokens]) {
+        let prefix = 0;
+        while (prefix < qt.length && prefix < t.length && qt[prefix] === t[prefix]) prefix += 1;
+        if (searchLevenshtein(qt, t) <= (qt.length >= 8 ? 2 : 1) || prefix >= 5) { best = 5; break; }
+      }
+    }
+    score += best;
+  }
+  if (phrase && it.name.toLowerCase().includes(phrase)) score += 8;
+  return score;
+}
+function runSmartSearch(query) {
+  const tokens = [...new Set(searchTokens(query))];
+  if (!tokens.length) return [];
+  const phrase = query.trim().toLowerCase();
+  return buildSearchIndex()
+    .map((it) => ({ ...it, score: scoreSearchItem(it, tokens, phrase) }))
+    .filter((it) => it.score > 0)
+    .sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
+}
+function hideSearchSuggest() {
+  if (searchSuggestEl) searchSuggestEl.hidden = true;
+  if (searchInputEl) searchInputEl.setAttribute("aria-expanded", "false");
+  suggestHighlight = -1;
+}
+function clearSearchView() {
+  if (typeof searchResultsEl === "undefined" || !searchResultsEl) return;
+  searchResultsEl.hidden = true;
+  searchGridEl.innerHTML = "";
+  hideSearchSuggest();
+  if (searchInputEl) searchInputEl.value = "";
+  if (searchClearBtn) searchClearBtn.hidden = true;
+}
+function flashSearchCard(card) {
+  if (!card) return;
+  card.classList.add("search-flash");
+  setTimeout(() => card.classList.remove("search-flash"), 3600);
+}
+function navigateToSearchItem(item) {
+  hideSearchSuggest();
+  if (searchResultsEl) searchResultsEl.hidden = true;
+  if (!item) return;
+  if (item.type === "sticker") {
+    setActiveCollection("stickers", { scroll: false });
+    const pill = document.querySelector(`.pack-pill[data-pack="${item.pack}"]`);
+    if (pill) pill.click();
+    setTimeout(() => {
+      const card = document.querySelector(`#panel-stickers [data-product-id="${item.id}"]`);
+      if (card) { card.scrollIntoView({ behavior: "smooth", block: "center" }); flashSearchCard(card); }
+      else document.getElementById("treasury")?.scrollIntoView({ behavior: "smooth" });
+    }, 450);
+  } else {
+    setActiveCollection("keychains", { scroll: false });
+    setTimeout(() => {
+      const card = document.querySelector(`#panel-keychains [data-product-id="${item.id}"]`);
+      if (card) { card.scrollIntoView({ behavior: "smooth", block: "center" }); flashSearchCard(card); }
+      else document.getElementById("treasury")?.scrollIntoView({ behavior: "smooth" });
+    }, 350);
+  }
+}
+function submitSmartSearch() {
+  const q = (searchInputEl?.value || "").trim();
+  if (!q) return;
+  hideSearchSuggest();
+  const results = runSmartSearch(q);
+  searchTitleEl.textContent = results.length
+    ? `${results.length} result${results.length === 1 ? "" : "s"} for “${q}”`
+    : `No results for “${q}” — try “pokemon”, “cat” or “anime”`;
+  searchGridEl.innerHTML = "";
+  results.slice(0, 80).forEach((item) => {
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "search-result-card";
+    const img = document.createElement("img");
+    img.src = item.img; img.alt = ""; img.loading = "lazy"; img.decoding = "async";
+    const body = document.createElement("span");
+    body.className = "search-result-body";
+    body.innerHTML = `<span class="search-result-name">${escapeHtml(item.name)}</span><span class="search-result-meta"><span class="search-type${item.type === "keychain" ? " is-keychain" : ""}">${item.type === "keychain" ? "Keychain" : "Sticker"}</span><span>${escapeHtml(item.pack)}</span><span class="search-result-price">${escapeHtml(item.price)}</span></span>`;
+    card.append(img, body);
+    card.addEventListener("click", () => navigateToSearchItem(item));
+    searchGridEl.append(card);
+  });
+  const keychainsPanel = document.getElementById("panel-keychains");
+  const stickersPanel = document.getElementById("panel-stickers");
+  if (keychainsPanel) keychainsPanel.hidden = true;
+  if (stickersPanel) stickersPanel.hidden = true;
+  searchResultsEl.hidden = false;
+  searchResultsEl.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+(function initSmartSearch() {
+  searchInputEl = document.getElementById("site-search-input");
+  searchSuggestEl = document.getElementById("site-search-suggest");
+  searchClearBtn = document.getElementById("site-search-clear");
+  searchResultsEl = document.getElementById("search-results");
+  searchGridEl = document.getElementById("search-results-grid");
+  searchTitleEl = document.getElementById("search-results-title");
+  if (!searchInputEl || !searchSuggestEl || !searchResultsEl) return;
+  let debounce = null;
+  const renderSuggest = (items) => {
+    suggestItemsCache = items;
+    suggestHighlight = -1;
+    searchSuggestEl.innerHTML = "";
+    if (!items.length) {
+      const empty = document.createElement("div");
+      empty.className = "search-suggest-empty";
+      empty.textContent = "No matches — try “pokemon”, “cat” or “anime”.";
+      searchSuggestEl.append(empty);
+    } else {
+      items.forEach((item, idx) => {
+        const row = document.createElement("button");
+        row.type = "button";
+        row.className = "search-suggest-item";
+        row.setAttribute("role", "option");
+        if (idx === suggestHighlight) row.classList.add("is-highlight");
+        row.innerHTML = `<img src="${escapeHtml(item.img)}" alt=""><span><span class="search-suggest-name">${escapeHtml(item.name)}</span><span class="search-suggest-meta">${escapeHtml(item.pack)}${item.price ? " · " + escapeHtml(item.price) : ""}</span></span><span class="search-type${item.type === "keychain" ? " is-keychain" : ""}">${item.type === "keychain" ? "Keychain" : "Sticker"}</span>`;
+        row.addEventListener("click", () => navigateToSearchItem(item));
+        searchSuggestEl.append(row);
+      });
+    }
+    searchSuggestEl.hidden = false;
+    searchInputEl.setAttribute("aria-expanded", "true");
+  };
+  searchInputEl.addEventListener("input", () => {
+    const q = searchInputEl.value.trim();
+    if (searchClearBtn) searchClearBtn.hidden = !q;
+    clearTimeout(debounce);
+    debounce = setTimeout(() => {
+      if (q.length < 2) { hideSearchSuggest(); return; }
+      renderSuggest(runSmartSearch(q).slice(0, 6));
+    }, 130);
+  });
+  searchInputEl.addEventListener("keydown", (e) => {
+    if (!searchSuggestEl.hidden && suggestItemsCache.length) {
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        suggestHighlight = e.key === "ArrowDown"
+          ? Math.min(suggestHighlight + 1, suggestItemsCache.length - 1)
+          : Math.max(suggestHighlight - 1, 0);
+        [...searchSuggestEl.querySelectorAll(".search-suggest-item")].forEach((row, idx) => row.classList.toggle("is-highlight", idx === suggestHighlight));
+        return;
+      }
+      if (e.key === "Enter" && suggestHighlight >= 0) {
+        e.preventDefault();
+        navigateToSearchItem(suggestItemsCache[suggestHighlight]);
+        return;
+      }
+    }
+    if (e.key === "Enter") { e.preventDefault(); submitSmartSearch(); }
+    if (e.key === "Escape") hideSearchSuggest();
+  });
+  document.getElementById("site-search-btn")?.addEventListener("click", submitSmartSearch);
+  searchClearBtn?.addEventListener("click", () => { searchInputEl.value = ""; if (searchClearBtn) searchClearBtn.hidden = true; hideSearchSuggest(); clearSearchView(); setActiveCollection(activeCollection, { scroll: false }); });
+  document.getElementById("search-results-clear")?.addEventListener("click", () => { clearSearchView(); setActiveCollection(activeCollection, { scroll: false }); });
+  document.addEventListener("click", (e) => {
+    if (!searchSuggestEl.hidden && !e.target.closest(".site-search-box")) hideSearchSuggest();
+  });
+})();
+applyCommissionContext();

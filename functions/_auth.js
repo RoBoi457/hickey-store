@@ -93,6 +93,7 @@ export async function ensureAuthSchema(env) {
           "type TEXT NOT NULL DEFAULT 'suggestion', " +
           "message TEXT NOT NULL, " +
           "quantity TEXT DEFAULT '', " +
+          "attachments TEXT DEFAULT '', " +
           "created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)"
         ).run();
       } catch {}

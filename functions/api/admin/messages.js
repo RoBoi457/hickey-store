@@ -37,6 +37,7 @@ export async function onRequestGet({ request, env }) {
       "type TEXT NOT NULL DEFAULT 'suggestion', " +
       "message TEXT NOT NULL, " +
       "quantity TEXT DEFAULT '', " +
+      "attachments TEXT DEFAULT '', " +
       "created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)"
     ).run();
 
@@ -45,7 +46,7 @@ export async function onRequestGet({ request, env }) {
     } catch (_) {}
 
     const result = await env.DB_STAGING.prepare(
-      "SELECT id, user_id, name, email, type, message, quantity, created_at FROM customer_messages " +
+      "SELECT id, user_id, name, email, type, message, quantity, attachments, created_at FROM customer_messages " +
       "WHERE datetime(created_at) >= '2026-11-11 17:30:00' " +
       "ORDER BY created_at DESC LIMIT 200"
     ).all();
