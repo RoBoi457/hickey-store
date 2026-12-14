@@ -2268,7 +2268,7 @@ html.motion-ready .sticker-category-group.st-category-visible .sticker-card {
   content: none;
 }
 :root[data-theme="dark"] .sticker-stage img {
-  object-fit: cover;
+  object-fit: contain;
 }
 
 /* --- Scroll & Paint Performance Optimizations (60/120fps) --- */
