@@ -562,13 +562,6 @@ function renderProductControls() {
     const id = card.dataset.productId;
     const photo = card.querySelector(".product-photo");
     if (!id || !photo) return;
-    if (card.classList.contains("sticker-card")) {
-      const stickerControl = photo.querySelector(".product-quantity");
-      if (stickerControl) stickerControl.hidden = true;
-      const stickerTrigger = photo.querySelector("[data-sticker-add-trigger]");
-      if (stickerTrigger) stickerTrigger.hidden = false;
-      return;
-    }
     let control = photo.querySelector(".product-quantity");
     if (!control) {
       control = document.createElement("div");
@@ -578,7 +571,7 @@ function renderProductControls() {
     }
     const quantity = basket[id] || 0;
     const productName = PRODUCTS[id]?.name || "product";
-    const addButton = photo.querySelector("[data-add]");
+    const addButton = photo.querySelector("[data-add], [data-sticker-add-trigger]");
     if (addButton) addButton.hidden = quantity > 0;
     control.hidden = quantity === 0;
     control.querySelector("[data-product-count]").textContent = String(quantity);
