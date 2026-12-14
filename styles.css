@@ -4469,24 +4469,24 @@ html.motion-ready .sticker-category-group.st-category-visible .sticker-card {
   top: 24px;
   left: 50%;
   z-index: 29;
-  transform: translate(-50%, -10px);
+  transform: translateY(-10px);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity .3s ease, transform .35s cubic-bezier(.2,.8,.2,1), visibility .35s;
+  transition: opacity .3s ease, transform .35s cubic-bezier(.2,.8,.2,1), visibility .35s, left .35s cubic-bezier(.2,.8,.2,1);
 }
 .sticky-pack-bar.is-visible {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
-  transform: translate(-50%, 0);
+  transform: translateY(0);
 }
 .sticky-pack-filters {
   display: flex;
   flex-wrap: nowrap;
   align-items: center;
   gap: 6px;
-  max-width: calc(100vw - 600px);
+  max-width: calc(100vw - 32px);
   overflow-x: auto;
   scrollbar-width: none;
   padding: 7px;
