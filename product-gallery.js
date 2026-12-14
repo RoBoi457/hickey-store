@@ -832,7 +832,7 @@ window.HICKEY_GALLERIES = {
       "label": "Sticker"
     },
     {
-      "src": "assets/stickers/featured/alag-pandey/02-02-1lmpz8-copy-of-screenshot-2026-12-02-at-9-52-03-pm.webp",
+      "src": "assets/stickers/featured/alag-pandey/02-02-1yigo9-copy-of-screenshot-2026-12-02-at-9-52-03-pm-1.webp",
       "label": "On a product"
     },
     {
