@@ -2368,11 +2368,13 @@ applyCommissionContext();
 
   function openSearch(pin) {
     panel.classList.add("is-open");
+    housing.classList.add("is-open");
     btn.setAttribute("aria-expanded", "true");
     if (pin) pinned = true;
   }
   function closeSearch() {
     panel.classList.remove("is-open");
+    housing.classList.remove("is-open");
     pinned = false;
     btn.setAttribute("aria-expanded", "false");
     suggest.hidden = true;
