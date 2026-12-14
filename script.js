@@ -2410,12 +2410,14 @@ applyCommissionContext();
   function openSearch(pin) {
     panel.classList.add("is-open");
     housing.classList.add("is-open");
+    if (typeof updateStickyPackBar === "function") setTimeout(updateStickyPackBar, 60);
     btn.setAttribute("aria-expanded", "true");
     if (pin) pinned = true;
   }
   function closeSearch() {
     panel.classList.remove("is-open");
     housing.classList.remove("is-open");
+    if (typeof updateStickyPackBar === "function") setTimeout(updateStickyPackBar, 60);
     pinned = false;
     btn.setAttribute("aria-expanded", "false");
     suggest.hidden = true;
@@ -2663,14 +2665,32 @@ function renderStickyPackPills() {
   stickyWrap.innerHTML = "";
   mainWrap.querySelectorAll(".pack-pill").forEach((pill) => stickyWrap.appendChild(pill.cloneNode(true)));
 }
+function layoutStickyPackBar() {
+  const bar = document.getElementById("sticky-pack-bar");
+  const filters = document.getElementById("sticky-pack-filters");
+  if (!bar || !filters) return;
+  if (window.innerWidth <= 1100) { bar.style.left = ""; filters.style.maxWidth = ""; return; }
+  const housing = document.getElementById("theme-housing");
+  const nav = document.getElementById("float-nav");
+  const housingVisible = housing && !housing.classList.contains("nav-away");
+  const navVisible = nav && !nav.classList.contains("nav-away");
+  const leftBound = housingVisible ? housing.getBoundingClientRect().right : 0;
+  const rightBound = navVisible ? nav.getBoundingClientRect().left : window.innerWidth;
+  filters.style.maxWidth = Math.max(220, rightBound - leftBound - 28) + "px";
+  const barW = bar.getBoundingClientRect().width;
+  const center = (leftBound + rightBound) / 2;
+  bar.style.left = Math.max(leftBound + 8, center - barW / 2) + "px";
+}
 function updateStickyPackBar() {
   const bar = document.getElementById("sticky-pack-bar");
+  window.addEventListener("resize", updateStickyPackBar, { passive: true });
   const toolbar = document.querySelector(".stickers-toolbar");
   const panel = document.getElementById("panel-stickers");
   if (!bar || !toolbar || !panel) return;
   const past = !panel.hidden && toolbar.getBoundingClientRect().bottom < 0;
   bar.classList.toggle("is-visible", past);
   bar.setAttribute("aria-hidden", String(!past));
+  layoutStickyPackBar();
 }
 (function initStickyPackBar() {
   const stickyWrap = document.getElementById("sticky-pack-filters");
