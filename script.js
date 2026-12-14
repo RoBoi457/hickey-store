@@ -2447,12 +2447,21 @@ applyCommissionContext();
     if (wrap.classList.contains("is-open") && !e.target.closest(".float-search")) closeFloatSearch();
   });
 
-  /* Show only after the main search bar has scrolled out of view (above) */
-  const observer = new IntersectionObserver((entries) => {
-    const entry = entries[0];
-    const pastMainSearch = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+  /* Show only after the main search bar has scrolled out of view (above).
+     IntersectionObserver + scroll fallback so it reacts immediately. */
+  function updateFloatVisibility() {
+    const rect = mainSearch.getBoundingClientRect();
+    const pastMainSearch = rect.bottom < 0;
     wrap.hidden = !pastMainSearch;
     if (!pastMainSearch) closeFloatSearch();
-  }, { threshold: 0 });
+  }
+  const observer = new IntersectionObserver(updateFloatVisibility, { threshold: 0 });
   observer.observe(mainSearch);
+  let floatTicking = false;
+  window.addEventListener("scroll", () => {
+    if (floatTicking) return;
+    floatTicking = true;
+    requestAnimationFrame(() => { floatTicking = false; updateFloatVisibility(); });
+  }, { passive: true });
+  updateFloatVisibility();
 })();
