@@ -17,47 +17,7 @@ export const KEYCHAIN_CATALOG = {
 
 export const PRE_MADE_PACK_ENTRIES = [
   [
-    "stk-pre-made-packs-32-20261214-001630-0000",
-    "32_20261214_001630_0000 Pack",
-    99
-  ],
-  [
-    "stk-pre-made-packs-33-20261214-001630-0001",
-    "33_20261214_001630_0001 Pack",
-    69
-  ],
-  [
-    "stk-pre-made-packs-34-20261214-001630-0002",
-    "34_20261214_001630_0002 Pack",
-    69
-  ],
-  [
-    "stk-pre-made-packs-37-20261214-001630-0005",
-    "37_20261214_001630_0005 Pack",
-    69
-  ],
-  [
-    "stk-pre-made-packs-38-20261214-001630-0006",
-    "38_20261214_001630_0006 Pack",
-    69
-  ],
-  [
-    "stk-pre-made-packs-39-20261214-001630-0007",
-    "39_20261214_001630_0007 Pack",
-    99
-  ],
-  [
-    "stk-pre-made-packs-40-20261214-001630-0008",
-    "40_20261214_001630_0008 Pack",
-    69
-  ],
-  [
-    "stk-pre-made-packs-41-20261214-001630-0009",
-    "41_20261214_001630_0009 Pack",
-    69
-  ],
-  [
-    "stk-pre-made-packs-anime",
+    "stk-pre-made-packs-anime-pack",
     "Anime Pack",
     69
   ],
@@ -67,48 +27,83 @@ export const PRE_MADE_PACK_ENTRIES = [
     69
   ],
   [
-    "stk-pre-made-packs-brands",
-    "bRands Pack",
+    "stk-pre-made-packs-brands-pack",
+    "Brands Pack",
     99
   ],
   [
-    "stk-pre-made-packs-cartoon",
+    "stk-pre-made-packs-brands-pack-2",
+    "Brands Pack 2 Pack",
+    99
+  ],
+  [
+    "stk-pre-made-packs-brands-pack-3",
+    "Brands Pack 3 Pack",
+    99
+  ],
+  [
+    "stk-pre-made-packs-cartoon-pack",
     "Cartoon Pack",
     69
   ],
   [
-    "stk-pre-made-packs-featured",
-    "featured Pack",
-    69
+    "stk-pre-made-packs-characters-pack",
+    "Characters Pack",
+    99
   ],
   [
-    "stk-pre-made-packs-friends",
+    "stk-pre-made-packs-friends-pack",
     "Friends Pack",
     99
   ],
   [
-    "stk-pre-made-packs-girly-pack",
-    "Girly Pack",
+    "stk-pre-made-packs-game-of-thrones-pack",
+    "Game of Thrones Pack",
+    99
+  ],
+  [
+    "stk-pre-made-packs-girly-pack-1",
+    "Girly Pack 1 Pack",
+    99
+  ],
+  [
+    "stk-pre-made-packs-girly-pack-2",
+    "Girly Pack 2 Pack",
+    99
+  ],
+  [
+    "stk-pre-made-packs-personality-pack-1",
+    "Personality Pack 1 Pack",
+    99
+  ],
+  [
+    "stk-pre-made-packs-personality-pack-2",
+    "Personality Pack 2 Pack",
+    99
+  ],
+  [
+    "stk-pre-made-packs-shinchan-pack",
+    "Shinchan Pack",
+    99
+  ],
+  [
+    "stk-pre-made-packs-spider-pack",
+    "Spider Pack",
+    99
+  ],
+  [
+    "stk-pre-made-packs-superheroes-pack",
+    "SuperHeroes Pack",
     69
   ],
   [
-    "stk-pre-made-packs-girly-pop",
-    "girly pop Pack",
-    69
+    "stk-pre-made-packs-superheroes-pack-2",
+    "Superheroes Pack 2 Pack",
+    99
   ],
   [
-    "stk-pre-made-packs-sticker-20261214-002333-0000",
-    "Sticker_20261214_002333_0000 Pack",
-    69
-  ],
-  [
-    "stk-pre-made-packs-superheroes",
-    "Superheroes Pack",
-    69
-  ],
-  [
-    "stk-pre-made-packs-we-bare-bares",
-    "We Bare Bares Pack",
+    "stk-pre-made-packs-we-bare-bears-pack",
+    "We Bare Bears Pack",
     99
   ]
 ];
@@ -555,6 +550,11 @@ export const STICKER_ENTRIES = [
     15
   ],
   [
+    "stk-music-ac-dc",
+    "AC DC",
+    15
+  ],
+  [
     "stk-music-arijit-singh",
     "Arijit Singh",
     15
@@ -860,17 +860,9 @@ export const FEATURED_PACK_CATALOG = Object.fromEntries(
   FEATURED_PACK_ENTRIES.map(([id, name, price]) => [id, { name, price, category: "sticker-pack" }])
 );
 
-export const CUSTOM_STICKER_CATALOG = {
-  "custom-sticker-2x2": { name: "Custom Sticker 2 × 2 in", price: 19, category: "custom-sticker" },
-  "custom-sticker-3x3": { name: "Custom Sticker 3 × 3 in", price: 29, category: "custom-sticker" },
-  "custom-sticker-4x4": { name: "Custom Sticker 4 × 4 in", price: 39, category: "custom-sticker" },
-  "custom-sticker-5x5": { name: "Custom Sticker 5 × 5 in", price: 59, category: "custom-sticker" }
-};
-
 export const CATALOG = {
   ...KEYCHAIN_CATALOG,
   ...STICKER_CATALOG,
   ...PRE_MADE_PACK_CATALOG,
-  ...FEATURED_PACK_CATALOG,
-  ...CUSTOM_STICKER_CATALOG
+  ...FEATURED_PACK_CATALOG
 };

@@ -1432,57 +1432,9 @@ window.HICKEY_GALLERIES = {
       "label": "In a pack"
     }
   ],
-  "stk-pre-made-packs-32-20261214-001630-0000": [
+  "stk-pre-made-packs-anime-pack": [
     {
-      "src": "assets/stickers/pre-made-packs/32-20261214-001630-0000/01-01-1fhqxp-32-20261214-001630-0000.webp",
-      "label": "Pack preview"
-    }
-  ],
-  "stk-pre-made-packs-33-20261214-001630-0001": [
-    {
-      "src": "assets/stickers/pre-made-packs/33-20261214-001630-0001/01-01-1p1qmz-33-20261214-001630-0001.webp",
-      "label": "Pack preview"
-    }
-  ],
-  "stk-pre-made-packs-34-20261214-001630-0002": [
-    {
-      "src": "assets/stickers/pre-made-packs/34-20261214-001630-0002/01-01-1cogej-34-20261214-001630-0002.webp",
-      "label": "Pack preview"
-    }
-  ],
-  "stk-pre-made-packs-37-20261214-001630-0005": [
-    {
-      "src": "assets/stickers/pre-made-packs/37-20261214-001630-0005/01-01-1gf4es-37-20261214-001630-0005.webp",
-      "label": "Pack preview"
-    }
-  ],
-  "stk-pre-made-packs-38-20261214-001630-0006": [
-    {
-      "src": "assets/stickers/pre-made-packs/38-20261214-001630-0006/01-01-1npchr-38-20261214-001630-0006.webp",
-      "label": "Pack preview"
-    }
-  ],
-  "stk-pre-made-packs-39-20261214-001630-0007": [
-    {
-      "src": "assets/stickers/pre-made-packs/39-20261214-001630-0007/01-01-1gy5qe-39-20261214-001630-0007.webp",
-      "label": "Pack preview"
-    }
-  ],
-  "stk-pre-made-packs-40-20261214-001630-0008": [
-    {
-      "src": "assets/stickers/pre-made-packs/40-20261214-001630-0008/01-01-1hqniw-40-20261214-001630-0008.webp",
-      "label": "Pack preview"
-    }
-  ],
-  "stk-pre-made-packs-41-20261214-001630-0009": [
-    {
-      "src": "assets/stickers/pre-made-packs/41-20261214-001630-0009/01-01-1jos-c-41-20261214-001630-0009.webp",
-      "label": "Pack preview"
-    }
-  ],
-  "stk-pre-made-packs-anime": [
-    {
-      "src": "assets/stickers/pre-made-packs/anime/01-01-16k8bs-anime.webp",
+      "src": "assets/stickers/pre-made-packs/anime-pack/01-01-16k8bs-anime-pack.webp",
       "label": "Pack preview"
     }
   ],
@@ -1492,57 +1444,103 @@ window.HICKEY_GALLERIES = {
       "label": "Pack preview"
     }
   ],
-  "stk-pre-made-packs-brands": [
+  "stk-pre-made-packs-brands-pack": [
     {
-      "src": "assets/stickers/pre-made-packs/brands/01-01-1jwuwm-brands.webp",
+      "src": "assets/stickers/pre-made-packs/brands-pack/01-01-1gy5qe-brands-pack.webp",
+      "label": "Pack preview"
+    },
+    {
+      "src": "assets/stickers/pre-made-packs/brands-pack/02-01-1jwuwm-brands-pack.webp",
+      "label": "Close-up"
+    }
+  ],
+  "stk-pre-made-packs-brands-pack-2": [
+    {
+      "src": "assets/stickers/pre-made-packs/brands-pack-2/01-01-1npchr-brands-pack-2.webp",
       "label": "Pack preview"
     }
   ],
-  "stk-pre-made-packs-cartoon": [
+  "stk-pre-made-packs-brands-pack-3": [
     {
-      "src": "assets/stickers/pre-made-packs/cartoon/01-01-1xpres-cartoon.webp",
+      "src": "assets/stickers/pre-made-packs/brands-pack-3/01-01-1gf4es-brands-pack-3.webp",
       "label": "Pack preview"
     }
   ],
-  "stk-pre-made-packs-featured": [
+  "stk-pre-made-packs-cartoon-pack": [
     {
-      "src": "assets/stickers/pre-made-packs/featured/01-01-1ll-in-featured.webp",
+      "src": "assets/stickers/pre-made-packs/cartoon-pack/01-01-1xpres-cartoon-pack.webp",
       "label": "Pack preview"
     }
   ],
-  "stk-pre-made-packs-friends": [
+  "stk-pre-made-packs-characters-pack": [
     {
-      "src": "assets/stickers/pre-made-packs/friends/01-01-1byfct-friends.webp",
+      "src": "assets/stickers/pre-made-packs/characters-pack/01-01-1jos-c-characters-pack.webp",
       "label": "Pack preview"
     }
   ],
-  "stk-pre-made-packs-girly-pack": [
+  "stk-pre-made-packs-friends-pack": [
     {
-      "src": "assets/stickers/pre-made-packs/girly-pack/01-01-1og6gk-girly-pack.webp",
+      "src": "assets/stickers/pre-made-packs/friends-pack/01-01-1byfct-friends-pack.webp",
       "label": "Pack preview"
     }
   ],
-  "stk-pre-made-packs-girly-pop": [
+  "stk-pre-made-packs-game-of-thrones-pack": [
     {
-      "src": "assets/stickers/pre-made-packs/girly-pop/01-01-1yna5c-girly-pop.webp",
+      "src": "assets/stickers/pre-made-packs/game-of-thrones-pack/01-01-1ssxks-game-of-thrones-pack.webp",
       "label": "Pack preview"
     }
   ],
-  "stk-pre-made-packs-sticker-20261214-002333-0000": [
+  "stk-pre-made-packs-girly-pack-1": [
     {
-      "src": "assets/stickers/pre-made-packs/sticker-20261214-002333-0000/01-01-1vyfck-sticker-20261214-002333-0000.webp",
+      "src": "assets/stickers/pre-made-packs/girly-pack-1/01-01-1yna5c-girly-pack-1.webp",
       "label": "Pack preview"
     }
   ],
-  "stk-pre-made-packs-superheroes": [
+  "stk-pre-made-packs-girly-pack-2": [
     {
-      "src": "assets/stickers/pre-made-packs/superheroes/01-01-1leycg-superheroes.webp",
+      "src": "assets/stickers/pre-made-packs/girly-pack-2/01-01-1og6gk-girly-pack-2.webp",
       "label": "Pack preview"
     }
   ],
-  "stk-pre-made-packs-we-bare-bares": [
+  "stk-pre-made-packs-personality-pack-1": [
     {
-      "src": "assets/stickers/pre-made-packs/we-bare-bares/01-01-1keknr-we-bare-bares.webp",
+      "src": "assets/stickers/pre-made-packs/personality-pack-1/01-01-1vyfck-personality-pack-1.webp",
+      "label": "Pack preview"
+    }
+  ],
+  "stk-pre-made-packs-personality-pack-2": [
+    {
+      "src": "assets/stickers/pre-made-packs/personality-pack-2/01-01-1ll-in-personality-pack-2.webp",
+      "label": "Pack preview"
+    }
+  ],
+  "stk-pre-made-packs-shinchan-pack": [
+    {
+      "src": "assets/stickers/pre-made-packs/shinchan-pack/01-01-1lw-ay-shinchan-pack.webp",
+      "label": "Pack preview"
+    }
+  ],
+  "stk-pre-made-packs-spider-pack": [
+    {
+      "src": "assets/stickers/pre-made-packs/spider-pack/01-01-1cogej-spider-pack.webp",
+      "label": "Pack preview"
+    }
+  ],
+  "stk-pre-made-packs-superheroes-pack": [
+    {
+      "src": "assets/stickers/pre-made-packs/superheroes-pack/01-01-1leycg-superheroes-pack.webp",
+      "label": "Pack preview"
+    }
+  ],
+  "stk-pre-made-packs-superheroes-pack-2": [
+    {
+      "src": "assets/stickers/pre-made-packs/superheroes-pack-2/01-01-1p1qmz-superheroes-pack-2.webp",
+      "label": "Pack preview"
+    }
+  ],
+  "stk-pre-made-packs-we-bare-bears-pack": [
+    {
+      "src": "assets/stickers/pre-made-packs/we-bare-bears-pack/01-01-1keknr-we-bare-bears-pack.webp",
       "label": "Pack preview"
     }
   ],
