@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Titan+One&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=1797240529">
+    <link rel="stylesheet" href="styles.css?v=1797241067">
     <script>
       try {
         if (localStorage.getItem("hickey-theme") === "dark") {
@@ -24,7 +24,7 @@
     <script src="stickers-catalog.js?v=1797172795" defer></script>
     <script src="product-gallery.js?v=1797172795" defer></script>
     <script src="auth-client.js?v=1796090000" defer></script>
-    <script src="script.js?v=1797240529" defer></script>
+    <script src="script.js?v=1797241067" defer></script>
   </head>
   <body>
     <div class="page-glow" aria-hidden="true"></div>
@@ -47,6 +47,9 @@
       <a class="nav-item" href="#treasury" aria-label="Shop the treasury" title="Shop">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 8h15l1.2 12a1 1 0 0 1-1 1.1H4.3a1 1 0 0 1-1-1.1zM8 8V6a4 4 0 0 1 8 0v2"/><path d="M9 12v.2M15 12v.2"/></svg>
       </a>
+      <button class="nav-item" id="float-nav-search" type="button" aria-label="Search stickers and keychains" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.3 15.3 20.5 20.5"/></svg>
+      </button>
       <a class="nav-item" href="#faq" aria-label="Frequently asked questions" title="FAQs">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.7 9a2.35 2.35 0 1 1 3.55 2.03c-.8.46-1.25.96-1.25 1.97M12 16.5v.1"/></svg>
       </a>
@@ -91,12 +94,11 @@
         <div class="site-search" id="site-search">
           <div class="site-search-box">
             <svg class="site-search-icon" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
-            <input id="site-search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search stickers &amp; keychains — try “pokemon” or “pikachu”" aria-label="Search stickers and keychains" aria-expanded="false" aria-controls="site-search-suggest">
+            <input id="site-search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search stickers &amp; keychains" aria-label="Search stickers and keychains" aria-expanded="false" aria-controls="site-search-suggest">
             <button id="site-search-clear" type="button" aria-label="Clear search" hidden>×</button>
             <button id="site-search-btn" type="button">Search</button>
             <div class="site-search-suggest" id="site-search-suggest" role="listbox" aria-label="Search suggestions" hidden></div>
           </div>
-          <p class="site-search-hint">Smart search — related designs count too, so “pokemon” also finds Pikachu and friends.</p>
         </div>
 
         <div class="collection-bar-wrap" id="collection-bar-wrap">
@@ -290,7 +292,7 @@
           <div class="join-spark" aria-hidden="true">✦</div>
           <span class="eyebrow">YOUR TURN TO CREATE</span>
           <h2>Got a thought? <em>Send it over.</em></h2>
-          <p>Pitch a new inside joke, tell us what’s on your mind, or hand us your own design and we’ll make it real.</p>
+          <p>Hand us your own design and we’ll make it real.</p>
 
           <div class="join-commission">
             <div class="join-commission-copy">
@@ -298,11 +300,7 @@
               <span class="custom-timer-chip" data-custom-timer hidden>Custom stickers close in <strong data-custom-timer-text>72:00:00</strong></span>
               <h3 id="commission-title">Your design.<br><em>Made once.</em></h3>
               <p id="commission-copy">Send finished artwork, a rough sketch, or a reference. We’ll proof it with you and press a small, exclusive run — the design stays yours.</p>
-              <ul class="join-commission-points" id="commission-points">
-                <li>Finished artwork, sketch, or reference</li>
-                <li>You approve the proof before we print</li>
-                <li>Limited run · quote within 24 hours</li>
-              </ul>
+
             </div>
             <button class="button join-commission-cta" type="button" data-contact-type="custom">Send us your design <span aria-hidden="true">✳</span></button>
           </div>

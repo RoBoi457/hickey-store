@@ -2352,3 +2352,11 @@ function submitSmartSearch() {
   });
 })();
 applyCommissionContext();
+
+/* Floating-nav search button: jump to the search box from anywhere */
+document.getElementById("float-nav-search")?.addEventListener("click", () => {
+  const box = document.getElementById("site-search");
+  const input = document.getElementById("site-search-input");
+  box?.scrollIntoView({ behavior: "smooth", block: "center" });
+  setTimeout(() => { input?.focus({ preventScroll: true }); input?.select(); }, 550);
+});
