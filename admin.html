@@ -255,6 +255,21 @@
         const ref=cell("td",order.order_ref,"ref");ref.append(cell("small",new Date(order.created_at+"Z").toLocaleString("en-IN")));
         const who=cell("td",order.customer_name);if(order.customer_email)who.append(cell("small",order.customer_email));who.append(cell("small",order.phone));who.append(cell("small",order.delivery_address));
         const items=cell("td",order.items);items.style.maxWidth="260px";
+        let artworkFiles=[];
+        try{ artworkFiles=JSON.parse(order.artwork_json||"[]"); }catch(_){}
+        if(Array.isArray(artworkFiles)&&artworkFiles.length){
+          const strip=document.createElement("div");
+          strip.style.cssText="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center;";
+          const lab=document.createElement("span"); lab.textContent="Custom artwork:"; lab.style.cssText="font-size:11px;font-weight:700;color:var(--red);"; strip.append(lab);
+          artworkFiles.slice(0,8).forEach((att)=>{
+            if(!att||typeof att.dataUrl!=="string"||!att.dataUrl.startsWith("data:image/")) return;
+            const link=document.createElement("a"); link.href=att.dataUrl; link.target="_blank"; link.rel="noopener"; link.title=att.name||"Custom artwork";
+            const img=document.createElement("img"); img.src=att.dataUrl; img.alt=att.name||"Custom artwork";
+            img.style.cssText="width:56px;height:56px;object-fit:cover;border-radius:8px;border:1px solid #d8dee9;display:block;";
+            link.append(img); strip.append(link);
+          });
+          if(strip.children.length>1) items.append(strip);
+        }
         const amount=cell("td",money(order.amount_rupees));amount.style.fontWeight="800";
         const state=cell("td","","");state.append(cell("span",order.status,"status "+order.status));
 

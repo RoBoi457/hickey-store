@@ -139,13 +139,38 @@ export async function onRequestPost({ request, env }) {
     return json({ error: "Razorpay returned an invalid order. Please try again." }, 500);
   }
 
+  let artworkJson = "";
+  if (lineItems.some(({ id }) => String(id).startsWith("custom-sticker-"))) {
+    try {
+      const db = env.DB || env.DB_STAGING;
+      try { await db.prepare("ALTER TABLE orders ADD COLUMN artwork_json TEXT DEFAULT ''").run(); } catch (_) {}
+      const res = await db.prepare(
+        "SELECT id, attachments FROM customer_messages WHERE type = 'custom' AND attachments IS NOT NULL AND attachments <> '' " +
+        "AND (user_id = ? OR (? <> '' AND LOWER(email) = LOWER(?))) " +
+        "AND datetime(created_at) >= datetime('now', '-7 days') ORDER BY created_at DESC LIMIT 3"
+      ).bind(user.id, user.email || "", user.email || "").all();
+      const files = [];
+      for (const row of res.results || []) {
+        try {
+          const arr = JSON.parse(row.attachments || "[]");
+          if (Array.isArray(arr)) for (const a of arr) {
+            if (a && typeof a.dataUrl === "string" && a.dataUrl.startsWith("data:image/")) {
+              files.push({ name: a.name, type: a.type, dataUrl: a.dataUrl, messageId: row.id });
+            }
+          }
+        } catch (_) {}
+      }
+      if (files.length) artworkJson = JSON.stringify(files.slice(0, 8));
+    } catch (_) {}
+  }
+
   try {
     await (env.DB || env.DB_STAGING).prepare(
-      "INSERT INTO orders (order_ref, items_json, amount_rupees, customer_name, customer_email, user_id, delivery_address, phone, payment_method, status, razorpay_order_id) " +
-      "VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'pending', 'pending', ?)"
+      "INSERT INTO orders (order_ref, items_json, amount_rupees, customer_name, customer_email, user_id, delivery_address, phone, payment_method, status, razorpay_order_id, artwork_json) " +
+      "VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'pending', 'pending', ?, ?)"
     ).bind(
       receipt, JSON.stringify(savedItems), totalRupees, customerName, user.email, user.id,
-      address, phone, razorpayOrder.id
+      address, phone, razorpayOrder.id, artworkJson
     ).run();
   } catch {
     return json({ error: "The order could not be saved. Ensure migration 0004_customer_accounts.sql has been applied." }, 500);

@@ -32,7 +32,8 @@ async function ensureOrderColumns(db) {
     "ALTER TABLE orders ADD COLUMN pending_followup_sent INTEGER NOT NULL DEFAULT 0",
     "ALTER TABLE orders ADD COLUMN pending_followup_sent_at TEXT",
     "ALTER TABLE orders ADD COLUMN delivered INTEGER NOT NULL DEFAULT 0",
-    "ALTER TABLE orders ADD COLUMN delivered_at TEXT"
+    "ALTER TABLE orders ADD COLUMN delivered_at TEXT",
+    "ALTER TABLE orders ADD COLUMN artwork_json TEXT DEFAULT ''"
   ];
   for (const sql of alters) {
     try { await db.prepare(sql).run(); } catch (_) {}
@@ -122,7 +123,7 @@ export async function onRequestGet({ request, env }) {
 
     if (format === "csv") {
       const result = await (env.DB || env.DB_STAGING).prepare(
-        "SELECT order_ref, created_at, customer_name, customer_email, phone, delivery_address, items_json, amount_rupees, status, delivered, delivered_at, razorpay_payment_id, email_sent, email_sent_at, email_body FROM orders" +
+        "SELECT order_ref, created_at, customer_name, customer_email, phone, delivery_address, items_json, amount_rupees, status, delivered, delivered_at, razorpay_payment_id, email_sent, email_sent_at, email_body, artwork_json FROM orders" +
         where + " ORDER BY created_at DESC LIMIT 5000"
       ).bind(...bindings).all();
       const headers = ["Order reference", "Created at", "Customer", "Email ID", "Email confirmation sent", "Phone", "Delivery address", "Items", "Amount INR", "Status", "Delivery status", "Razorpay payment ID"];
@@ -150,7 +151,7 @@ export async function onRequestGet({ request, env }) {
     const [countResult, listResult, summary, daily, paidItemsResult] = await Promise.all([
       (env.DB || env.DB_STAGING).prepare("SELECT COUNT(*) AS total FROM orders" + where).bind(...bindings).first(),
       (env.DB || env.DB_STAGING).prepare(
-        "SELECT order_ref, created_at, customer_name, customer_email, phone, delivery_address, items_json, amount_rupees, status, COALESCE(delivered, 0) AS delivered, delivered_at, razorpay_payment_id, email_sent, email_sent_at, email_body, pending_followup_sent, pending_followup_sent_at FROM orders" +
+        "SELECT order_ref, created_at, customer_name, customer_email, phone, delivery_address, items_json, amount_rupees, status, COALESCE(delivered, 0) AS delivered, delivered_at, razorpay_payment_id, email_sent, email_sent_at, email_body, artwork_json, pending_followup_sent, pending_followup_sent_at FROM orders" +
         where + " ORDER BY created_at DESC LIMIT ? OFFSET ?"
       ).bind(...bindings, pageSize, offset).all(),
       (env.DB || env.DB_STAGING).prepare(
