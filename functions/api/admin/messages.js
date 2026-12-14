@@ -42,6 +42,9 @@ export async function onRequestGet({ request, env }) {
     ).run();
 
     try {
+      await env.DB_STAGING.prepare("ALTER TABLE customer_messages ADD COLUMN attachments TEXT DEFAULT ''").run();
+    } catch (_) {}
+    try {
       await env.DB_STAGING.prepare("DELETE FROM customer_messages WHERE datetime(created_at) < '2026-11-11 17:30:00'").run();
     } catch (_) {}
 
