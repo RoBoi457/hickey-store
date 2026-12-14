@@ -24,22 +24,22 @@ export const PRE_MADE_PACK_ENTRIES = [
   [
     "stk-pre-made-packs-33-20261214-001630-0001",
     "33_20261214_001630_0001 Pack",
-    99
+    69
   ],
   [
     "stk-pre-made-packs-34-20261214-001630-0002",
     "34_20261214_001630_0002 Pack",
-    99
+    69
   ],
   [
     "stk-pre-made-packs-37-20261214-001630-0005",
     "37_20261214_001630_0005 Pack",
-    99
+    69
   ],
   [
     "stk-pre-made-packs-38-20261214-001630-0006",
     "38_20261214_001630_0006 Pack",
-    99
+    69
   ],
   [
     "stk-pre-made-packs-39-20261214-001630-0007",
@@ -49,12 +49,12 @@ export const PRE_MADE_PACK_ENTRIES = [
   [
     "stk-pre-made-packs-40-20261214-001630-0008",
     "40_20261214_001630_0008 Pack",
-    99
+    69
   ],
   [
     "stk-pre-made-packs-41-20261214-001630-0009",
     "41_20261214_001630_0009 Pack",
-    99
+    69
   ],
   [
     "stk-pre-made-packs-anime",
@@ -64,7 +64,7 @@ export const PRE_MADE_PACK_ENTRIES = [
   [
     "stk-pre-made-packs-baddie-pack",
     "Baddie Pack",
-    99
+    69
   ],
   [
     "stk-pre-made-packs-brands",
@@ -89,7 +89,7 @@ export const PRE_MADE_PACK_ENTRIES = [
   [
     "stk-pre-made-packs-girly-pack",
     "Girly Pack",
-    99
+    69
   ],
   [
     "stk-pre-made-packs-girly-pop",
@@ -99,7 +99,7 @@ export const PRE_MADE_PACK_ENTRIES = [
   [
     "stk-pre-made-packs-sticker-20261214-002333-0000",
     "Sticker_20261214_002333_0000 Pack",
-    99
+    69
   ],
   [
     "stk-pre-made-packs-superheroes",
