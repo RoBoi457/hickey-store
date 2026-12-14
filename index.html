@@ -25,6 +25,20 @@
     <script src="https://accounts.google.com/gsi/client" async defer></script>
     <script src="auth-client.js?v=1794468040" defer></script>
     <script src="script.js?v=1794860000" defer></script>
+    <!-- Google Analytics (runs on main site only, skipped on staging) -->
+<script>
+  if (location.hostname === "hickey-store.pages.dev") {
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=G-K5R0D75B53";
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    window.gtag = gtag;
+    gtag("js", new Date());
+    gtag("config", "G-K5R0D75B53");
+  }
+</script>
   </head>
   <body>
     <div class="page-glow" aria-hidden="true"></div>
