@@ -1,5 +1,8 @@
 import { getAuthenticatedUser, sameOriginRequest } from "../_auth.js";
 import { CATALOG as catalog, FEATURED_PACK_DESIGNS, stickerUnitPrice } from "../_catalog.js";
+import { computeInventory } from "../_inventory.js";
+
+const soldOutProductIds = new Set(["kathor-clock", "cooks", "proxy-pass"]);
 
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
@@ -10,7 +13,7 @@ function json(data, status = 200) {
 
 export async function onRequestPost({ request, env }) {
   if (!sameOriginRequest(request)) return json({ error: "Request origin could not be verified." }, 403);
-  if (!env.DB_STAGING) {
+  if (!(env.DB || env.DB_STAGING)) {
     return json({ error: "Order storage is not connected yet. Bind the Cloudflare D1 database before enabling checkout." }, 503);
   }
   let user;
@@ -18,8 +21,8 @@ export async function onRequestPost({ request, env }) {
   catch { return json({ error: "Account storage is not ready. Apply migration 0004_customer_accounts.sql." }, 503); }
   if (!user) return json({ error: "Sign in before placing an order." }, 401);
 
-  const razorpayKeyId = typeof env.RAZORPAY_TEST_KEY_ID === "string" ? env.RAZORPAY_TEST_KEY_ID.trim() : "";
-  const razorpayKeySecret = typeof env.RAZORPAY_TEST_KEY_SECRET === "string" ? env.RAZORPAY_TEST_KEY_SECRET.trim() : "";
+  const razorpayKeyId = (typeof env.RAZORPAY_KEY_ID === "string" && env.RAZORPAY_KEY_ID.trim()) ? env.RAZORPAY_KEY_ID.trim() : (typeof env.RAZORPAY_TEST_KEY_ID === "string" ? env.RAZORPAY_TEST_KEY_ID.trim() : "");
+  const razorpayKeySecret = (typeof env.RAZORPAY_KEY_SECRET === "string" && env.RAZORPAY_KEY_SECRET.trim()) ? env.RAZORPAY_KEY_SECRET.trim() : (typeof env.RAZORPAY_TEST_KEY_SECRET === "string" ? env.RAZORPAY_TEST_KEY_SECRET.trim() : "");
   if (!razorpayKeyId || !razorpayKeySecret) {
     return json({ error: "Razorpay is not configured. Add a Key ID and encrypted Key Secret for this Cloudflare environment." }, 503);
   }
@@ -44,14 +47,24 @@ export async function onRequestPost({ request, env }) {
     return json({ error: "Your basket is empty or has too many line items." }, 400);
   }
 
+  const { byId: stockById } = await computeInventory((env.DB || env.DB_STAGING) || (env.DB || env.DB_STAGING));
   const lineItems = [];
   let singleStickerCount = 0;
   let totalRupees = 0;
   for (const item of body.items) {
     const product = catalog[item?.id];
     const quantity = Number(item?.quantity);
-    if (!product || !Number.isInteger(quantity) || quantity < 1 || quantity > 99) {
+    if (!product || soldOutProductIds.has(item?.id) || !Number.isInteger(quantity) || quantity < 1 || quantity > 99) {
       return json({ error: "One of the items in your basket is invalid." }, 400);
+    }
+    const stockInfo = stockById[item.id];
+    if (stockInfo) {
+      if (stockInfo.remaining <= 0) {
+        return json({ error: "Sorry, " + product.name + " is sold out." }, 409);
+      }
+      if (quantity > stockInfo.remaining) {
+        return json({ error: "Only " + stockInfo.remaining + " piece(s) of " + product.name + " left in stock." }, 409);
+      }
     }
     if (product.category === "sticker") {
       singleStickerCount += quantity;
@@ -126,13 +139,38 @@ export async function onRequestPost({ request, env }) {
     return json({ error: "Razorpay returned an invalid order. Please try again." }, 500);
   }
 
+  let artworkJson = "";
+  if (lineItems.some(({ id }) => String(id).startsWith("custom-sticker-"))) {
+    try {
+      const db = env.DB || env.DB_STAGING;
+      try { await db.prepare("ALTER TABLE orders ADD COLUMN artwork_json TEXT DEFAULT ''").run(); } catch (_) {}
+      const res = await db.prepare(
+        "SELECT id, attachments FROM customer_messages WHERE type = 'custom' AND attachments IS NOT NULL AND attachments <> '' " +
+        "AND (user_id = ? OR (? <> '' AND LOWER(email) = LOWER(?))) " +
+        "AND datetime(created_at) >= datetime('now', '-7 days') ORDER BY created_at DESC LIMIT 3"
+      ).bind(user.id, user.email || "", user.email || "").all();
+      const files = [];
+      for (const row of res.results || []) {
+        try {
+          const arr = JSON.parse(row.attachments || "[]");
+          if (Array.isArray(arr)) for (const a of arr) {
+            if (a && typeof a.dataUrl === "string" && a.dataUrl.startsWith("data:image/")) {
+              files.push({ name: a.name, type: a.type, dataUrl: a.dataUrl, messageId: row.id });
+            }
+          }
+        } catch (_) {}
+      }
+      if (files.length) artworkJson = JSON.stringify(files.slice(0, 8));
+    } catch (_) {}
+  }
+
   try {
-    await env.DB_STAGING.prepare(
-      "INSERT INTO orders (order_ref, items_json, amount_rupees, customer_name, customer_email, user_id, delivery_address, phone, payment_method, status, razorpay_order_id) " +
-      "VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'pending', 'pending', ?)"
+    await (env.DB || env.DB_STAGING).prepare(
+      "INSERT INTO orders (order_ref, items_json, amount_rupees, customer_name, customer_email, user_id, delivery_address, phone, payment_method, status, razorpay_order_id, artwork_json) " +
+      "VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'pending', 'pending', ?, ?)"
     ).bind(
       receipt, JSON.stringify(savedItems), totalRupees, customerName, user.email, user.id,
-      address, phone, razorpayOrder.id
+      address, phone, razorpayOrder.id, artworkJson
     ).run();
   } catch {
     return json({ error: "The order could not be saved. Ensure migration 0004_customer_accounts.sql has been applied." }, 500);

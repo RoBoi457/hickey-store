@@ -85,6 +85,14 @@
       color: #e2e8f0 !important;
       border-color: rgba(255,255,255,.1) !important;
     }
+    .delivery-toggle{display:inline-flex;align-items:center;gap:8px;cursor:pointer;user-select:none;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.55);font-size:11px;font-weight:750;transition:background .15s,border-color .15s}
+    .delivery-toggle input{width:15px;height:15px;margin:0;accent-color:#14784b;cursor:pointer}
+    .delivery-toggle.is-delivered{background:#def6ea;border-color:rgba(20,120,75,.25);color:#14784b}
+    .delivery-toggle.is-pending{background:#fff3d8;border-color:rgba(139,93,0,.22);color:#8b5d00}
+    .delivery-toggle.saving{opacity:.6;pointer-events:none}
+    :root[data-theme="dark"] .delivery-toggle{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12)}
+    :root[data-theme="dark"] .delivery-toggle.is-delivered{background:rgba(20,120,75,.25);border-color:rgba(78,224,155,.28);color:#4ee09b}
+    :root[data-theme="dark"] .delivery-toggle.is-pending{background:rgba(255,180,40,.18);border-color:rgba(255,209,102,.25);color:#ffd166}
     :root[data-theme="dark"] #close-email-modal {
       color: #e2e8f0;
     }
@@ -105,11 +113,12 @@
     <section id="app" class="hidden">
       <header class="top">
         <div><p class="kicker">The small business command center</p><div class="brand">Hickey <span>order desk</span></div><p class="sub">Orders, payments and shipping details in one place.</p></div>
-        <div class="top-right"><button id="theme-toggle" class="button" aria-label="Toggle dark mode" title="Toggle dark/light mode">🌙 Dark</button><button id="refresh" class="button">↻ Refresh</button><button id="logout" class="button">Lock desk</button></div>
+        <div class="top-right"><button id="theme-toggle" class="button" aria-label="Toggle dark mode" title="Toggle dark/light mode">🌙 Dark</button><button id="send-pending-followup" class="button">⏳ Pending reminders</button><button id="send-nudge" class="button">✉ Send nudge</button><button id="refresh" class="button">↻ Refresh</button><button id="logout" class="button">Lock desk</button></div>
       </header>
-      <div class="stats" style="grid-template-columns: repeat(5, 1fr);">
+      <div class="stats" style="grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));">
         <article class="stat glass"><div class="stat-label">Gross paid</div><div id="revenue" class="stat-value">—</div><div class="stat-note">Captured UPI orders</div></article>
-        <article class="stat glass"><div class="stat-label">Paid orders</div><div id="paid" class="stat-value">—</div><div class="stat-note">Ready to fulfil</div></article>
+        <article class="stat glass"><div class="stat-label">Keychains sold</div><div id="units-sold" class="stat-value">—</div><div class="stat-note">Paid pieces total</div></article>
+        <article class="stat glass"><div class="stat-label">Paid orders</div><div id="paid" class="stat-value">—</div><div id="paid-note" class="stat-note">Ready to fulfil</div></article>
         <article class="stat glass"><div class="stat-label">Awaiting payment</div><div id="pending" class="stat-value">—</div><div class="stat-note">Pending checkout</div></article>
         <article class="stat glass"><div class="stat-label">All orders</div><div id="total" class="stat-value">—</div><div class="stat-note">Across all statuses</div></article>
         <article class="stat glass"><div class="stat-label">Customer notes</div><div id="msg-count" class="stat-value">0</div><div class="stat-note">In website inbox</div></article>
@@ -120,12 +129,43 @@
         <div id="chart-labels" class="chart-labels"></div>
       </section>
 
+      <section id="low-stock-alert" class="glass hidden" style="margin-bottom: 16px; padding: 16px 22px; border: 1px solid rgba(243,38,73,.35); background: rgba(243,38,73,.09); border-radius: 20px;">
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <strong style="color: var(--red); font-size: 14px;">⚠️ Low Stock Alert (≤ 5 left):</strong>
+          <span id="low-stock-list" style="font-size: 13px; font-weight: 600;"></span>
+        </div>
+      </section>
+
+      <section class="chart-card glass" style="margin-bottom: 16px;">
+        <div class="chart-head" style="margin-bottom: 14px;">
+          <div>
+            <strong style="font-size: 20px;">Units Ordered by Design</strong>
+            <p style="margin: 4px 0 0; color: var(--muted); font-size: 12px;">Confirmed paid pieces per keychain design (10 units/design) and who ordered them.</p>
+          </div>
+          <span id="design-total-units" style="font-weight: 700; color: var(--red);">0 units ordered</span>
+        </div>
+        <div class="table-wrap">
+          <table style="min-width: 640px;">
+            <thead>
+              <tr>
+                <th style="width: 220px;">Design</th>
+                <th style="width: 130px;">Units Ordered</th>
+                <th style="width: 130px;">Left in Stock</th>
+                <th>Buyers</th>
+              </tr>
+            </thead>
+            <tbody id="design-rows"></tbody>
+          </table>
+          <div id="designs-empty" class="empty hidden">No paid design orders yet.</div>
+        </div>
+      </section>
+
       <section class="customers glass" style="margin-bottom:16px">
         <div class="toolbar" style="justify-content:space-between">
           <strong>Customer accounts</strong><span id="customer-count" style="color:var(--muted);font-size:12px"></span>
         </div>
         <p id="customer-error" class="error" style="padding:0 18px"></p>
-        <div class="table-wrap"><table style="min-width:560px"><thead><tr><th>Email</th><th>Account created</th><th>Orders</th></tr></thead><tbody id="customer-rows"></tbody></table><div id="customers-empty" class="empty hidden">No customer accounts yet.</div></div>
+        <div class="table-wrap"><table style="min-width:690px"><thead><tr><th>Email</th><th>Account created</th><th>Orders</th><th>Last nudge</th></tr></thead><tbody id="customer-rows"></tbody></table><div id="customers-empty" class="empty hidden">No customer accounts yet.</div></div>
       </section>
             <!-- Customer messages & feedback inbox -->
       <section class="chart-card glass" style="margin-bottom: 24px;">
@@ -157,13 +197,14 @@
         <div class="toolbar">
           <input id="search" class="input search" type="search" placeholder="Search name, email, phone, address or order ref">
           <select id="status-filter" class="input" aria-label="Filter by payment status"><option value="">Every status</option><option value="paid">Paid</option><option value="pending">Pending</option><option value="cancelled">Cancelled</option><option value="expired">Expired</option></select>
+          <select id="delivery-filter" class="input" aria-label="Filter by delivery status"><option value="">All delivery</option><option value="undelivered">Yet to deliver</option><option value="delivered">Delivered</option></select>
           <input id="from" class="input" type="date" aria-label="From date">
           <input id="to" class="input" type="date" aria-label="To date">
           <button id="apply" class="button">Filter</button>
           <button id="export" class="button primary">Download CSV</button>
         </div>
         <p id="app-error" class="error" style="padding:0 18px"></p>
-        <div class="table-wrap"><table><thead><tr><th>Order</th><th>Customer & shipping</th><th>Items</th><th>Amount</th><th>Status</th><th>Email confirmation</th><th>Payment reference</th></tr></thead><tbody id="rows"></tbody></table><div id="empty" class="empty hidden">No orders match these filters.</div></div>
+        <div class="table-wrap"><table><thead><tr><th>Order</th><th>Customer & shipping</th><th>Items</th><th>Amount</th><th>Status</th><th>Delivered</th><th>Email confirmation</th><th>Payment reference</th></tr></thead><tbody id="rows"></tbody></table><div id="empty" class="empty hidden">No orders match these filters.</div></div>
         <div class="pager"><span id="page-label">—</span><div><button id="prev" class="button">← Previous</button> <button id="next" class="button">Next →</button></div></div>
       </section>
     </section>
@@ -192,11 +233,12 @@
     const money = (n) => new Intl.NumberFormat("en-IN", {style:"currency",currency:"INR",maximumFractionDigits:0}).format(Number(n)||0);
     function cell(tag, text, className) { const el=document.createElement(tag); el.textContent=text||""; if(className) el.className=className; return el; }
     function queryString(filters, extra={}) { const params=new URLSearchParams({...filters,...extra}); return params.toString(); }
-    async function request(path) {
-      const response=await fetch(path,{headers:{Authorization:"Bearer "+token},cache:"no-store"});
-      const data=await response.json().catch(()=>({error:"Unexpected response from the order service."}));
-      if(!response.ok) throw new Error(data.error||"Could not load orders.");
-      return {response,data};
+    async function request(path, options = {}) {
+      const headers = { ...(options.headers || {}), Authorization: "Bearer " + token };
+      const response = await fetch(path, { ...options, headers, cache: "no-store" });
+      const data = await response.json().catch(() => ({ error: "Unexpected response from the order service." }));
+      if (!response.ok) throw new Error(data.error || "Could not load orders.");
+      return { response, data };
     }
     function drawChart(days) {
       const chart=$("chart"), labels=$("chart-labels"); chart.replaceChildren(); labels.replaceChildren();
@@ -213,11 +255,80 @@
         const ref=cell("td",order.order_ref,"ref");ref.append(cell("small",new Date(order.created_at+"Z").toLocaleString("en-IN")));
         const who=cell("td",order.customer_name);if(order.customer_email)who.append(cell("small",order.customer_email));who.append(cell("small",order.phone));who.append(cell("small",order.delivery_address));
         const items=cell("td",order.items);items.style.maxWidth="260px";
+        let artworkFiles=[];
+        try{ artworkFiles=JSON.parse(order.artwork_json||"[]"); }catch(_){}
+        if(Array.isArray(artworkFiles)&&artworkFiles.length){
+          const strip=document.createElement("div");
+          strip.style.cssText="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center;";
+          const lab=document.createElement("span"); lab.textContent="Custom artwork:"; lab.style.cssText="font-size:11px;font-weight:700;color:var(--red);"; strip.append(lab);
+          artworkFiles.slice(0,8).forEach((att)=>{
+            if(!att||typeof att.dataUrl!=="string"||!att.dataUrl.startsWith("data:image/")) return;
+            const link=document.createElement("a"); link.href=att.dataUrl; link.target="_blank"; link.rel="noopener"; link.title=att.name||"Custom artwork";
+            const img=document.createElement("img"); img.src=att.dataUrl; img.alt=att.name||"Custom artwork";
+            img.style.cssText="width:56px;height:56px;object-fit:cover;border-radius:8px;border:1px solid #d8dee9;display:block;";
+            link.append(img); strip.append(link);
+          });
+          if(strip.children.length>1) items.append(strip);
+        }
         const amount=cell("td",money(order.amount_rupees));amount.style.fontWeight="800";
         const state=cell("td","","");state.append(cell("span",order.status,"status "+order.status));
 
+        const deliveryCol=cell("td","","");
+        if(order.status==="paid"){
+          const isDelivered=Boolean(order.delivered);
+          const wrap=document.createElement("label");
+          wrap.className="delivery-toggle "+(isDelivered?"is-delivered":"is-pending");
+          const cb=document.createElement("input");
+          cb.type="checkbox";
+          cb.checked=isDelivered;
+          cb.setAttribute("aria-label","Mark order "+order.order_ref+" as delivered");
+          const labelText=document.createElement("span");
+          labelText.textContent=isDelivered?"Delivered":"To deliver";
+          wrap.append(cb,labelText);
+          deliveryCol.append(wrap);
+          const timeNote=cell("small",isDelivered&&order.delivered_at?new Date(order.delivered_at).toLocaleString("en-IN"):"");
+          if(!timeNote.textContent) timeNote.classList.add("hidden");
+          deliveryCol.append(timeNote);
+          cb.addEventListener("change",async()=>{
+            const nextState=cb.checked;
+            wrap.classList.add("saving");
+            cb.disabled=true;
+            $("app-error").textContent="";
+            try{
+              const {data}=await request("/api/admin/orders",{
+                method:"PATCH",
+                headers:{"Content-Type":"application/json"},
+                body:JSON.stringify({orderRef:order.order_ref,delivered:nextState})
+              });
+              order.delivered=data.delivered?1:0;
+              order.delivered_at=data.deliveredAt;
+              wrap.classList.toggle("is-delivered",data.delivered);
+              wrap.classList.toggle("is-pending",!data.delivered);
+              labelText.textContent=data.delivered?"Delivered":"To deliver";
+              if(data.delivered&&data.deliveredAt){
+                timeNote.textContent=new Date(data.deliveredAt).toLocaleString("en-IN");
+                timeNote.classList.remove("hidden");
+              }else{
+                timeNote.textContent="";
+                timeNote.classList.add("hidden");
+              }
+              if($("paid-note")) $("paid-note").textContent=data.deliveredCount+" delivered · "+data.undeliveredCount+" to deliver";
+              if(activeFilters.delivery) await load();
+            }catch(err){
+              cb.checked=!nextState;
+              $("app-error").textContent=err.message;
+            }finally{
+              wrap.classList.remove("saving");
+              cb.disabled=false;
+            }
+          });
+        }else{
+          const dash=cell("span","—","");dash.style.color="var(--muted)";
+          deliveryCol.append(dash);
+        }
+
         const emailCol=cell("td","","");
-        if(order.email_sent){
+        if((order.status==="paid" && order.email_sent) || (order.status==="pending" && order.pending_followup_sent)){
           const tag=cell("span","✓ Sent","status");
           tag.style.background="#def6ea";tag.style.color="#14784b";tag.style.fontWeight="700";
           const viewBtn=document.createElement("button");
@@ -226,13 +337,43 @@
           viewBtn.style.padding="4px 9px";viewBtn.style.fontSize="11px";viewBtn.style.marginLeft="8px";viewBtn.style.borderRadius="8px";
           viewBtn.onclick=()=>showEmailModal(order);
           emailCol.append(tag,viewBtn);
+        } else if(order.status==="paid") {
+          const tag=cell("span","Not sent","status");
+          tag.style.background="#fff3d8";tag.style.color="#8b5d00";
+          const sendBtn=document.createElement("button");
+          sendBtn.textContent="Send mail ✉";
+          sendBtn.className="button";
+          sendBtn.style.padding="4px 9px";sendBtn.style.fontSize="11px";sendBtn.style.marginLeft="8px";sendBtn.style.borderRadius="8px";
+          sendBtn.onclick=async()=>{
+            sendBtn.disabled=true;sendBtn.textContent="Sending…";
+            try{
+              await request("/api/admin/resend-order-email",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({orderRef:order.order_ref})});
+              await load();
+            }catch(err){alert(err.message);sendBtn.disabled=false;sendBtn.textContent="Send mail ✉";}
+          };
+          emailCol.append(tag,sendBtn);
+        } else if(order.status==="pending") {
+          const tag=cell("span","Not sent","status");
+          tag.style.background="#fff3d8";tag.style.color="#8b5d00";
+          const sendBtn=document.createElement("button");
+          sendBtn.textContent="Send mail ✉";
+          sendBtn.className="button";
+          sendBtn.style.padding="4px 9px";sendBtn.style.fontSize="11px";sendBtn.style.marginLeft="8px";sendBtn.style.borderRadius="8px";
+          sendBtn.onclick=async()=>{
+            sendBtn.disabled=true;sendBtn.textContent="Sending…";
+            try{
+              await request("/api/admin/pending-followup",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({orderRef:order.order_ref})});
+              await load();
+            }catch(err){alert(err.message);sendBtn.disabled=false;sendBtn.textContent="Send mail ✉";}
+          };
+          emailCol.append(tag,sendBtn);
         } else {
           const tag=cell("span","—","");tag.style.color="var(--muted)";
           emailCol.append(tag);
         }
 
         const payment=cell("td",order.razorpay_payment_id||"—","");payment.style.fontFamily="ui-monospace,monospace";payment.style.fontSize="11px";payment.style.overflowWrap="anywhere";
-        for(const c of [ref,who,items,amount,state,emailCol,payment])tr.append(c);rows.append(tr);
+        for(const c of [ref,who,items,amount,state,deliveryCol,emailCol,payment])tr.append(c);rows.append(tr);
       }
       $("page-label").textContent=total+" matching orders · page "+page;
       $("prev").disabled=page<=1;$("next").disabled=orders.length<100;
@@ -246,7 +387,53 @@
         const email = cell("td", customer.email, "ref");
         const created = cell("td", new Date(customer.created_at + "Z").toLocaleString("en-IN"));
         const orders = cell("td", Number(customer.order_count || 0).toLocaleString("en-IN"));
-        for (const value of [email, created, orders]) tr.append(value);
+        const kind = customer.last_nudge_type === "basket" ? "Basket" : "Browse";
+        const nudge = cell("td", customer.last_nudged_at ? kind + " · " + new Date(customer.last_nudged_at + "Z").toLocaleString("en-IN") : "—");
+        nudge.style.color = customer.last_nudged_at ? "var(--muted)" : "var(--muted)";
+        nudge.style.fontSize = "12px";
+        for (const value of [email, created, orders, nudge]) tr.append(value);
+        rows.append(tr);
+      }
+    }
+    function drawDesigns(designs) {
+      const rows = $("design-rows");
+      if (!rows) return;
+      rows.replaceChildren();
+      const list = Array.isArray(designs) ? designs : [];
+      $("designs-empty").classList.toggle("hidden", list.length > 0);
+      const totalUnits = list.reduce((sum, item) => sum + (Number(item.unitsOrdered) || 0), 0);
+      if ($("design-total-units")) $("design-total-units").textContent = totalUnits.toLocaleString("en-IN") + " units ordered";
+      if ($("units-sold")) $("units-sold").textContent = totalUnits.toLocaleString("en-IN");
+
+      const lowItems = list.filter((item) => item.lowStock);
+      const alertBox = $("low-stock-alert");
+      const alertList = $("low-stock-list");
+      if (alertBox && alertList) {
+        alertBox.classList.toggle("hidden", lowItems.length === 0);
+        alertList.textContent = lowItems.map((i) => i.name + " (" + i.remaining + " left)").join(" · ");
+      }
+
+      for (const item of list) {
+        const tr = document.createElement("tr");
+        const nameCell = cell("td", item.name, "ref");
+        const qtyCell = cell("td", "", "");
+        const qtyBadge = cell("span", String(item.unitsOrdered || 0) + " pcs", "status" + (item.unitsOrdered > 0 ? " paid" : ""));
+        qtyCell.append(qtyBadge);
+
+        const stockCell = cell("td", "", "");
+        const rem = Number.isFinite(item.remaining) ? item.remaining : Math.max(0, 10 - (Number(item.unitsOrdered) || 0));
+        const stockBadge = cell("span", item.soldOut ? "Sold out (0/10)" : rem + " / 10 left", "status" + (item.soldOut ? " cancelled" : item.lowStock ? " pending" : " paid"));
+        stockCell.append(stockBadge);
+
+        const buyersCell = cell("td", "", "");
+        if (Array.isArray(item.buyers) && item.buyers.length > 0) {
+          buyersCell.textContent = item.buyers.map((b) => b.name + " (×" + b.quantity + ")").join(", ");
+          buyersCell.style.lineHeight = "1.5";
+        } else {
+          buyersCell.textContent = "—";
+          buyersCell.style.color = "var(--muted)";
+        }
+        tr.append(nameCell, qtyCell, stockCell, buyersCell);
         rows.append(tr);
       }
     }
@@ -324,27 +511,58 @@
       }
     }
     async function load() {
+      checkAutoPendingFollowup();
       $("app").classList.add("loading");$("app-error").textContent="";
       try{
         const {data}=await request("/api/admin/orders?"+queryString(activeFilters,{page}));
-        $("revenue").textContent=money(data.summary.revenueRupees);$("paid").textContent=data.summary.paid;
+        $("revenue").textContent=money(data.summary.revenueRupees);$("paid").textContent=data.summary.paid;if($("paid-note"))$("paid-note").textContent=(data.summary.delivered||0)+" delivered · "+(data.summary.undelivered||0)+" to deliver";
         $("pending").textContent=data.summary.pending;$("total").textContent=data.summary.total;
-        drawChart(data.daily);drawOrders(data.orders,data.totalFiltered);await Promise.all([loadCustomers(), loadMessages()]);
+        drawChart(data.daily);drawDesigns(data.designBreakdown);drawOrders(data.orders,data.totalFiltered);await Promise.all([loadCustomers(), loadMessages()]);
       }catch(error){$("app-error").textContent=error.message;if(error.message==="Admin access required.")lock();}
       finally{$("app").classList.remove("loading");}
     }
-    function applyFilters(){activeFilters={q:$("search").value.trim(),status:$("status-filter").value,from:$("from").value,to:$("to").value};page=1;load();}
+    function applyFilters(){activeFilters={q:$("search").value.trim(),status:$("status-filter").value,delivery:$("delivery-filter").value,from:$("from").value,to:$("to").value};page=1;load();}
     function unlock(value){token=value;sessionStorage.setItem("hickey-admin-token",token);$("login").classList.add("hidden");$("app").classList.remove("hidden");load();}
     function lock(){token="";sessionStorage.removeItem("hickey-admin-token");$("app").classList.add("hidden");$("login").classList.remove("hidden");$("token").value="";}
     $("login-form").addEventListener("submit",async e=>{e.preventDefault();const value=$("token").value.trim();token=value;try{await request("/api/admin/orders?page=1");sessionStorage.setItem("hickey-admin-token",token);$("login").classList.add("hidden");$("app").classList.remove("hidden");load();}catch(error){token="";$("login-error").textContent=error.message;}});
-    $("apply").addEventListener("click",applyFilters);$("search").addEventListener("keydown",e=>{if(e.key==="Enter")applyFilters();});
-    $("refresh").addEventListener("click",load);$("logout").addEventListener("click",lock);
+    $("apply").addEventListener("click",applyFilters);$("delivery-filter").addEventListener("change",applyFilters);$("search").addEventListener("keydown",e=>{if(e.key==="Enter")applyFilters();});
+    let autoPendingChecked = false;
+    async function checkAutoPendingFollowup() {
+      if (autoPendingChecked) return;
+      autoPendingChecked = true;
+      try {
+        await request("/api/admin/pending-followup", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ auto: true })
+        });
+      } catch (_) {}
+    }
+    $("send-pending-followup")?.addEventListener("click",async()=>{if(!confirm("Send reminder emails to customers with orders pending for more than 24 hours?"))return;const b=$("send-pending-followup");b.disabled=true;b.textContent="Sending…";try{const {data}=await request("/api/admin/pending-followup",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({auto:false})});alert(`Sent ${data.sentCount} pending order reminder(s)`+(data.reconciledPaid?` and confirmed ${data.reconciledPaid} paid order(s)`:``)+"."+(data.errors?.length?` ${data.errors.length} could not be sent.`:""));await load();}catch(error){$("app-error").textContent=error.message;}finally{b.disabled=false;b.textContent="⏳ Pending reminders";}});$("send-nudge")?.addEventListener("click",async()=>{if(!confirm("Send nudge emails to all eligible customers now?"))return;const b=$("send-nudge");b.disabled=true;b.textContent="Sending…";try{const {data}=await request("/api/admin/nudge",{method:"POST"});alert(`Sent ${data.sentCount} emails (${data.cartNudges} with baskets, ${data.browseNudges} without baskets).`+(data.errors?.length?` ${data.errors.length} could not be sent.`:""));}catch(error){$("app-error").textContent=error.message;}finally{b.disabled=false;b.textContent="✉ Send nudge";}});$("refresh").addEventListener("click",load);$("logout").addEventListener("click",lock);
     $("prev").addEventListener("click",()=>{if(page>1){page--;load();}});$("next").addEventListener("click",()=>{page++;load();});
     $("export").addEventListener("click",async()=>{try{const {response}=await request("/api/admin/orders?"+queryString(activeFilters,{format:"csv"}));const blob=await response.blob();const link=document.createElement("a");link.href=URL.createObjectURL(blob);link.download="hickey-orders.csv";link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);}catch(error){$("app-error").textContent=error.message;}});
     
     function showEmailModal(order) {
       $("modal-email-title").textContent = "Email sent for " + order.order_ref;
       $("modal-email-recipient").textContent = (order.customer_name ? order.customer_name + " <" : "") + (order.customer_email || "No email") + (order.customer_name ? ">" : "");
+      if (order.status === "pending" && order.pending_followup_sent) {
+        $("modal-email-time").textContent = order.pending_followup_sent_at ? new Date(order.pending_followup_sent_at.replace(" ", "T") + "Z").toLocaleString("en-IN") : "Sent";
+        $("modal-email-content").textContent = [
+          "Subject: Your Hickey order is still waiting!\n",
+          "Hey " + (order.customer_name || "there") + ",\n",
+          "Looks like you left a little Hickey behind!\n",
+          "You recently started placing an order on Hickey, but it seems your payment didn't go through or wasn't completed.\n",
+          "No worries, it happens! Whether you got distracted or ran into a payment hiccup, your order is still waiting for you.\n",
+          "Still thinking about it? Your Hickey picks are just one step away!\n",
+          "[Complete Your Order] (https://gethickey.in/)\n",
+          "If you've already completed the payment, you can safely ignore this email.\n",
+          "Need a hand? We're just an email away at support@gethickey.in.\n",
+          "Happy shopping!\n",
+          "Team Hickey\ngethickey.in"
+        ].join("\n");
+        $("email-modal").classList.remove("hidden");
+        return;
+      }
       $("modal-email-time").textContent = order.email_sent_at ? new Date(order.email_sent_at).toLocaleString("en-IN") : "Recorded upon capture";
       
       const body = order.email_body || [

@@ -23,8 +23,26 @@ function isAuthorized(request, env) {
   return difference === 0;
 }
 
+async function ensureOrderColumns(db) {
+  const alters = [
+    "ALTER TABLE orders ADD COLUMN customer_email TEXT NOT NULL DEFAULT ''",
+    "ALTER TABLE orders ADD COLUMN email_sent INTEGER NOT NULL DEFAULT 0",
+    "ALTER TABLE orders ADD COLUMN email_sent_at TEXT",
+    "ALTER TABLE orders ADD COLUMN email_body TEXT",
+    "ALTER TABLE orders ADD COLUMN pending_followup_sent INTEGER NOT NULL DEFAULT 0",
+    "ALTER TABLE orders ADD COLUMN pending_followup_sent_at TEXT",
+    "ALTER TABLE orders ADD COLUMN delivered INTEGER NOT NULL DEFAULT 0",
+    "ALTER TABLE orders ADD COLUMN delivered_at TEXT",
+    "ALTER TABLE orders ADD COLUMN artwork_json TEXT DEFAULT ''"
+  ];
+  for (const sql of alters) {
+    try { await db.prepare(sql).run(); } catch (_) {}
+  }
+}
+
 function parseFilters(url) {
   const status = url.searchParams.get("status") || "";
+  const delivery = url.searchParams.get("delivery") || "";
   const search = (url.searchParams.get("q") || "").trim().slice(0, 100);
   const from = url.searchParams.get("from") || "";
   const to = url.searchParams.get("to") || "";
@@ -32,14 +50,19 @@ function parseFilters(url) {
   if (status && !["pending", "paid", "cancelled", "expired"].includes(status)) {
     throw new Error("Invalid status filter.");
   }
+  if (delivery && !["delivered", "undelivered"].includes(delivery)) {
+    throw new Error("Invalid delivery filter.");
+  }
   if (!validDate(from) || !validDate(to)) throw new Error("Dates must use YYYY-MM-DD.");
-  return { status, search, from, to };
+  return { status, delivery, search, from, to };
 }
 
 function whereClause(filters) {
   const clauses = ["datetime(created_at) >= '2026-11-11 17:30:00'"];
   const bindings = [];
   if (filters.status) { clauses.push("status = ?"); bindings.push(filters.status); }
+  if (filters.delivery === "delivered") { clauses.push("status = 'paid' AND COALESCE(delivered, 0) = 1"); }
+  if (filters.delivery === "undelivered") { clauses.push("status = 'paid' AND COALESCE(delivered, 0) = 0"); }
   if (filters.from) { clauses.push("date(created_at) >= date(?)"); bindings.push(filters.from); }
   if (filters.to) { clauses.push("date(created_at) <= date(?)"); bindings.push(filters.to); }
   if (filters.search) {
@@ -69,7 +92,7 @@ function itemSummary(itemsJson) {
 
 export async function onRequestGet({ request, env }) {
   if (!isAuthorized(request, env)) return json({ error: "Admin access required." }, 401);
-  if (!env.DB_STAGING) return json({ error: "The orders database is not connected." }, 503);
+  if (!(env.DB || env.DB_STAGING)) return json({ error: "The orders database is not connected." }, 503);
 
   let filters;
   try { filters = parseFilters(new URL(request.url)); }
@@ -79,42 +102,19 @@ export async function onRequestGet({ request, env }) {
   const { sql: where, bindings } = whereClause(filters);
   const format = url.searchParams.get("format");
   try {
-    await env.DB_STAGING.prepare(
-      "CREATE TABLE IF NOT EXISTS orders (" +
-      "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
-      "order_ref TEXT NOT NULL UNIQUE, " +
-      "items_json TEXT NOT NULL, " +
-      "amount_rupees INTEGER NOT NULL, " +
-      "delivery_address TEXT NOT NULL, " +
-      "phone TEXT NOT NULL, " +
-      "payment_method TEXT NOT NULL, " +
-      "status TEXT NOT NULL, " +
-      "razorpay_order_id TEXT UNIQUE, " +
-      "razorpay_payment_id TEXT UNIQUE, " +
-      "created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, " +
-      "customer_name TEXT NOT NULL DEFAULT '', " +
-      "customer_email TEXT NOT NULL DEFAULT '', " +
-      "user_id TEXT, " +
-      "email_sent INTEGER NOT NULL DEFAULT 0, " +
-      "email_sent_at TEXT, " +
-      "email_body TEXT)"
-    ).run();
-    try { await env.DB_STAGING.prepare("ALTER TABLE orders ADD COLUMN customer_email TEXT NOT NULL DEFAULT ''").run(); } catch (_) {}
-    try { await env.DB_STAGING.prepare("ALTER TABLE orders ADD COLUMN email_sent INTEGER NOT NULL DEFAULT 0").run(); } catch (_) {}
-    try { await env.DB_STAGING.prepare("ALTER TABLE orders ADD COLUMN email_sent_at TEXT").run(); } catch (_) {}
-    try { await env.DB_STAGING.prepare("ALTER TABLE orders ADD COLUMN email_body TEXT").run(); } catch (_) {}
+    await ensureOrderColumns((env.DB || env.DB_STAGING));
     try {
-      await env.DB_STAGING.prepare("DELETE FROM orders WHERE datetime(created_at) < '2026-11-11 17:30:00'").run();
+      await (env.DB || env.DB_STAGING).prepare("DELETE FROM orders WHERE datetime(created_at) < '2026-11-11 17:30:00'").run();
     } catch (_) {}
     try {
-      await env.DB_STAGING.prepare(
+      await (env.DB || env.DB_STAGING).prepare(
         "DELETE FROM orders WHERE LOWER(customer_name) LIKE '%chaitanya%' OR LOWER(customer_email) LIKE '%chaitanya%' " +
         "OR LOWER(customer_name) LIKE '%prabhu%' OR LOWER(customer_email) LIKE '%prabhu%' " +
         "OR REPLACE(phone, ' ', '') LIKE '%8707312125%' OR REPLACE(phone, ' ', '') LIKE '%8956442297%'"
       ).run();
     } catch (_) {}
     try {
-      await env.DB_STAGING.prepare(
+      await (env.DB || env.DB_STAGING).prepare(
         "DELETE FROM orders WHERE LOWER(customer_name) LIKE '%chaitanya%' OR LOWER(customer_email) LIKE '%chaitanya%' " +
         "OR LOWER(customer_name) LIKE '%prabhu%' OR LOWER(customer_email) LIKE '%prabhu%' " +
         "OR REPLACE(phone, ' ', '') LIKE '%8707312125%' OR REPLACE(phone, ' ', '') LIKE '%8956442297%'"
@@ -122,15 +122,17 @@ export async function onRequestGet({ request, env }) {
     } catch (_) {}
 
     if (format === "csv") {
-      const result = await env.DB_STAGING.prepare(
-        "SELECT order_ref, created_at, customer_name, customer_email, phone, delivery_address, items_json, amount_rupees, status, razorpay_payment_id, email_sent, email_sent_at, email_body FROM orders" +
+      const result = await (env.DB || env.DB_STAGING).prepare(
+        "SELECT order_ref, created_at, customer_name, customer_email, phone, delivery_address, items_json, amount_rupees, status, delivered, delivered_at, razorpay_payment_id, email_sent, email_sent_at, email_body, artwork_json FROM orders" +
         where + " ORDER BY created_at DESC LIMIT 5000"
       ).bind(...bindings).all();
-      const headers = ["Order reference", "Created at", "Customer", "Email ID", "Email confirmation sent", "Phone", "Delivery address", "Items", "Amount INR", "Status", "Razorpay payment ID"];
+      const headers = ["Order reference", "Created at", "Customer", "Email ID", "Email confirmation sent", "Phone", "Delivery address", "Items", "Amount INR", "Status", "Delivery status", "Razorpay payment ID"];
       const rows = (result.results || []).map((order) => [
         order.order_ref, order.created_at, order.customer_name, order.customer_email,
         order.email_sent ? "Yes (" + (order.email_sent_at || "") + ")" : "No",
-        order.phone, order.delivery_address, itemSummary(order.items_json), order.amount_rupees, order.status, order.razorpay_payment_id
+        order.phone, order.delivery_address, itemSummary(order.items_json), order.amount_rupees, order.status,
+        order.status === "paid" ? (order.delivered ? "Delivered" + (order.delivered_at ? " (" + order.delivered_at + ")" : "") : "Yet to deliver") : "—",
+        order.razorpay_payment_id
       ]);
       const csv = [headers, ...rows].map((row) => row.map(csvCell).join(",")).join("\r\n");
       return new Response("\uFEFF" + csv, {
@@ -146,25 +148,87 @@ export async function onRequestGet({ request, env }) {
     const page = Math.max(1, Math.min(100000, Number.parseInt(url.searchParams.get("page") || "1", 10) || 1));
     const pageSize = 100;
     const offset = (page - 1) * pageSize;
-    const [countResult, listResult, summary, daily] = await Promise.all([
-      env.DB_STAGING.prepare("SELECT COUNT(*) AS total FROM orders" + where).bind(...bindings).first(),
-      env.DB_STAGING.prepare(
-        "SELECT order_ref, created_at, customer_name, customer_email, phone, delivery_address, items_json, amount_rupees, status, razorpay_payment_id, email_sent, email_sent_at, email_body FROM orders" +
+    const [countResult, listResult, summary, daily, paidItemsResult] = await Promise.all([
+      (env.DB || env.DB_STAGING).prepare("SELECT COUNT(*) AS total FROM orders" + where).bind(...bindings).first(),
+      (env.DB || env.DB_STAGING).prepare(
+        "SELECT order_ref, created_at, customer_name, customer_email, phone, delivery_address, items_json, amount_rupees, status, COALESCE(delivered, 0) AS delivered, delivered_at, razorpay_payment_id, email_sent, email_sent_at, email_body, artwork_json, pending_followup_sent, pending_followup_sent_at FROM orders" +
         where + " ORDER BY created_at DESC LIMIT ? OFFSET ?"
       ).bind(...bindings, pageSize, offset).all(),
-      env.DB_STAGING.prepare(
+      (env.DB || env.DB_STAGING).prepare(
         "SELECT COUNT(*) AS total, " +
         "SUM(CASE WHEN status = 'paid' THEN 1 ELSE 0 END) AS paid_count, " +
+        "SUM(CASE WHEN status = 'paid' AND COALESCE(delivered, 0) = 1 THEN 1 ELSE 0 END) AS delivered_count, " +
+        "SUM(CASE WHEN status = 'paid' AND COALESCE(delivered, 0) = 0 THEN 1 ELSE 0 END) AS undelivered_count, " +
         "SUM(CASE WHEN status = 'pending' THEN 1 ELSE 0 END) AS pending_count, " +
         "SUM(CASE WHEN status = 'paid' THEN amount_rupees ELSE 0 END) AS paid_rupees " +
         "FROM orders WHERE datetime(created_at) >= '2026-11-11 17:30:00'"
       ).first(),
-      env.DB_STAGING.prepare(
+      (env.DB || env.DB_STAGING).prepare(
         "SELECT date(created_at) AS day, SUM(CASE WHEN status = 'paid' THEN amount_rupees ELSE 0 END) AS revenue, " +
         "SUM(CASE WHEN status = 'paid' THEN 1 ELSE 0 END) AS paid_orders " +
         "FROM orders WHERE datetime(created_at) >= '2026-11-11 17:30:00' GROUP BY date(created_at) ORDER BY day"
+      ).all(),
+      (env.DB || env.DB_STAGING).prepare(
+        "SELECT order_ref, customer_name, customer_email, items_json FROM orders " +
+        "WHERE status = 'paid' AND datetime(created_at) >= '2026-11-11 17:30:00' ORDER BY created_at DESC"
       ).all()
     ]);
+
+    const catalogNames = {
+      "kathor-clock": "The Rohtak Clock",
+      "pda": "PDA Tree",
+      "submit-mode": "Spiderman",
+      "clock-it": "Clock It",
+      "coke-paglu": "Diet Coke Paglu",
+      "cooks": "Cooked",
+      "proxy-pass": "Claudey Proxy Mat Laga",
+      "baddie": "The Baddie Club",
+      "kathor-land": "Kathor Land",
+      "nonchalant": "Non Chalant",
+      "two-friends": "Couple Design",
+      "campus-cat-nap": "CAT Whore",
+      "clinger-cat-club": "Gingerrrrr",
+      "same-old-day": "CAT checklist"
+    };
+    const designMap = new Map(
+      Object.entries(catalogNames).map(([id, name]) => [id, { id, name, unitsOrdered: 0, buyersMap: new Map() }])
+    );
+    for (const row of paidItemsResult.results || []) {
+      let parsed = [];
+      try { parsed = JSON.parse(row.items_json || "[]"); } catch { parsed = []; }
+      if (!Array.isArray(parsed)) continue;
+      const buyerName = (row.customer_name || "").trim() || (row.customer_email || "").trim() || "Customer";
+      for (const item of parsed) {
+        if (!item) continue;
+        const id = item.id || item.name || "unknown";
+        const name = catalogNames[id] || item.name || id;
+        const qty = Math.max(1, Number(item.quantity) || 1);
+        if (!designMap.has(id)) {
+          designMap.set(id, { id, name, unitsOrdered: 0, buyersMap: new Map() });
+        }
+        const entry = designMap.get(id);
+        entry.unitsOrdered += qty;
+        entry.buyersMap.set(buyerName, (entry.buyersMap.get(buyerName) || 0) + qty);
+      }
+    }
+    const manuallySoldOut = new Set(["kathor-clock", "cooks", "proxy-pass"]);
+    const designBreakdown = Array.from(designMap.values())
+      .map((entry) => {
+        const isSoldOut = manuallySoldOut.has(entry.id);
+        const remaining = isSoldOut ? 0 : Math.max(0, 10 - entry.unitsOrdered);
+        return {
+          id: entry.id,
+          name: entry.name,
+          unitsOrdered: entry.unitsOrdered,
+          initialStock: 10,
+          remaining,
+          lowStock: !isSoldOut && remaining > 0 && remaining <= 5,
+          soldOut: remaining === 0,
+          buyers: Array.from(entry.buyersMap.entries()).map(([name, quantity]) => ({ name, quantity }))
+        };
+      })
+      .sort((a, b) => b.unitsOrdered - a.unitsOrdered || a.name.localeCompare(b.name));
+
     const orders = (listResult.results || []).map((order) => ({
       ...order,
       items: itemSummary(order.items_json)
@@ -177,12 +241,65 @@ export async function onRequestGet({ request, env }) {
       summary: {
         total: summary?.total || 0,
         paid: summary?.paid_count || 0,
+        delivered: summary?.delivered_count || 0,
+        undelivered: summary?.undelivered_count || 0,
         pending: summary?.pending_count || 0,
         revenueRupees: summary?.paid_rupees || 0
       },
-      daily: daily.results || []
+      daily: daily.results || [],
+      designBreakdown
     });
   } catch (err) {
     return json({ error: (err && err.message) ? err.message : "Could not load orders." }, 500);
+  }
+}
+
+export async function onRequestPatch({ request, env }) {
+  if (!isAuthorized(request, env)) return json({ error: "Admin access required." }, 401);
+  if (!(env.DB || env.DB_STAGING)) return json({ error: "The orders database is not connected." }, 503);
+
+  let body;
+  try { body = await request.json(); }
+  catch (_) { return json({ error: "Invalid JSON body." }, 400); }
+
+  const orderRef = typeof body?.orderRef === "string" ? body.orderRef.trim() : "";
+  if (!orderRef || typeof body?.delivered !== "boolean") {
+    return json({ error: "Provide orderRef and a boolean delivered status." }, 400);
+  }
+
+  try {
+    await ensureOrderColumns((env.DB || env.DB_STAGING));
+    const existing = await (env.DB || env.DB_STAGING).prepare(
+      "SELECT order_ref, status FROM orders WHERE order_ref = ?"
+    ).bind(orderRef).first();
+
+    if (!existing) return json({ error: "Order not found." }, 404);
+    if (existing.status !== "paid") {
+      return json({ error: "Only paid orders can be marked as delivered." }, 400);
+    }
+
+    const deliveredVal = body.delivered ? 1 : 0;
+    const deliveredAt = body.delivered ? new Date().toISOString() : null;
+    await (env.DB || env.DB_STAGING).prepare(
+      "UPDATE orders SET delivered = ?, delivered_at = ? WHERE order_ref = ?"
+    ).bind(deliveredVal, deliveredAt, orderRef).run();
+
+    const summary = await (env.DB || env.DB_STAGING).prepare(
+      "SELECT " +
+      "SUM(CASE WHEN status = 'paid' AND COALESCE(delivered, 0) = 1 THEN 1 ELSE 0 END) AS delivered_count, " +
+      "SUM(CASE WHEN status = 'paid' AND COALESCE(delivered, 0) = 0 THEN 1 ELSE 0 END) AS undelivered_count " +
+      "FROM orders WHERE datetime(created_at) >= '2026-11-11 17:30:00'"
+    ).first();
+
+    return json({
+      ok: true,
+      orderRef,
+      delivered: Boolean(deliveredVal),
+      deliveredAt,
+      deliveredCount: summary?.delivered_count || 0,
+      undeliveredCount: summary?.undelivered_count || 0
+    });
+  } catch (err) {
+    return json({ error: (err && err.message) ? err.message : "Could not update delivery status." }, 500);
   }
 }

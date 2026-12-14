@@ -2,7 +2,7 @@ import { ensureAuthSchema, getAuthenticatedUser, jsonResponse, normalizeEmail, s
 
 export async function onRequestPost({ request, env }) {
   if (!sameOriginRequest(request)) return jsonResponse({ error: "Request origin could not be verified." }, 403);
-  if (!env.DB_STAGING) return jsonResponse({ error: "Feedback storage is not connected." }, 503);
+  if (!(env.DB || env.DB_STAGING)) return jsonResponse({ error: "Feedback storage is not connected." }, 503);
 
   let body;
   try {
@@ -39,10 +39,10 @@ export async function onRequestPost({ request, env }) {
   try {
     await ensureAuthSchema(env);
     try {
-      await env.DB_STAGING.prepare("ALTER TABLE customer_messages ADD COLUMN attachments TEXT DEFAULT ''").run();
+      await (env.DB || env.DB_STAGING).prepare("ALTER TABLE customer_messages ADD COLUMN attachments TEXT DEFAULT ''").run();
     } catch (_) {}
     const id = "msg_" + crypto.randomUUID();
-    await env.DB_STAGING.prepare(
+    await (env.DB || env.DB_STAGING).prepare(
       "INSERT INTO customer_messages (id, user_id, name, email, type, message, quantity, attachments) VALUES (?, ?, ?, ?, ?, ?, ?, ?)"
     ).bind(id, user?.id || null, name, email, type, storedMessage, quantity, attachments.length ? JSON.stringify(attachments) : "").run();
 
