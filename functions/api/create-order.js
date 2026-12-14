@@ -1,22 +1,6 @@
 import { getAuthenticatedUser, sameOriginRequest } from "../_auth.js";
+import { CATALOG as catalog, FEATURED_PACK_DESIGNS, stickerUnitPrice } from "../_catalog.js";
 import { computeInventory } from "../_inventory.js";
-
-const catalog = {
-  "kathor-clock": { name: "The Rohtak Clock", price: 69 },
-  pda: { name: "PDA Tree", price: 69 },
-  "submit-mode": { name: "Spiderman", price: 69 },
-  "clock-it": { name: "Clock It", price: 69 },
-  "coke-paglu": { name: "Diet Coke Paglu", price: 69 },
-  cooks: { name: "Cooked", price: 69 },
-  "proxy-pass": { name: "Claudey Proxy Mat Laga", price: 69 },
-  baddie: { name: "The Baddie Club", price: 69 },
-  "kathor-land": { name: "Kathor Land", price: 69 },
-  nonchalant: { name: "Non Chalant", price: 69 },
-  "two-friends": { name: "Couple Design", price: 99 },
-  "campus-cat-nap": { name: "CAT Whore", price: 69 },
-  "clinger-cat-club": { name: "Gingerrrrr", price: 69 },
-  "same-old-day": { name: "CAT checklist", price: 69 }
-};
 
 const soldOutProductIds = new Set(["kathor-clock", "cooks", "proxy-pass"]);
 
@@ -29,7 +13,7 @@ function json(data, status = 200) {
 
 export async function onRequestPost({ request, env }) {
   if (!sameOriginRequest(request)) return json({ error: "Request origin could not be verified." }, 403);
-  if (!env.DB) {
+  if (!(env.DB || env.DB_STAGING)) {
     return json({ error: "Order storage is not connected yet. Bind the Cloudflare D1 database before enabling checkout." }, 503);
   }
   let user;
@@ -37,8 +21,8 @@ export async function onRequestPost({ request, env }) {
   catch { return json({ error: "Account storage is not ready. Apply migration 0004_customer_accounts.sql." }, 503); }
   if (!user) return json({ error: "Sign in before placing an order." }, 401);
 
-  const razorpayKeyId = typeof env.RAZORPAY_KEY_ID === "string" ? env.RAZORPAY_KEY_ID.trim() : "";
-  const razorpayKeySecret = typeof env.RAZORPAY_KEY_SECRET === "string" ? env.RAZORPAY_KEY_SECRET.trim() : "";
+  const razorpayKeyId = (typeof env.RAZORPAY_KEY_ID === "string" && env.RAZORPAY_KEY_ID.trim()) ? env.RAZORPAY_KEY_ID.trim() : (typeof env.RAZORPAY_TEST_KEY_ID === "string" ? env.RAZORPAY_TEST_KEY_ID.trim() : "");
+  const razorpayKeySecret = (typeof env.RAZORPAY_KEY_SECRET === "string" && env.RAZORPAY_KEY_SECRET.trim()) ? env.RAZORPAY_KEY_SECRET.trim() : (typeof env.RAZORPAY_TEST_KEY_SECRET === "string" ? env.RAZORPAY_TEST_KEY_SECRET.trim() : "");
   if (!razorpayKeyId || !razorpayKeySecret) {
     return json({ error: "Razorpay is not configured. Add a Key ID and encrypted Key Secret for this Cloudflare environment." }, 503);
   }
@@ -59,12 +43,13 @@ export async function onRequestPost({ request, env }) {
       phone.replace(/\D/g, "").length < 10 || phone.length > 16) {
     return json({ error: "Please enter your name, a valid delivery address, and phone number." }, 400);
   }
-  if (!Array.isArray(body.items) || body.items.length === 0 || body.items.length > 20) {
+  if (!Array.isArray(body.items) || body.items.length === 0 || body.items.length > 80) {
     return json({ error: "Your basket is empty or has too many line items." }, 400);
   }
 
-  const { byId: stockById } = await computeInventory(env.DB);
-  const savedItems = [];
+  const { byId: stockById } = await computeInventory((env.DB || env.DB_STAGING) || (env.DB || env.DB_STAGING));
+  const lineItems = [];
+  let singleStickerCount = 0;
   let totalRupees = 0;
   for (const item of body.items) {
     const product = catalog[item?.id];
@@ -72,16 +57,40 @@ export async function onRequestPost({ request, env }) {
     if (!product || soldOutProductIds.has(item?.id) || !Number.isInteger(quantity) || quantity < 1 || quantity > 99) {
       return json({ error: "One of the items in your basket is invalid." }, 400);
     }
-    const available = stockById[item.id]?.remaining ?? 10;
-    if (available <= 0) {
-      return json({ error: "Sorry, " + product.name + " is sold out." }, 409);
+    const stockInfo = stockById[item.id];
+    if (stockInfo) {
+      if (stockInfo.remaining <= 0) {
+        return json({ error: "Sorry, " + product.name + " is sold out." }, 409);
+      }
+      if (quantity > stockInfo.remaining) {
+        return json({ error: "Only " + stockInfo.remaining + " piece(s) of " + product.name + " left in stock." }, 409);
+      }
     }
-    if (quantity > available) {
-      return json({ error: "Only " + available + " piece(s) of " + product.name + " left in stock." }, 409);
+    if (product.category === "sticker") {
+      singleStickerCount += quantity;
+    } else {
+      totalRupees += product.price * quantity;
     }
-    totalRupees += product.price * quantity;
-    savedItems.push({ id: item.id, name: product.name, quantity, unitPrice: product.price });
+    lineItems.push({
+      id: item.id,
+      product,
+      quantity,
+      designs: FEATURED_PACK_DESIGNS[item.id]
+    });
   }
+
+  // Single stickers share one volume rate based on how many singles are in
+  // the basket. Packs and keychains always use their own listed price and are
+  // never folded into the single-sticker count.
+  const singleStickerRate = stickerUnitPrice(singleStickerCount);
+  const savedItems = lineItems.map(({ id, product, quantity, designs }) => {
+    const isSingle = product.category === "sticker";
+    const unitPrice = isSingle ? singleStickerRate : product.price;
+    if (isSingle) totalRupees += unitPrice * quantity;
+    const savedItem = { id, name: product.name, quantity, unitPrice };
+    if (designs) savedItem.designs = designs;
+    return savedItem;
+  });
 
   const amount = totalRupees * 100;
   if (!Number.isSafeInteger(amount) || amount < 100) {
@@ -119,7 +128,7 @@ export async function onRequestPost({ request, env }) {
       : "";
     if (razorpayResponse.status === 401 || razorpayResponse.status === 403) {
       return json({
-        error: "Razorpay rejected the API credentials. Ensure RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET match and come from the same Razorpay account and mode.",
+        error: "Razorpay rejected the API credentials. Ensure RAZORPAY_TEST_KEY_ID and RAZORPAY_TEST_KEY_SECRET match and come from the same Razorpay account and mode.",
         gateway_status: razorpayResponse.status,
         gateway_code: gatewayCode || null
       }, 401);
@@ -131,7 +140,7 @@ export async function onRequestPost({ request, env }) {
   }
 
   try {
-    await env.DB.prepare(
+    await (env.DB || env.DB_STAGING).prepare(
       "INSERT INTO orders (order_ref, items_json, amount_rupees, customer_name, customer_email, user_id, delivery_address, phone, payment_method, status, razorpay_order_id) " +
       "VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'pending', 'pending', ?)"
     ).bind(

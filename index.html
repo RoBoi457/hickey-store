@@ -4,16 +4,13 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
     <meta name="theme-color" content="#f3f6ff">
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-    <meta http-equiv="Pragma" content="no-cache">
-    <meta http-equiv="Expires" content="0">
 
     <meta name="description" content="A college inside joke, now wearable. Meet Hickey: little pieces of campus humour, made to keep.">
     <title>Hickey — Wear your humour. Belong out loud.</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=1794860000">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Titan+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=1797268836">
     <script>
       try {
         if (localStorage.getItem("hickey-theme") === "dark") {
@@ -21,11 +18,14 @@
         }
       } catch (_) {}
     </script>
+
     <script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
     <script src="https://accounts.google.com/gsi/client" async defer></script>
-    <script src="auth-client.js?v=1794468040" defer></script>
-    <script src="script.js?v=1794860000" defer></script>
-    <!-- Google Analytics (runs on main site only, skipped on staging) -->
+    <script src="stickers-catalog.js?v=1797274572" defer></script>
+    <script src="product-gallery.js?v=1797274522" defer></script>
+    <script src="auth-client.js?v=1796090000" defer></script>
+    <script src="script.js?v=1797274522" defer></script>
+  <!-- Google Analytics (runs on main site only, skipped on staging) -->
 <script>
   if (["gethickey.in", "www.gethickey.in", "hickey-store.pages.dev"].includes(location.hostname)) {
     var s = document.createElement("script");
@@ -39,20 +39,35 @@
     gtag("config", "G-K5R0D75B53");
   }
 </script>
-  </head>
+</head>
   <body>
     <div class="page-glow" aria-hidden="true"></div>
     <div class="grain" aria-hidden="true"></div>
 
-    <button class="theme-slider" id="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Toggle dark mode" title="Toggle dark mode">
-      <span class="theme-slider-icon theme-sun" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
-      </span>
-      <span class="theme-slider-icon theme-moon" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><path d="M20.2 14.8A8.5 8.5 0 0 1 9.2 3.8a8.5 8.5 0 1 0 11 11Z"/></svg>
-      </span>
-      <span class="theme-slider-thumb" aria-hidden="true"></span>
-    </button>
+    <div class="theme-housing" id="theme-housing">
+      <button class="theme-slider" id="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <span class="theme-slider-icon theme-sun" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
+        </span>
+        <span class="theme-slider-icon theme-moon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M20.2 14.8A8.5 8.5 0 0 1 9.2 3.8a8.5 8.5 0 1 0 11 11Z"/></svg>
+        </span>
+        <span class="theme-slider-thumb" aria-hidden="true"></span>
+      </button>
+      <span class="theme-housing-divider" aria-hidden="true"></span>
+      <button class="theme-search-btn" id="theme-search-btn" type="button" aria-label="Search stickers and keychains" aria-expanded="false" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.3 15.3 20.5 20.5"/></svg>
+      </button>
+      <div class="theme-search-panel" id="theme-search-panel">
+        <div class="theme-search-inner">
+          <svg class="theme-search-inner-icon" viewBox="0 0 24 24" aria-hidden="true" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.3 15.3 20.5 20.5"/></svg>
+          <input id="float-search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search stickers &amp; keychains" aria-label="Search stickers and keychains">
+          <button id="float-search-go" type="button">Search</button>
+          <button id="float-search-close" type="button" aria-label="Close search">×</button>
+        </div>
+      </div>
+      <div class="float-search-suggest" id="float-search-suggest" role="listbox" aria-label="Search suggestions" hidden></div>
+    </div>
 
     <nav class="float-nav" id="float-nav" aria-label="Main navigation">
       <a class="nav-item" href="#home" aria-label="Home" title="Home">
@@ -75,6 +90,7 @@
         <span class="bag-count" id="bag-count" aria-live="polite" hidden>0</span>
       </button>
     </nav>
+    </div>
 
     <main>
       <section class="hero section-wrap" id="home">
@@ -83,7 +99,7 @@
         <div class="hero-spark spark-three" aria-hidden="true">✦</div>
         <div class="firefly-layer" id="firefly-layer" aria-hidden="true"></div>
         <div class="hero-copy">
-          <div class="brand-lockup"><img class="hickey-logo" src="assets/hickey-logo.png" width="2126" height="996" alt="Hickey"></div>
+          <div class="brand-lockup"><img class="hickey-logo" src="assets/hickey-logo-official.png?v=1797271105" width="2126" height="996" fetchpriority="high" decoding="async" alt="Hickey"></div>
           <h1>Wear your humour.<br><em>Belong</em> out loud.</h1>
           <p class="hero-description">Hickey is a brand born of passionate college students, crafted for the jokes, little moments, and people that make campus feel like yours.</p>
           <a class="scroll-cue" href="#treasury"><span>SCROLL</span><span class="scroll-arrow" aria-hidden="true">↓</span></a>
@@ -101,63 +117,155 @@
           <h2><span>Little things.</span><br><em><span>Big inside jokes.</span></em></h2>
           <p class="treasury-description">We made your inside jokes and memes wearable! Carry them around with you to celebrate the moments and people that make your campus feel like yours.</p>
         </div>
+
+        <div class="site-search" id="site-search">
+          <div class="site-search-box">
+            <svg class="site-search-icon" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+            <input id="site-search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search stickers &amp; keychains" aria-label="Search stickers and keychains" aria-expanded="false" aria-controls="site-search-suggest">
+            <button id="site-search-clear" type="button" aria-label="Clear search" hidden>×</button>
+            <button id="site-search-btn" type="button">Search</button>
+            <div class="site-search-suggest" id="site-search-suggest" role="listbox" aria-label="Search suggestions" hidden></div>
+          </div>
+        </div>
+
+        <div class="collection-bar-wrap" id="collection-bar-wrap">
+          <div class="collection-bar" role="tablist" aria-label="Shop categories">
+            <button class="collection-tab is-active" type="button" role="tab" aria-selected="true" data-collection-tab="keychains" data-switch-collection="keychains">
+              <span>Keychains</span><em class="tab-count">14</em>
+            </button>
+            <button class="collection-tab" type="button" role="tab" aria-selected="false" data-collection-tab="stickers" data-switch-collection="stickers">
+              <span>Stickers</span><em class="tab-count">147</em><i class="tab-new-dot">NEW</i>
+            </button>
+            <button class="collection-tab" type="button" role="tab" aria-selected="false" data-collection-tab="all" data-switch-collection="all">
+              <span>All Drops</span><em class="tab-count">161</em>
+            </button>
+          </div>
+        </div>
+
+        <div class="promo-tiles" aria-label="Custom die-cuts, bundle and save, and gift drops">
+            <button class="promo-tile promo-tile--custom" type="button" data-contact-type="custom" aria-label="Custom die-cuts: send us your design">
+              <span class="promo-title">Make your own<br><em>sticker.</em></span>
+              <span class="custom-timer-chip" data-custom-timer hidden>Custom stickers close in <strong data-custom-timer-text>72:00:00</strong></span>
+              <span class="promo-visual">
+                <img class="promo-photo promo-photo--laptop" src="assets/stickers/cartoons/acha/02-02-1b6mc3-hickey-laptop-sticker-inward-1.webp" alt="" loading="lazy" decoding="async">
+                <span class="promo-dropcard">
+                  <span class="promo-dropzone">
+                    <span class="promo-drop-arrow" aria-hidden="true">↑</span>
+                    <strong>DROP ARTWORK</strong>
+                    <small>PHOTO • MEME • SKETCH</small>
+                  </span>
+                  <span class="promo-drop-meta"><strong>CUSTOM DIE-CUT VINYL</strong><small>WATERPROOF • MATTE FINISH</small></span>
+                </span>
+                <img class="promo-sticker promo-sticker--skull" src="assets/stickers/featured/skulltimate/01-01-1ilw0k-12.webp" alt="" loading="lazy" decoding="async">
+                <img class="promo-sticker promo-sticker--dora" src="assets/stickers/cartoons/acha/01-01-1jei-z-doraemon-smiling-sticker-on-white-1.webp" alt="" loading="lazy" decoding="async">
+              </span>
+            </button>
+            <a class="promo-tile promo-tile--bundle" href="#sticker-showcase" aria-label="Bundle and save: buy 5 to 9 stickers for 12 rupees each, 10 or more for 10 rupees each">
+              <span class="promo-title">Stack &amp; Save.</span>
+              <span class="promo-visual promo-visual--prices">
+                <span class="promo-pricebar is-best"><span><span class="promo-tag is-lime">BEST VALUE</span><strong>BUY 10+</strong><small>ANY DESIGNS ACROSS STICKERS</small></span><span class="promo-price">FOR <b>₹10</b> <em>/piece</em></span></span>
+                <span class="promo-pricebar is-mint"><span><span class="promo-tag">SAVE 20%</span><strong>BUY 5 - 9</strong><small>ANY DESIGNS ACROSS STICKERS</small></span><span class="promo-price">FOR <b>₹12</b> <em>/piece</em></span></span>
+                <span class="promo-pricebar"><span><strong>BUY 1 - 4</strong><small>ANY DESIGNS ACROSS STICKERS</small></span><span class="promo-price">FOR <b>₹15</b> <em>/piece</em></span></span>
+              </span>
+            </a>
+            <a class="promo-tile promo-tile--gift" href="#treasury" data-switch-collection="keychains" aria-label="Gift drops: cool gifts for your favourite people, stickers and keychains ready to gift">
+              <span class="promo-title">Cool Gifts<br><em>for your favorite people.</em></span>
+              <span class="promo-visual">
+                <img class="promo-photo promo-photo--gift-left" src="assets/keychain-products-opt/08-baddie.jpg" alt="" loading="lazy" decoding="async">
+                <img class="promo-photo promo-photo--gift-right" src="assets/keychain-products-opt/14-clinger-cat-club.jpg" alt="" loading="lazy" decoding="async">
+                <img class="promo-sticker promo-sticker--daaa" src="assets/stickers/anime/daaaaamn/01-01-1udi6d-12.webp" alt="" loading="lazy" decoding="async">
+              </span>
+            </a>
+          </div>
+
+        <div class="collection-panel" id="panel-keychains" data-collection-panel="keychains">
+          <div class="collection-subhead" id="keychains">
+            <div>
+              <span class="collection-kicker">ACRYLIC KEYCHAINS</span>
+              <h3>Signature Keychains</h3>
+            </div>
+            <span class="collection-meta">14 designs · 2.25cm matte acrylic</span>
+          </div>
         <div class="product-grid" id="product-grid">
+          <article class="product-card snap-tile" data-product-id="kathor-clock">
+            <div class="product-photo"><img src="assets/keychain-products-opt/01-rohtak-standard-time.jpg" width="720" height="720" alt="The Rohtak Clock keychain" loading="lazy" decoding="async"><button class="add-button" data-add="kathor-clock" aria-label="Add The Rohtak Clock to your basket">+</button></div>
+            <div class="product-info"><h3>The Rohtak Clock</h3><p>Time is a social construct. Attendance isn't.</p><div class="product-price"><strong>₹69</strong></div></div>
+          </article>
           <article class="product-card snap-tile" data-product-id="pda">
-            <div class="product-photo"><img src="assets/keychain-products/02-pda-campus.png" alt="PDA Tree keychain" loading="lazy"><button class="add-button" data-add="pda" aria-label="Add PDA Tree to your basket">+</button></div>
+            <div class="product-photo"><img src="assets/keychain-products-opt/02-pda-campus.jpg" width="720" height="720" alt="PDA Tree keychain" loading="lazy" decoding="async"><button class="add-button" data-add="pda" aria-label="Add PDA Tree to your basket">+</button></div>
             <div class="product-info"><h3>PDA Tree</h3><p>Ideal life, at least on a keychain.</p><div class="product-price"><strong>₹69</strong></div></div>
           </article>
           <article class="product-card snap-tile" data-product-id="submit-mode">
-            <div class="product-photo"><img src="assets/keychain-products/03-atp-submit.png" alt="Spiderman keychain" loading="lazy"><button class="add-button" data-add="submit-mode" aria-label="Add Spiderman to your basket">+</button></div>
+            <div class="product-photo"><img src="assets/keychain-products-opt/03-atp-submit.jpg" width="720" height="720" alt="Spiderman keychain" loading="lazy" decoding="async"><button class="add-button" data-add="submit-mode" aria-label="Add Spiderman to your basket">+</button></div>
             <div class="product-info"><h3>Spiderman</h3><p>Same Old Day.</p><div class="product-price"><strong>₹69</strong></div></div>
           </article>
           <article class="product-card snap-tile" data-product-id="clock-it">
-            <div class="product-photo"><img src="assets/keychain-products/04-clock-it.png" alt="Clock It keychain" loading="lazy"><button class="add-button" data-add="clock-it" aria-label="Add Clock It to your basket">+</button></div>
+            <div class="product-photo"><img src="assets/keychain-products-opt/04-clock-it.jpg" width="720" height="720" alt="Clock It keychain" loading="lazy" decoding="async"><button class="add-button" data-add="clock-it" aria-label="Add Clock It to your basket">+</button></div>
             <div class="product-info"><h3>Clock It</h3><p>Enough said.</p><div class="product-price"><strong>₹69</strong></div></div>
           </article>
           <article class="product-card snap-tile" data-product-id="coke-paglu">
-            <div class="product-photo"><img src="assets/keychain-products/05-diet-coke-paglu.png" alt="Diet Coke Paglu keychain" loading="lazy"><button class="add-button" data-add="coke-paglu" aria-label="Add Diet Coke Paglu to your basket">+</button></div>
+            <div class="product-photo"><img src="assets/keychain-products-opt/05-diet-coke-paglu.jpg" width="720" height="720" alt="Diet Coke Paglu keychain" loading="lazy" decoding="async"><button class="add-button" data-add="coke-paglu" aria-label="Add Diet Coke Paglu to your basket">+</button></div>
             <div class="product-info"><h3>Diet Coke Paglu</h3><p>Not just a drink. A lifestyle.</p><div class="product-price"><strong>₹69</strong></div></div>
           </article>
+          <article class="product-card snap-tile" data-product-id="cooks">
+            <div class="product-photo"><img src="assets/keychain-products-opt/06-cooks.jpg" width="720" height="720" alt="Cooked keychain" loading="lazy" decoding="async"><button class="add-button" data-add="cooks" aria-label="Add Cooked to your basket">+</button></div>
+            <div class="product-info"><h3>Cooked</h3><p>Duality of a man: to cook or to get cooked.</p><div class="product-price"><strong>₹69</strong></div></div>
+          </article>
+          <article class="product-card snap-tile" data-product-id="proxy-pass">
+            <div class="product-photo"><img src="assets/keychain-products-opt/07-proxy-mat-laga.jpg" width="720" height="720" alt="Claudey Proxy Mat Laga keychain" loading="lazy" decoding="async"><button class="add-button" data-add="proxy-pass" aria-label="Add Claudey Proxy Mat Laga to your basket">+</button></div>
+            <div class="product-info"><h3>Claudey Proxy Mat Laga</h3><p>May your friends always remember your roll number.</p><div class="product-price"><strong>₹69</strong></div></div>
+          </article>
           <article class="product-card snap-tile" data-product-id="baddie">
-            <div class="product-photo"><img src="assets/keychain-products/08-baddie.png" alt="The Baddie Club keychain" loading="lazy"><button class="add-button" data-add="baddie" aria-label="Add The Baddie Club to your basket">+</button></div>
+            <div class="product-photo"><img src="assets/keychain-products-opt/08-baddie.jpg" width="720" height="720" alt="The Baddie Club keychain" loading="lazy" decoding="async"><button class="add-button" data-add="baddie" aria-label="Add The Baddie Club to your basket">+</button></div>
             <div class="product-info"><h3>The Baddie Club</h3><p>Pooja, what is this behaviour.</p><div class="product-price"><strong>₹69</strong></div></div>
           </article>
           <article class="product-card snap-tile" data-product-id="kathor-land">
-            <div class="product-photo"><img src="assets/keychain-products/09-kathor-land.png" alt="Kathor Land keychain" loading="lazy"><button class="add-button" data-add="kathor-land" aria-label="Add Kathor Land to your basket">+</button></div>
+            <div class="product-photo"><img src="assets/keychain-products-opt/09-kathor-land.jpg" width="720" height="720" alt="Kathor Land keychain" loading="lazy" decoding="async"><button class="add-button" data-add="kathor-land" aria-label="Add Kathor Land to your basket">+</button></div>
             <div class="product-info"><h3>Kathor Land</h3><p>Rooh se Rohtak.</p><div class="product-price"><strong>₹69</strong></div></div>
           </article>
           <article class="product-card snap-tile" data-product-id="nonchalant">
-            <div class="product-photo"><img src="assets/keychain-products/11-nonchalant.png" alt="Non Chalant keychain" loading="lazy"><button class="add-button" data-add="nonchalant" aria-label="Add Non Chalant to your basket">+</button></div>
+            <div class="product-photo"><img src="assets/keychain-products-opt/11-nonchalant.jpg" width="720" height="720" alt="Non Chalant keychain" loading="lazy" decoding="async"><button class="add-button" data-add="nonchalant" aria-label="Add Non Chalant to your basket">+</button></div>
             <div class="product-info"><h3>Non Chalant</h3><p>Not everything requires a description.</p><div class="product-price"><strong>₹69</strong></div></div>
           </article>
           <article class="product-card snap-tile" data-product-id="two-friends">
-            <div class="product-photo"><span class="badge">Better Together</span><img src="assets/keychain-products/12-two-friends.png" alt="Couple Design matching keychains" loading="lazy"><button class="add-button" data-add="two-friends" aria-label="Add Couple Design matching pair to your basket">+</button></div>
+            <div class="product-photo"><span class="badge">Better Together</span><img src="assets/keychain-products-opt/12-two-friends.jpg" width="720" height="720" alt="Couple Design matching keychains" loading="lazy" decoding="async"><button class="add-button" data-add="two-friends" aria-label="Add Couple Design matching pair to your basket">+</button></div>
             <div class="product-info"><h3>Couple Design</h3><p>One for you. One for the person who gets it.</p><div class="product-price"><strong>₹99</strong></div></div>
           </article>
           <article class="product-card snap-tile" data-product-id="campus-cat-nap">
-            <div class="product-photo"><img src="assets/keychain-products/13-cat-whore-campus-nap.png" alt="CAT Whore keychain" loading="lazy"><button class="add-button" data-add="campus-cat-nap" aria-label="Add CAT Whore to your basket">+</button></div>
+            <div class="product-photo"><img src="assets/keychain-products-opt/13-cat-whore-campus-nap.jpg" width="720" height="720" alt="CAT Whore keychain" loading="lazy" decoding="async"><button class="add-button" data-add="campus-cat-nap" aria-label="Add CAT Whore to your basket">+</button></div>
             <div class="product-info"><h3>CAT Whore</h3><p>From Kathor to CatWhore, we've come a long way.</p><div class="product-price"><strong>₹69</strong></div></div>
           </article>
           <article class="product-card snap-tile" data-product-id="clinger-cat-club">
-            <div class="product-photo"><img src="assets/keychain-products/14-clinger-cat-club.png" alt="Gingerrrrr keychain" loading="lazy"><button class="add-button" data-add="clinger-cat-club" aria-label="Add Gingerrrrr to your basket">+</button></div>
+            <div class="product-photo"><img src="assets/keychain-products-opt/14-clinger-cat-club.jpg" width="720" height="720" alt="Gingerrrrr keychain" loading="lazy" decoding="async"><button class="add-button" data-add="clinger-cat-club" aria-label="Add Gingerrrrr to your basket">+</button></div>
             <div class="product-info"><h3>Gingerrrrr</h3><p>Handle with extra Awww.</p><div class="product-price"><strong>₹69</strong></div></div>
           </article>
           <article class="product-card snap-tile" data-product-id="same-old-day">
-            <div class="product-photo"><img src="assets/keychain-products/15-same-old-day.png" alt="CAT checklist keychain" loading="lazy"><button class="add-button" data-add="same-old-day" aria-label="Add CAT checklist to your basket">+</button></div>
+            <div class="product-photo"><img src="assets/keychain-products-opt/15-same-old-day.jpg" width="720" height="720" alt="CAT checklist keychain" loading="lazy" decoding="async"><button class="add-button" data-add="same-old-day" aria-label="Add CAT checklist to your basket">+</button></div>
             <div class="product-info"><h3>CAT checklist</h3><p>The study plan had an absolut plot twist.</p><div class="product-price"><strong>₹69</strong></div></div>
           </article>
-          <article class="product-card snap-tile is-sold-out" data-product-id="kathor-clock">
-            <div class="product-photo"><span class="sold-out-badge">Sold out</span><img src="assets/keychain-products/01-rohtak-standard-time.png" alt="The Rohtak Clock keychain — sold out" loading="lazy"></div>
-            <div class="product-info"><h3>The Rohtak Clock</h3><p>Time is a social construct. Attendance isn't.</p><div class="product-price"><strong>₹69</strong></div></div>
-          </article>
-          <article class="product-card snap-tile is-sold-out" data-product-id="cooks">
-            <div class="product-photo"><span class="sold-out-badge">Sold out</span><img src="assets/keychain-products/06-cooks.png" alt="Cooked keychain — sold out" loading="lazy"></div>
-            <div class="product-info"><h3>Cooked</h3><p>Duality of a man: to cook or to get cooked.</p><div class="product-price"><strong>₹69</strong></div></div>
-          </article>
-          <article class="product-card snap-tile is-sold-out" data-product-id="proxy-pass">
-            <div class="product-photo"><span class="sold-out-badge">Sold out</span><img src="assets/keychain-products/07-proxy-mat-laga.png" alt="Claudey Proxy Mat Laga keychain — sold out" loading="lazy"></div>
-            <div class="product-info"><h3>Claudey Proxy Mat Laga</h3><p>May your friends always remember your roll number.</p><div class="product-price"><strong>₹69</strong></div></div>
-          </article>
+        </div>
+        </div>
+
+        <div class="collection-panel" id="panel-stickers" data-collection-panel="stickers" hidden>
+          <div class="collection-subhead" id="stickers">
+            <div>
+                            <h3>Campus Stickers</h3>
+            </div>
+          </div>
+
+          <div class="stickers-toolbar">
+            <div class="sticker-pack-filters" id="sticker-pack-filters" role="tablist" aria-label="Filter stickers by category"></div>
+          </div>
+
+          <div class="sticker-showcase" id="sticker-showcase"></div>
+        </div>
+
+        <div class="search-results" id="search-results" hidden>
+          <div class="search-results-head">
+            <h3 id="search-results-title">Results</h3>
+            <button id="search-results-clear" type="button">Clear search ✕</button>
+          </div>
+          <div class="search-results-grid" id="search-results-grid"></div>
         </div>
       </section>
 
@@ -196,6 +304,7 @@
             <button class="faq-item" type="button" aria-controls="faq-answer-card" data-faq-index="07" data-answer="We&#x27;ve put up our best prices, keeping the student budget in mind. We know the struggle. Keep an eye out for offers, too. You never know when something good might drop. Broke is temporary. Drip is forever. Though we&#x27;d advise you to keep your mess budget separate from your drip budget." aria-pressed="false"><span class="faq-number" aria-hidden="true"><svg class="faq-icon" viewBox="0 0 24 24" focusable="false"><path d="M4 5h16v4a3 3 0 0 0 0 6v4H4v-4a3 3 0 0 0 0-6V5Z"/><path d="M12 7v2M12 15v2M12 10v4"/></svg></span><span class="faq-question">Any discounts, or must I use my student budget?</span><span class="faq-toggle" aria-hidden="true">↗</span></button>
             <button class="faq-item" type="button" aria-controls="faq-answer-card" data-faq-index="08" data-answer="Oh, you have NO idea. We&#x27;re doing regular drops, with new designs and product categories brewing behind the scenes. Stickers, T-shirts, caps, and plenty more are in the works. This is just one of many drops to come. Stay tuned, stay chronically online, and keep an eye out. The lore is loading." aria-pressed="false"><span class="faq-number" aria-hidden="true"><svg class="faq-icon" viewBox="0 0 24 24" focusable="false"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/><path d="M3 6v15h14"/></svg></span><span class="faq-question">Is this the entire catalogue?</span><span class="faq-toggle" aria-hidden="true">↗</span></button>
             <button class="faq-item" type="button" aria-controls="faq-answer-card" data-faq-index="09" data-answer="And waste a perfectly good personality on just your keys? Absolutely not. Bags, backpacks, zippers, pencil cases — anywhere that needs a little more personality. Express yourself. Your plain backpack has suffered enough." aria-pressed="false"><span class="faq-number" aria-hidden="true"><svg class="faq-icon" viewBox="0 0 24 24" focusable="false"><rect x="5" y="7" width="14" height="14" rx="3"/><path d="M9 7V5a3 3 0 0 1 6 0v2M5 12h14M12 12v4"/></svg></span><span class="faq-question">Can I put the keychains somewhere other than my keys?</span><span class="faq-toggle" aria-hidden="true">↗</span></button>
+            <button class="faq-item" type="button" aria-controls="faq-answer-card" data-faq-index="10" data-answer="Absolutely not! Stick them on your laptops, phone cases, water bottles, notebooks, skateboards, or anywhere else that looks painfully boring. If it&#x27;s a surface and you&#x27;re brave enough, it&#x27;s fair game. Just maybe avoid your professor&#x27;s forehead. We don&#x27;t cover legal expenses." aria-pressed="false"><span class="faq-number" aria-hidden="true"><svg class="faq-icon" viewBox="0 0 24 24" focusable="false"><path d="M15.5 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z"/><path d="M15 3v6h6"/></svg></span><span class="faq-question">Where can I stick these sticky hickeys? Is there a dress code, an application form, or do I need permission from the authorities?</span><span class="faq-toggle" aria-hidden="true">↗</span></button>
           </div>
           <div class="faq-answer-card" id="faq-answer-card" aria-live="polite" aria-atomic="true"><div class="faq-answer-top"><span class="faq-answer-label" id="faq-answer-label">NOW READING · QUESTION 01</span><span class="faq-answer-flair" aria-hidden="true">✦</span></div><h3 id="faq-selected-question">Okay, but what even is Hickey?</h3><p id="faq-selected-answer">A lifestyle brand for people who think life is too serious and their stuff shouldn't be. We make things that let you express yourself without having to explain yourself. From accessories and stickers to T-shirts, caps, and a lot more, we're here to give your everyday a little more personality. Your stuff deserves lore too.</p></div>
 </div>
@@ -209,22 +318,20 @@
           <div class="join-spark" aria-hidden="true">✦</div>
           <span class="eyebrow">YOUR TURN TO CREATE</span>
           <h2>Got a thought? <em>Send it over.</em></h2>
-          <p>Pitch a new inside joke, tell us what’s on your mind, or dream up a tiny legend made just for you.</p>
-          <div class="join-actions">
-            <button class="button button-red" type="button" data-contact-type="suggestion">Suggest an idea <span aria-hidden="true">✦</span></button>
-            <button class="button button-outline" type="button" data-contact-type="feedback">Feedback or a question <span aria-hidden="true">↗</span></button>
-          </div>
-          <div class="join-custom-action">
-            <span class="custom-divider" aria-hidden="true">OR GO FULL ONE-OF-ONE</span>
-            <button class="button button-custom" type="button" data-contact-type="custom">Request a custom design <span aria-hidden="true">✳</span></button>
-            <small>For a highly personalized design made in a small production run.</small>
+          <p>Hand us your own design and we’ll make it real.</p>
+
+          <div class="join-other">
+            <div class="join-actions">
+              <button class="button button-outline" type="button" data-contact-type="suggestion">Suggest an idea <span aria-hidden="true">✦</span></button>
+              <button class="button button-outline" type="button" data-contact-type="feedback">Feedback or a question <span aria-hidden="true">↗</span></button>
+            </div>
           </div>
         </div>
       </section>
     </main>
 
     <footer class="site-footer section-wrap">
-      <a class="footer-logo" href="#home" aria-label="Hickey home"><img src="assets/hickey-logo.png" width="2126" height="996" alt=""></a>
+      <a class="footer-logo" href="#home" aria-label="Hickey home"><img src="assets/hickey-logo-official.png?v=1797271105" width="2126" height="996" loading="lazy" decoding="async" alt=""></a>
       <span>MADE FOR THE PEOPLE WHO GET IT.</span>
       <span>© <span id="year"></span> HICKEY · MADE WITH A LITTLE EXTRA HEART.</span>
       
@@ -245,6 +352,16 @@
             <label class="contact-field-label" for="contact-quantity" id="contact-quantity-label" hidden>Small production run <span>(rough estimate)</span></label>
             <input id="contact-quantity" name="quantity" type="number" min="2" max="100" placeholder="How many pieces?" hidden>
           </div>
+          <div class="contact-attach" id="contact-attach-wrap" hidden>
+            <span class="contact-field-label" id="contact-attach-label">Attach your artwork <span>(images, optional)</span></span>
+            <label class="contact-dropzone" id="contact-dropzone">
+              <input type="file" id="contact-files" accept="image/*" multiple hidden>
+              <span class="contact-dropzone-title">Drag images here or tap to attach</span>
+              <span class="contact-dropzone-sub">PNG or JPG · up to 4 images</span>
+            </label>
+            <div class="contact-attach-list" id="contact-attach-list"></div>
+            <p class="contact-attach-note" id="contact-attach-note" role="status"></p>
+          </div>
           <button class="button button-dark contact-submit" id="contact-submit" type="submit">Send</button>
           <p class="contact-note" id="contact-note" role="status">Your message goes directly to our team in our store dashboard.</p>
         </form>
@@ -262,25 +379,70 @@
       </section>
     </div>
     <div class="scrim" id="scrim"></div>
-    <div class="product-preview-layer" id="product-preview-layer" aria-hidden="true">
-      <section class="product-preview" role="dialog" aria-modal="true" aria-labelledby="preview-title">
-        <button class="icon-button preview-close" id="close-product-preview" aria-label="Close product preview">×</button>
-        <div class="preview-photo"><img id="preview-image" src="" alt=""></div>
-        <div class="preview-copy">
-          <span class="eyebrow">A LITTLE CAMPUS LEGEND</span>
-          <h2 id="preview-title"></h2>
-          <p id="preview-description"></p>
-          <div class="preview-specs" aria-label="Product specifications">
-            <div class="spec-pill"><span>Size</span><strong>2.25cm radius</strong></div>
-            <div class="spec-pill"><span>Material</span><strong>Acrylic</strong></div>
+    <div class="custom-size-layer" id="custom-size-layer" aria-hidden="true">
+      <section class="custom-size-card" role="dialog" aria-modal="true" aria-labelledby="custom-size-title">
+        <button class="icon-button custom-size-close" id="close-custom-size" type="button" aria-label="Close size choices">×</button>
+        <div class="custom-size-step" id="custom-size-step-sizes">
+          <img class="custom-size-img" src="assets/custom/question-sticker.webp" alt="" width="1080" height="1080" loading="lazy" decoding="async">
+          <h2 id="custom-size-title">Make your own <em>sticker.</em></h2>
+          <p>Pick a size. We'll make it from your artwork.</p>
+          <div class="custom-size-options" role="group" aria-label="Custom sticker sizes">
+            <button class="custom-size-option" type="button" data-custom-size-id="custom-sticker-2x2"><span><strong>2 × 2 in</strong><small>Perfect for laptops &amp; bottles</small></span><b>₹19</b></button>
+            <button class="custom-size-option" type="button" data-custom-size-id="custom-sticker-3x3"><span><strong>3 × 3 in</strong><small>Our most popular pick</small></span><b>₹29</b></button>
+            <button class="custom-size-option" type="button" data-custom-size-id="custom-sticker-4x4"><span><strong>4 × 4 in</strong><small>Big, bold &amp; unmissable</small></span><b>₹39</b></button>
+            <button class="custom-size-option" type="button" data-custom-size-id="custom-sticker-5x5"><span><strong>5 × 5 in</strong><small>The statement piece</small></span><b>₹59</b></button>
           </div>
-          <div class="preview-purchase"><strong id="preview-price"></strong><span>· UPI via Razorpay</span></div>
-          <button class="button button-dark preview-add" id="preview-add" type="button">Add to basket <span aria-hidden="true">＋</span></button>
-          <div class="preview-quantity" id="preview-quantity" aria-label="Product quantity" hidden><button type="button" id="preview-minus" aria-label="Remove one">−</button><span id="preview-quantity-count" aria-live="polite">1</span><button type="button" id="preview-plus" aria-label="Add one">+</button></div>
-          <p class="preview-note">A small keepsake for your keys, bag, or favourite person.</p>
+          <p class="custom-size-note">Checkout works just like a regular sticker.</p>
+        </div>
+        <div class="custom-size-step" id="custom-size-step-upload" hidden>
+          <button class="custom-size-back" id="custom-upload-back" type="button">← Sizes</button>
+          <h2 class="custom-upload-title">Add your artwork</h2>
+          <p>Upload the design you want printed as a <strong id="custom-upload-size-label">custom sticker</strong>.</p>
+          <div class="contact-attach">
+            <label class="contact-dropzone" id="custom-upload-zone">
+              <input type="file" id="custom-upload-input" accept="image/*" multiple hidden>
+              <span class="contact-dropzone-title">Drag images here or tap to attach</span>
+              <span class="contact-dropzone-sub">PNG or JPG · up to 4 images</span>
+            </label>
+            <div class="contact-attach-list" id="custom-upload-list"></div>
+            <p class="contact-attach-note" id="custom-upload-note" role="status"></p>
+          </div>
+          <div class="custom-upload-actions">
+            <button class="button button-outline" id="custom-upload-skip" type="button">Skip for now</button>
+            <button class="button button-dark" id="custom-upload-continue" type="button">Continue to checkout</button>
+          </div>
+          <p class="custom-size-note">Your artwork goes straight to our team with your order.</p>
         </div>
       </section>
     </div>
+    <div class="product-preview-layer" id="product-preview-layer" aria-hidden="true">
+      <section class="product-preview" role="dialog" aria-modal="true" aria-labelledby="preview-title">
+        <button class="icon-button preview-close" id="close-product-preview" aria-label="Close product preview">×</button>
+        <div class="preview-photo">
+          <div class="preview-carousel" id="preview-carousel">
+            <div class="preview-track" id="preview-track"></div>
+            <button class="preview-arrow preview-arrow-prev" id="preview-prev" type="button" aria-label="Previous photo" hidden>‹</button>
+            <button class="preview-arrow preview-arrow-next" id="preview-next" type="button" aria-label="Next photo" hidden>›</button>
+            <div class="preview-dots" id="preview-dots" aria-label="Product photos" hidden></div>
+          </div>
+        </div>
+        <div class="preview-copy">
+          <span class="eyebrow" id="preview-eyebrow">A LITTLE CAMPUS LEGEND</span>
+          <h2 id="preview-title"></h2>
+          <p id="preview-description"></p>
+          <div class="preview-specs" aria-label="Product specifications">
+            <div class="spec-pill"><span>Size</span><strong id="preview-spec-size">2.25cm radius</strong></div>
+            <div class="spec-pill"><span>Material</span><strong id="preview-spec-material">Acrylic</strong></div>
+          </div>
+          <p class="preview-fineprint" id="preview-fineprint" hidden></p>
+          <div class="preview-purchase"><strong id="preview-price"></strong><span>· UPI via Razorpay</span></div>
+          <button class="button button-dark preview-add" id="preview-add" type="button">Add to basket <span aria-hidden="true">＋</span></button>
+          <div class="preview-quantity" id="preview-quantity" aria-label="Product quantity" hidden><button type="button" id="preview-minus" aria-label="Remove one">−</button><span id="preview-quantity-count" aria-live="polite">1</span><button type="button" id="preview-plus" aria-label="Add one">+</button></div>
+          <p class="preview-note" id="preview-note">A small keepsake for your keys, bag, or favourite person.</p>
+        </div>
+      </section>
+    </div>
+
     <aside class="basket-drawer" id="basket-drawer" aria-labelledby="basket-title" aria-hidden="true">
       <div class="drawer-head"><h2 id="basket-title"><svg class="drawer-bag-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 8h15l1.2 12a1 1 0 0 1-1 1.1H4.3a1 1 0 0 1-1-1.1zM8 8V6a4 4 0 0 1 8 0v2"/></svg>Your Basket</h2><button class="icon-button close-bag" id="close-bag" aria-label="Close basket">×</button></div>
       <div class="basket-items" id="basket-items"></div>
@@ -297,7 +459,7 @@
         <button class="icon-button checkout-close" id="close-checkout" aria-label="Close checkout">×</button>
         <div class="checkout-layout" id="checkout-layout">
           <aside class="checkout-summary-panel" aria-label="Your order summary">
-            <a class="checkout-brand" href="#home"><img src="assets/hickey-logo.png" width="2126" height="996" alt="Hickey"></a>
+            <a class="checkout-brand" href="#home"><img src="assets/hickey-logo-official.png?v=1797271105" width="2126" height="996" loading="lazy" decoding="async" alt="Hickey"></a>
             <h3>Basket<br><em>of joy.</em></h3>
             <div class="checkout-summary-items" id="checkout-summary-items"></div>
             <div class="checkout-summary-total"><span>Total</span><strong id="checkout-sidebar-total">₹0</strong></div>

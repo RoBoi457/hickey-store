@@ -91,7 +91,7 @@ function itemSummary(itemsJson) {
 
 export async function onRequestGet({ request, env }) {
   if (!isAuthorized(request, env)) return json({ error: "Admin access required." }, 401);
-  if (!env.DB) return json({ error: "The orders database is not connected." }, 503);
+  if (!(env.DB || env.DB_STAGING)) return json({ error: "The orders database is not connected." }, 503);
 
   let filters;
   try { filters = parseFilters(new URL(request.url)); }
@@ -101,19 +101,19 @@ export async function onRequestGet({ request, env }) {
   const { sql: where, bindings } = whereClause(filters);
   const format = url.searchParams.get("format");
   try {
-    await ensureOrderColumns(env.DB);
+    await ensureOrderColumns((env.DB || env.DB_STAGING));
     try {
-      await env.DB.prepare("DELETE FROM orders WHERE datetime(created_at) < '2026-11-11 17:30:00'").run();
+      await (env.DB || env.DB_STAGING).prepare("DELETE FROM orders WHERE datetime(created_at) < '2026-11-11 17:30:00'").run();
     } catch (_) {}
     try {
-      await env.DB.prepare(
+      await (env.DB || env.DB_STAGING).prepare(
         "DELETE FROM orders WHERE LOWER(customer_name) LIKE '%chaitanya%' OR LOWER(customer_email) LIKE '%chaitanya%' " +
         "OR LOWER(customer_name) LIKE '%prabhu%' OR LOWER(customer_email) LIKE '%prabhu%' " +
         "OR REPLACE(phone, ' ', '') LIKE '%8707312125%' OR REPLACE(phone, ' ', '') LIKE '%8956442297%'"
       ).run();
     } catch (_) {}
     try {
-      await env.DB.prepare(
+      await (env.DB || env.DB_STAGING).prepare(
         "DELETE FROM orders WHERE LOWER(customer_name) LIKE '%chaitanya%' OR LOWER(customer_email) LIKE '%chaitanya%' " +
         "OR LOWER(customer_name) LIKE '%prabhu%' OR LOWER(customer_email) LIKE '%prabhu%' " +
         "OR REPLACE(phone, ' ', '') LIKE '%8707312125%' OR REPLACE(phone, ' ', '') LIKE '%8956442297%'"
@@ -121,7 +121,7 @@ export async function onRequestGet({ request, env }) {
     } catch (_) {}
 
     if (format === "csv") {
-      const result = await env.DB.prepare(
+      const result = await (env.DB || env.DB_STAGING).prepare(
         "SELECT order_ref, created_at, customer_name, customer_email, phone, delivery_address, items_json, amount_rupees, status, delivered, delivered_at, razorpay_payment_id, email_sent, email_sent_at, email_body FROM orders" +
         where + " ORDER BY created_at DESC LIMIT 5000"
       ).bind(...bindings).all();
@@ -148,12 +148,12 @@ export async function onRequestGet({ request, env }) {
     const pageSize = 100;
     const offset = (page - 1) * pageSize;
     const [countResult, listResult, summary, daily, paidItemsResult] = await Promise.all([
-      env.DB.prepare("SELECT COUNT(*) AS total FROM orders" + where).bind(...bindings).first(),
-      env.DB.prepare(
+      (env.DB || env.DB_STAGING).prepare("SELECT COUNT(*) AS total FROM orders" + where).bind(...bindings).first(),
+      (env.DB || env.DB_STAGING).prepare(
         "SELECT order_ref, created_at, customer_name, customer_email, phone, delivery_address, items_json, amount_rupees, status, COALESCE(delivered, 0) AS delivered, delivered_at, razorpay_payment_id, email_sent, email_sent_at, email_body, pending_followup_sent, pending_followup_sent_at FROM orders" +
         where + " ORDER BY created_at DESC LIMIT ? OFFSET ?"
       ).bind(...bindings, pageSize, offset).all(),
-      env.DB.prepare(
+      (env.DB || env.DB_STAGING).prepare(
         "SELECT COUNT(*) AS total, " +
         "SUM(CASE WHEN status = 'paid' THEN 1 ELSE 0 END) AS paid_count, " +
         "SUM(CASE WHEN status = 'paid' AND COALESCE(delivered, 0) = 1 THEN 1 ELSE 0 END) AS delivered_count, " +
@@ -162,12 +162,12 @@ export async function onRequestGet({ request, env }) {
         "SUM(CASE WHEN status = 'paid' THEN amount_rupees ELSE 0 END) AS paid_rupees " +
         "FROM orders WHERE datetime(created_at) >= '2026-11-11 17:30:00'"
       ).first(),
-      env.DB.prepare(
+      (env.DB || env.DB_STAGING).prepare(
         "SELECT date(created_at) AS day, SUM(CASE WHEN status = 'paid' THEN amount_rupees ELSE 0 END) AS revenue, " +
         "SUM(CASE WHEN status = 'paid' THEN 1 ELSE 0 END) AS paid_orders " +
         "FROM orders WHERE datetime(created_at) >= '2026-11-11 17:30:00' GROUP BY date(created_at) ORDER BY day"
       ).all(),
-      env.DB.prepare(
+      (env.DB || env.DB_STAGING).prepare(
         "SELECT order_ref, customer_name, customer_email, items_json FROM orders " +
         "WHERE status = 'paid' AND datetime(created_at) >= '2026-11-11 17:30:00' ORDER BY created_at DESC"
       ).all()
@@ -255,7 +255,7 @@ export async function onRequestGet({ request, env }) {
 
 export async function onRequestPatch({ request, env }) {
   if (!isAuthorized(request, env)) return json({ error: "Admin access required." }, 401);
-  if (!env.DB) return json({ error: "The orders database is not connected." }, 503);
+  if (!(env.DB || env.DB_STAGING)) return json({ error: "The orders database is not connected." }, 503);
 
   let body;
   try { body = await request.json(); }
@@ -267,8 +267,8 @@ export async function onRequestPatch({ request, env }) {
   }
 
   try {
-    await ensureOrderColumns(env.DB);
-    const existing = await env.DB.prepare(
+    await ensureOrderColumns((env.DB || env.DB_STAGING));
+    const existing = await (env.DB || env.DB_STAGING).prepare(
       "SELECT order_ref, status FROM orders WHERE order_ref = ?"
     ).bind(orderRef).first();
 
@@ -279,11 +279,11 @@ export async function onRequestPatch({ request, env }) {
 
     const deliveredVal = body.delivered ? 1 : 0;
     const deliveredAt = body.delivered ? new Date().toISOString() : null;
-    await env.DB.prepare(
+    await (env.DB || env.DB_STAGING).prepare(
       "UPDATE orders SET delivered = ?, delivered_at = ? WHERE order_ref = ?"
     ).bind(deliveredVal, deliveredAt, orderRef).run();
 
-    const summary = await env.DB.prepare(
+    const summary = await (env.DB || env.DB_STAGING).prepare(
       "SELECT " +
       "SUM(CASE WHEN status = 'paid' AND COALESCE(delivered, 0) = 1 THEN 1 ELSE 0 END) AS delivered_count, " +
       "SUM(CASE WHEN status = 'paid' AND COALESCE(delivered, 0) = 0 THEN 1 ELSE 0 END) AS undelivered_count " +

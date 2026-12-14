@@ -80,7 +80,7 @@ gethickey.in`;
 
 export async function onRequestPost({ request, env }) {
   if (!isAuthorized(request, env)) return json({ error: "Admin access required." }, 401);
-  if (!env.DB) return json({ error: "Database not connected." }, 503);
+  if (!(env.DB || env.DB_STAGING)) return json({ error: "Database not connected." }, 503);
 
   const resendKey = typeof env.RESEND_API_KEY === "string" ? env.RESEND_API_KEY.trim() : "";
   if (!resendKey) return json({ error: "RESEND_API_KEY is not configured." }, 503);
@@ -92,12 +92,12 @@ export async function onRequestPost({ request, env }) {
   try { body = await request.json(); } catch (_) {}
   const isAuto = Boolean(body?.auto);
 
-  try { await env.DB.prepare("ALTER TABLE orders ADD COLUMN pending_followup_sent INTEGER NOT NULL DEFAULT 0").run(); } catch (_) {}
-  try { await env.DB.prepare("ALTER TABLE orders ADD COLUMN pending_followup_sent_at TEXT").run(); } catch (_) {}
-  try { await env.DB.prepare("CREATE TABLE IF NOT EXISTS pending_followup_runs (id INTEGER PRIMARY KEY CHECK (id = 1), last_run_at TEXT)").run(); } catch (_) {}
+  try { await (env.DB || env.DB_STAGING).prepare("ALTER TABLE orders ADD COLUMN pending_followup_sent INTEGER NOT NULL DEFAULT 0").run(); } catch (_) {}
+  try { await (env.DB || env.DB_STAGING).prepare("ALTER TABLE orders ADD COLUMN pending_followup_sent_at TEXT").run(); } catch (_) {}
+  try { await (env.DB || env.DB_STAGING).prepare("CREATE TABLE IF NOT EXISTS pending_followup_runs (id INTEGER PRIMARY KEY CHECK (id = 1), last_run_at TEXT)").run(); } catch (_) {}
 
   if (isAuto) {
-    const recent = await env.DB.prepare(
+    const recent = await (env.DB || env.DB_STAGING).prepare(
       "SELECT last_run_at FROM pending_followup_runs WHERE id = 1 AND datetime(last_run_at) > datetime('now', '-20 hours')"
     ).first();
     if (recent?.last_run_at) {
@@ -112,11 +112,11 @@ export async function onRequestPost({ request, env }) {
   const targetOrderRef = typeof body?.orderRef === "string" ? body.orderRef.trim() : "";
 
   const pendingRes = targetOrderRef
-    ? await env.DB.prepare(
+    ? await (env.DB || env.DB_STAGING).prepare(
         "SELECT id, order_ref, customer_name, customer_email, amount_rupees, razorpay_order_id, created_at " +
         "FROM orders WHERE order_ref = ? AND status = 'pending' AND customer_email LIKE '%@%'"
       ).bind(targetOrderRef).all()
-    : await env.DB.prepare(
+    : await (env.DB || env.DB_STAGING).prepare(
         "SELECT id, order_ref, customer_name, customer_email, amount_rupees, razorpay_order_id, created_at " +
         "FROM orders " +
         "WHERE status = 'pending' " +
@@ -154,13 +154,13 @@ export async function onRequestPost({ request, env }) {
           const expectedPaise = Number(order.amount_rupees) * 100;
           const captured = payments.find((p) => p?.status === "captured" && Number(p?.amount) === expectedPaise);
           if (captured) {
-            await env.DB.prepare(
+            await (env.DB || env.DB_STAGING).prepare(
               "UPDATE orders SET status = 'paid', payment_method = 'razorpay', razorpay_payment_id = ? WHERE id = ?"
             ).bind(String(captured.id || ""), order.id).run();
             try {
               const emailResult = await sendOrderEmail(env, order);
               if (emailResult.sent) {
-                await env.DB.prepare("UPDATE orders SET email_sent = 1, email_sent_at = ?, email_body = ? WHERE id = ?")
+                await (env.DB || env.DB_STAGING).prepare("UPDATE orders SET email_sent = 1, email_sent_at = ?, email_body = ? WHERE id = ?")
                   .bind(emailResult.sent_at || new Date().toISOString(), emailResult.body || "", order.id)
                   .run();
               }
@@ -184,7 +184,7 @@ export async function onRequestPost({ request, env }) {
         errors.push(email + ": HTTP " + res.status);
         continue;
       }
-      await env.DB.prepare(
+      await (env.DB || env.DB_STAGING).prepare(
         "UPDATE orders SET pending_followup_sent = 1, pending_followup_sent_at = CURRENT_TIMESTAMP WHERE id = ?"
       ).bind(order.id).run();
       sentCount += 1;

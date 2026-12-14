@@ -1,7 +1,7 @@
 import { computeInventory, INITIAL_STOCK, LOW_STOCK_THRESHOLD } from "../_inventory.js";
 
 export async function onRequestGet({ env }) {
-  const { items, byId } = await computeInventory(env?.DB);
+  const { items, byId } = await computeInventory((env?.DB || env?.DB_STAGING));
   return new Response(
     JSON.stringify({
       initialStock: INITIAL_STOCK,

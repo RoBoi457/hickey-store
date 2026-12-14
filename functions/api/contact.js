@@ -2,7 +2,7 @@ import { ensureAuthSchema, getAuthenticatedUser, jsonResponse, normalizeEmail, s
 
 export async function onRequestPost({ request, env }) {
   if (!sameOriginRequest(request)) return jsonResponse({ error: "Request origin could not be verified." }, 403);
-  if (!env.DB) return jsonResponse({ error: "Feedback storage is not connected." }, 503);
+  if (!(env.DB || env.DB_STAGING)) return jsonResponse({ error: "Feedback storage is not connected." }, 503);
 
   let body;
   try {
@@ -25,13 +25,26 @@ export async function onRequestPost({ request, env }) {
     : (user?.email || "");
   const type = typeof body?.type === "string" ? body.type.slice(0, 40) : "suggestion";
   const quantity = typeof body?.quantity === "string" ? body.quantity.trim().slice(0, 50) : "";
+  const context = ["stickers", "keychains"].includes(body?.context) ? body.context : "";
+  const attachments = (Array.isArray(body?.attachments) ? body.attachments : [])
+    .slice(0, 4)
+    .filter((a) => a && typeof a.dataUrl === "string" && a.dataUrl.startsWith("data:image/") && a.dataUrl.length <= 700000)
+    .map((a) => ({
+      name: typeof a.name === "string" ? a.name.slice(0, 100) : "image.jpg",
+      type: typeof a.type === "string" ? a.type.slice(0, 40) : "image/jpeg",
+      dataUrl: a.dataUrl
+    }));
+  const storedMessage = context ? `${message}\n[via ${context} custom]` : message;
 
   try {
     await ensureAuthSchema(env);
+    try {
+      await (env.DB || env.DB_STAGING).prepare("ALTER TABLE customer_messages ADD COLUMN attachments TEXT DEFAULT ''").run();
+    } catch (_) {}
     const id = "msg_" + crypto.randomUUID();
-    await env.DB.prepare(
-      "INSERT INTO customer_messages (id, user_id, name, email, type, message, quantity) VALUES (?, ?, ?, ?, ?, ?, ?)"
-    ).bind(id, user?.id || null, name, email, type, message, quantity).run();
+    await (env.DB || env.DB_STAGING).prepare(
+      "INSERT INTO customer_messages (id, user_id, name, email, type, message, quantity, attachments) VALUES (?, ?, ?, ?, ?, ?, ?, ?)"
+    ).bind(id, user?.id || null, name, email, type, storedMessage, quantity, attachments.length ? JSON.stringify(attachments) : "").run();
 
     return jsonResponse({ ok: true, message: "Thank you! Your note has been received directly by our team." });
   } catch (err) {

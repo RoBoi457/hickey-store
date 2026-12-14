@@ -64,12 +64,12 @@ async function sendNudge(env, recipient, message) {
 
 export async function onRequestPost({ request, env }) {
   if (!isAuthorized(request, env)) return json({ error: "Admin access required." }, 401);
-  if (!env.DB) return json({ error: "The account database is not connected." }, 503);
+  if (!(env.DB || env.DB_STAGING)) return json({ error: "The account database is not connected." }, 503);
   try {
     await ensureAuthSchema(env);
-    try { await env.DB.prepare("ALTER TABLE users ADD COLUMN last_nudged_at TEXT").run(); } catch (_) {}
-    try { await env.DB.prepare("ALTER TABLE users ADD COLUMN last_nudge_type TEXT").run(); } catch (_) {}
-    const users = await env.DB.prepare(
+    try { await (env.DB || env.DB_STAGING).prepare("ALTER TABLE users ADD COLUMN last_nudged_at TEXT").run(); } catch (_) {}
+    try { await (env.DB || env.DB_STAGING).prepare("ALTER TABLE users ADD COLUMN last_nudge_type TEXT").run(); } catch (_) {}
+    const users = await (env.DB || env.DB_STAGING).prepare(
       "SELECT u.id, u.email, EXISTS(SELECT 1 FROM cart_items c WHERE c.user_id = u.id) AS has_cart " +
       "FROM users u WHERE u.email LIKE '%@%' " +
       "AND (u.last_nudged_at IS NULL OR datetime(u.last_nudged_at) <= datetime('now', '-6 days')) " +
@@ -82,7 +82,7 @@ export async function onRequestPost({ request, env }) {
     for (const user of users.results || []) {
       try {
         await sendNudge(env, user.email, buildNudgeEmail(Boolean(user.has_cart)));
-        await env.DB.prepare("UPDATE users SET last_nudged_at = CURRENT_TIMESTAMP, last_nudge_type = ? WHERE id = ?").bind(user.has_cart ? "basket" : "browse", user.id).run();
+        await (env.DB || env.DB_STAGING).prepare("UPDATE users SET last_nudged_at = CURRENT_TIMESTAMP, last_nudge_type = ? WHERE id = ?").bind(user.has_cart ? "basket" : "browse", user.id).run();
         if (user.has_cart) cartNudges += 1;
         else browseNudges += 1;
       } catch (error) {

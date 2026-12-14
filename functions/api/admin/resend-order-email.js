@@ -27,14 +27,14 @@ function isAuthorized(request, env) {
 
 export async function onRequestPost({ request, env }) {
   if (!isAuthorized(request, env)) return json({ error: "Admin access required." }, 401);
-  if (!env.DB) return json({ error: "Database not connected." }, 503);
+  if (!(env.DB || env.DB_STAGING)) return json({ error: "Database not connected." }, 503);
 
   let body;
   try { body = await request.json(); } catch { return json({ error: "Invalid request." }, 400); }
   const orderRef = typeof body?.orderRef === "string" ? body.orderRef.trim() : "";
   if (!orderRef) return json({ error: "Order reference is required." }, 400);
 
-  const order = await env.DB.prepare(
+  const order = await (env.DB || env.DB_STAGING).prepare(
     "SELECT id, order_ref, status, customer_name, customer_email, email_sent FROM orders WHERE order_ref = ?"
   ).bind(orderRef).first();
 
@@ -46,7 +46,7 @@ export async function onRequestPost({ request, env }) {
     return json({ error: emailResult.error || "Could not send email." }, 502);
   }
 
-  await env.DB.prepare("UPDATE orders SET email_sent = 1, email_sent_at = ?, email_body = ? WHERE id = ?")
+  await (env.DB || env.DB_STAGING).prepare("UPDATE orders SET email_sent = 1, email_sent_at = ?, email_body = ? WHERE id = ?")
     .bind(emailResult.sent_at || new Date().toISOString(), emailResult.body || "", order.id)
     .run();
 

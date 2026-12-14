@@ -27,12 +27,12 @@ function isAuthorized(request, env) {
 
 export async function onRequestGet({ request, env }) {
   if (!isAuthorized(request, env)) return json({ error: "Admin access required." }, 401);
-  if (!env.DB) return json({ error: "The account database is not connected." }, 503);
+  if (!(env.DB || env.DB_STAGING)) return json({ error: "The account database is not connected." }, 503);
   try {
     await ensureAuthSchema(env);
-    try { await env.DB.prepare("ALTER TABLE users ADD COLUMN last_nudged_at TEXT").run(); } catch {}
-    try { await env.DB.prepare("ALTER TABLE users ADD COLUMN last_nudge_type TEXT").run(); } catch {}
-    const result = await env.DB.prepare(
+    try { await (env.DB || env.DB_STAGING).prepare("ALTER TABLE users ADD COLUMN last_nudged_at TEXT").run(); } catch {}
+    try { await (env.DB || env.DB_STAGING).prepare("ALTER TABLE users ADD COLUMN last_nudge_type TEXT").run(); } catch {}
+    const result = await (env.DB || env.DB_STAGING).prepare(
       "SELECT users.id, users.email, users.created_at, users.last_nudged_at, users.last_nudge_type, " +
       "(SELECT COUNT(*) FROM orders WHERE orders.user_id = users.id) AS order_count " +
       "FROM users ORDER BY users.created_at DESC LIMIT 5000"
