@@ -15,6 +15,124 @@ export const KEYCHAIN_CATALOG = {
   "same-old-day": { name: "CAT checklist", price: 69, category: "keychain" }
 };
 
+export const PRE_MADE_PACK_ENTRIES = [
+  [
+    "stk-pre-made-packs-32-20261214-001630-0000",
+    "32_20261214_001630_0000 Pack",
+    99
+  ],
+  [
+    "stk-pre-made-packs-33-20261214-001630-0001",
+    "33_20261214_001630_0001 Pack",
+    99
+  ],
+  [
+    "stk-pre-made-packs-34-20261214-001630-0002",
+    "34_20261214_001630_0002 Pack",
+    99
+  ],
+  [
+    "stk-pre-made-packs-37-20261214-001630-0005",
+    "37_20261214_001630_0005 Pack",
+    99
+  ],
+  [
+    "stk-pre-made-packs-38-20261214-001630-0006",
+    "38_20261214_001630_0006 Pack",
+    99
+  ],
+  [
+    "stk-pre-made-packs-39-20261214-001630-0007",
+    "39_20261214_001630_0007 Pack",
+    99
+  ],
+  [
+    "stk-pre-made-packs-40-20261214-001630-0008",
+    "40_20261214_001630_0008 Pack",
+    99
+  ],
+  [
+    "stk-pre-made-packs-41-20261214-001630-0009",
+    "41_20261214_001630_0009 Pack",
+    99
+  ],
+  [
+    "stk-pre-made-packs-anime",
+    "Anime Pack",
+    69
+  ],
+  [
+    "stk-pre-made-packs-baddie-pack",
+    "Baddie Pack",
+    99
+  ],
+  [
+    "stk-pre-made-packs-brands",
+    "bRands Pack",
+    99
+  ],
+  [
+    "stk-pre-made-packs-cartoon",
+    "Cartoon Pack",
+    69
+  ],
+  [
+    "stk-pre-made-packs-featured",
+    "featured Pack",
+    69
+  ],
+  [
+    "stk-pre-made-packs-friends",
+    "Friends Pack",
+    99
+  ],
+  [
+    "stk-pre-made-packs-girly-pack",
+    "Girly Pack",
+    99
+  ],
+  [
+    "stk-pre-made-packs-girly-pop",
+    "girly pop Pack",
+    69
+  ],
+  [
+    "stk-pre-made-packs-sticker-20261214-002333-0000",
+    "Sticker_20261214_002333_0000 Pack",
+    99
+  ],
+  [
+    "stk-pre-made-packs-superheroes",
+    "Superheroes Pack",
+    69
+  ],
+  [
+    "stk-pre-made-packs-we-bare-bares",
+    "We Bare Bares Pack",
+    99
+  ]
+];
+
+export const PRE_MADE_PACK_CATALOG = Object.fromEntries(
+  PRE_MADE_PACK_ENTRIES.map(([id, name, price]) => [id, { name, price, category: "sticker-pack" }])
+);
+
+export const STICKER_PRICE_TIERS = [
+  { min: 1, max: 4, price: 15 },
+  { min: 5, max: 6, price: 14 },
+  { min: 7, max: 8, price: 13 },
+  { min: 9, max: 10, price: 12 },
+  { min: 11, max: 12, price: 11 },
+  { min: 13, max: Infinity, price: 10 }
+];
+
+export function stickerUnitPrice(count) {
+  const qty = Number(count);
+  if (!Number.isFinite(qty) || qty <= 0) return 0;
+  const tier = STICKER_PRICE_TIERS.find((entry) => qty >= entry.min && qty <= entry.max);
+  return tier ? tier.price : STICKER_PRICE_TIERS[STICKER_PRICE_TIERS.length - 1].price;
+}
+
 export const STICKER_ENTRIES = [
   [
     "stk-anime-brother",
@@ -192,6 +310,11 @@ export const STICKER_ENTRIES = [
     15
   ],
   [
+    "stk-cartoons-dr-j",
+    "Dr. J",
+    15
+  ],
+  [
     "stk-cartoons-foodiebear",
     "FoodieBear",
     15
@@ -204,11 +327,6 @@ export const STICKER_ENTRIES = [
   [
     "stk-cartoons-fuck",
     "Fuck",
-    15
-  ],
-  [
-    "stk-cartoons-himawangry",
-    "Himawangry",
     15
   ],
   [
@@ -229,6 +347,11 @@ export const STICKER_ENTRIES = [
   [
     "stk-cartoons-misaengry",
     "Misaengry",
+    15
+  ],
+  [
+    "stk-cartoons-nangry",
+    "Nangry",
     15
   ],
   [
@@ -297,63 +420,13 @@ export const STICKER_ENTRIES = [
     15
   ],
   [
-    "stk-characters-american-psycho",
-    "American Psycho",
-    15
-  ],
-  [
-    "stk-characters-godfather",
-    "Godfather",
-    15
-  ],
-  [
-    "stk-characters-it-s-lupus",
-    "It's Lupus",
-    15
-  ],
-  [
-    "stk-characters-jay-gatsby",
-    "Jay Gatsby",
-    15
-  ],
-  [
-    "stk-characters-ross",
-    "Ross",
-    15
-  ],
-  [
-    "stk-characters-schrodinger-s-sticker",
-    "Schrodinger's Sticker",
-    15
-  ],
-  [
-    "stk-characters-smokin-durden",
-    "Smokin' Durden",
-    15
-  ],
-  [
-    "stk-characters-the-danger",
-    "The Danger",
-    15
-  ],
-  [
-    "stk-characters-the-joker",
-    "The Joker",
-    15
-  ],
-  [
-    "stk-characters-tommy-shelby",
-    "Tommy Shelby",
-    15
-  ],
-  [
-    "stk-characters-wick-ed",
-    "Wick-ed",
-    15
-  ],
-  [
     "stk-featured-11-11",
     "11:11",
+    15
+  ],
+  [
+    "stk-featured-ad-hd",
+    "AD HD",
     15
   ],
   [
@@ -652,6 +725,11 @@ export const STICKER_ENTRIES = [
     15
   ],
   [
+    "stk-tv-shows-movies-american-psycho",
+    "American Psycho",
+    15
+  ],
+  [
     "stk-tv-shows-movies-central-perk",
     "Central Perk",
     15
@@ -659,6 +737,11 @@ export const STICKER_ENTRIES = [
   [
     "stk-tv-shows-movies-feminist",
     "Feminist",
+    15
+  ],
+  [
+    "stk-tv-shows-movies-godfather",
+    "Godfather",
     15
   ],
   [
@@ -674,6 +757,16 @@ export const STICKER_ENTRIES = [
   [
     "stk-tv-shows-movies-i-m-fine",
     "I'm Fine",
+    15
+  ],
+  [
+    "stk-tv-shows-movies-it-s-lupus",
+    "It's Lupus",
+    15
+  ],
+  [
+    "stk-tv-shows-movies-jay-gatsby",
+    "Jay Gatsby",
     15
   ],
   [
@@ -702,8 +795,28 @@ export const STICKER_ENTRIES = [
     15
   ],
   [
+    "stk-tv-shows-movies-ross",
+    "Ross",
+    15
+  ],
+  [
+    "stk-tv-shows-movies-schrodinger-s-sticker",
+    "Schrodinger's Sticker",
+    15
+  ],
+  [
     "stk-tv-shows-movies-sissyphus",
     "Sissyphus",
+    15
+  ],
+  [
+    "stk-tv-shows-movies-smokin-durden",
+    "Smokin' Durden",
+    15
+  ],
+  [
+    "stk-tv-shows-movies-the-danger",
+    "The Danger",
     15
   ],
   [
@@ -712,8 +825,23 @@ export const STICKER_ENTRIES = [
     15
   ],
   [
+    "stk-tv-shows-movies-the-joker",
+    "The Joker",
+    15
+  ],
+  [
+    "stk-tv-shows-movies-tommy-shelby",
+    "Tommy Shelby",
+    15
+  ],
+  [
     "stk-tv-shows-movies-valar-morghulis",
     "Valar Morghulis",
+    15
+  ],
+  [
+    "stk-tv-shows-movies-wick-ed",
+    "Wick-ed",
     15
   ],
   [
@@ -722,35 +850,6 @@ export const STICKER_ENTRIES = [
     15
   ]
 ];
-
-export const PRE_MADE_PACK_ENTRIES = [
-  ["stk-pre-made-packs-anime", "Anime Pack", 69],
-  ["stk-pre-made-packs-brands", "bRands Pack", 99],
-  ["stk-pre-made-packs-cartoon", "Cartoon Pack", 69],
-  ["stk-pre-made-packs-featured", "Featured Pack", 69],
-  ["stk-pre-made-packs-girly-pop", "Girly Pop Pack", 69],
-  ["stk-pre-made-packs-superheros", "Superheroes Pack", 69]
-];
-
-export const PRE_MADE_PACK_CATALOG = Object.fromEntries(
-  PRE_MADE_PACK_ENTRIES.map(([id, name, price]) => [id, { name, price, category: "sticker-pack" }])
-);
-
-export const STICKER_PRICE_TIERS = [
-  { min: 1, max: 4, price: 15 },
-  { min: 5, max: 6, price: 14 },
-  { min: 7, max: 8, price: 13 },
-  { min: 9, max: 10, price: 12 },
-  { min: 11, max: 12, price: 11 },
-  { min: 13, max: Infinity, price: 10 }
-];
-
-export function stickerUnitPrice(count) {
-  const qty = Number(count);
-  if (!Number.isFinite(qty) || qty <= 0) return 0;
-  const tier = STICKER_PRICE_TIERS.find((entry) => qty >= entry.min && qty <= entry.max);
-  return tier ? tier.price : STICKER_PRICE_TIERS[STICKER_PRICE_TIERS.length - 1].price;
-}
 
 export const STICKER_CATALOG = Object.fromEntries(
   STICKER_ENTRIES.map(([id, name, price]) => [id, { name: `${name} Sticker`, price, category: "sticker" }])
