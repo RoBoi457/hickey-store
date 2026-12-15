@@ -27,9 +27,14 @@ export async function onRequestPost({ request, env }) {
   catch { return json({ verified: false, error: "Account storage is not ready. Apply migration 0004_customer_accounts.sql." }, 503); }
   if (!user) return json({ verified: false, error: "Sign in to confirm this payment." }, 401);
 
-  const razorpayKeyId = typeof env.RAZORPAY_TEST_KEY_ID === "string" ? env.RAZORPAY_TEST_KEY_ID.trim() : "";
-  const razorpayKeySecret = typeof env.RAZORPAY_TEST_KEY_SECRET === "string" ? env.RAZORPAY_TEST_KEY_SECRET.trim() : "";
-  if (!razorpayKeyId || !razorpayKeySecret) {
+  const credentialPairs = [];
+  const liveId = typeof env.RAZORPAY_KEY_ID === "string" ? env.RAZORPAY_KEY_ID.trim() : "";
+  const liveSecret = typeof env.RAZORPAY_KEY_SECRET === "string" ? env.RAZORPAY_KEY_SECRET.trim() : "";
+  const testId = typeof env.RAZORPAY_TEST_KEY_ID === "string" ? env.RAZORPAY_TEST_KEY_ID.trim() : "";
+  const testSecret = typeof env.RAZORPAY_TEST_KEY_SECRET === "string" ? env.RAZORPAY_TEST_KEY_SECRET.trim() : "";
+  if (liveId && liveSecret) credentialPairs.push({ id: liveId, secret: liveSecret });
+  if (testId && testSecret && !(liveId === testId && liveSecret === testSecret)) credentialPairs.push({ id: testId, secret: testSecret });
+  if (!credentialPairs.length) {
     return json({ verified: false, error: "Razorpay keys are not configured." }, 503);
   }
   let body;
@@ -62,20 +67,24 @@ export async function onRequestPost({ request, env }) {
       return json({ verified: false, error: "This order is no longer awaiting payment." }, 409);
     }
 
-    const cryptoKey = await crypto.subtle.importKey(
-      "raw",
-      new TextEncoder().encode(razorpayKeySecret),
-      { name: "HMAC", hash: "SHA-256" },
-      false,
-      ["sign"]
-    );
     const message = storedOrder.razorpay_order_id + "|" + paymentId;
-    const expected = toHex(new Uint8Array(await crypto.subtle.sign("HMAC", cryptoKey, new TextEncoder().encode(message))));
-    if (!sameHex(expected, signature.toLowerCase())) {
+    let matchedPair = null;
+    for (const pair of credentialPairs) {
+      const cryptoKey = await crypto.subtle.importKey(
+        "raw",
+        new TextEncoder().encode(pair.secret),
+        { name: "HMAC", hash: "SHA-256" },
+        false,
+        ["sign"]
+      );
+      const expected = toHex(new Uint8Array(await crypto.subtle.sign("HMAC", cryptoKey, new TextEncoder().encode(message))));
+      if (sameHex(expected, signature.toLowerCase())) { matchedPair = pair; break; }
+    }
+    if (!matchedPair) {
       return json({ verified: false, error: "Razorpay could not verify this payment." }, 400);
     }
 
-    const authorization = "Basic " + btoa(razorpayKeyId + ":" + razorpayKeySecret);
+    const authorization = "Basic " + btoa(matchedPair.id + ":" + matchedPair.secret);
     const [orderResponse, paymentResponse] = await Promise.all([
       fetch("https://api.razorpay.com/v1/orders/" + encodeURIComponent(orderId), { headers: { Authorization: authorization } }),
       fetch("https://api.razorpay.com/v1/payments/" + encodeURIComponent(paymentId), { headers: { Authorization: authorization } })

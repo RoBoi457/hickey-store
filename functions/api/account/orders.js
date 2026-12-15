@@ -23,18 +23,25 @@ async function reconcilePendingOrders(user, env) {
   const rows = pending.results || [];
   if (!rows.length) return;
 
-  const keyId = typeof env.RAZORPAY_TEST_KEY_ID === "string" ? env.RAZORPAY_TEST_KEY_ID.trim() : "";
-  const keySecret = typeof env.RAZORPAY_TEST_KEY_SECRET === "string" ? env.RAZORPAY_TEST_KEY_SECRET.trim() : "";
-  const auth = keyId && keySecret ? "Basic " + btoa(keyId + ":" + keySecret) : "";
+  const auths = [];
+  const liveId = typeof env.RAZORPAY_KEY_ID === "string" ? env.RAZORPAY_KEY_ID.trim() : "";
+  const liveSecret = typeof env.RAZORPAY_KEY_SECRET === "string" ? env.RAZORPAY_KEY_SECRET.trim() : "";
+  const testId = typeof env.RAZORPAY_TEST_KEY_ID === "string" ? env.RAZORPAY_TEST_KEY_ID.trim() : "";
+  const testSecret = typeof env.RAZORPAY_TEST_KEY_SECRET === "string" ? env.RAZORPAY_TEST_KEY_SECRET.trim() : "";
+  if (liveId && liveSecret) auths.push("Basic " + btoa(liveId + ":" + liveSecret));
+  if (testId && testSecret && !(liveId === testId && liveSecret === testSecret)) auths.push("Basic " + btoa(testId + ":" + testSecret));
 
   for (const row of rows) {
-    if (auth && row.razorpay_order_id) {
+    if (auths.length && row.razorpay_order_id) {
       try {
-        const res = await fetch("https://api.razorpay.com/v1/orders/" + encodeURIComponent(row.razorpay_order_id) + "/payments", {
-          headers: { Authorization: auth, Accept: "application/json" }
-        });
-        if (res.ok) {
-          const data = await res.json().catch(() => null);
+        let data = null;
+        for (const auth of auths) {
+          const res = await fetch("https://api.razorpay.com/v1/orders/" + encodeURIComponent(row.razorpay_order_id) + "/payments", {
+            headers: { Authorization: auth, Accept: "application/json" }
+          });
+          if (res.ok) { data = await res.json().catch(() => null); if (data) break; }
+        }
+        if (data) {
           const payments = Array.isArray(data?.items) ? data.items : [];
           const expectedPaise = Number(row.amount_rupees) * 100;
           const captured = payments.find((p) => p?.status === "captured" && Number(p?.amount) === expectedPaise);
