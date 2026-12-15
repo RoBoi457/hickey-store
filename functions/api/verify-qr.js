@@ -5,7 +5,34 @@ function json(data, status = 200) {
   });
 }
 
+function credentialPairs(env) {
+  const pairs = [];
+  const liveId = typeof env.RAZORPAY_KEY_ID === "string" ? env.RAZORPAY_KEY_ID.trim() : "";
+  const liveSecret = typeof env.RAZORPAY_KEY_SECRET === "string" ? env.RAZORPAY_KEY_SECRET.trim() : "";
+  const testId = typeof env.RAZORPAY_TEST_KEY_ID === "string" ? env.RAZORPAY_TEST_KEY_ID.trim() : "";
+  const testSecret = typeof env.RAZORPAY_TEST_KEY_SECRET === "string" ? env.RAZORPAY_TEST_KEY_SECRET.trim() : "";
+  if (liveId && liveSecret) pairs.push([liveId, liveSecret]);
+  if (testId && testSecret && !(liveId === testId && liveSecret === testSecret)) pairs.push([testId, testSecret]);
+  return pairs;
+}
+
+async function fetchQrAndPayments(qrCodeId, pairs) {
+  for (const [keyId, keySecret] of pairs) {
+    const authorization = "Basic " + btoa(keyId + ":" + keySecret);
+    const [qrResponse, paymentsResponse] = await Promise.all([
+      fetch("https://api.razorpay.com/v1/payments/qr_codes/" + encodeURIComponent(qrCodeId), { headers: { Authorization: authorization } }),
+      fetch("https://api.razorpay.com/v1/payments/qr_codes/" + encodeURIComponent(qrCodeId) + "/payments?count=100", { headers: { Authorization: authorization } })
+    ]);
+    const [qr, paymentList] = await Promise.all([qrResponse.json().catch(() => null), paymentsResponse.json().catch(() => null)]);
+    if (qrResponse.ok && paymentsResponse.ok && qr?.type === "upi_qr") {
+      return { qr, paymentList, authorization };
+    }
+  }
+  return null;
+}
+
 export async function onRequestPost({ request, env }) {
+<<<<<<< HEAD
   const razorpayPairs = [];
   const liveId = typeof env.RAZORPAY_KEY_ID === "string" ? env.RAZORPAY_KEY_ID.trim() : "";
   const liveSecret = typeof env.RAZORPAY_KEY_SECRET === "string" ? env.RAZORPAY_KEY_SECRET.trim() : "";
@@ -14,6 +41,10 @@ export async function onRequestPost({ request, env }) {
   if (liveId && liveSecret) razorpayPairs.push([liveId, liveSecret]);
   if (testId && testSecret && !(liveId === testId && liveSecret === testSecret)) razorpayPairs.push([testId, testSecret]);
   if (!razorpayPairs.length || !(env.DB || env.DB_STAGING)) {
+=======
+  const pairs = credentialPairs(env);
+  if (!pairs.length || !(env.DB || env.DB_STAGING)) {
+>>>>>>> origin/staging
     return json({ verified: false, error: "Payment verification is not configured." }, 503);
   }
 
@@ -28,17 +59,15 @@ export async function onRequestPost({ request, env }) {
     return json({ verified: false, error: "This payment QR is invalid." }, 400);
   }
 
+<<<<<<< HEAD
   const [razorpayKeyId, razorpayKeySecret] = razorpayPairs[0];
   const authorization = "Basic " + btoa(razorpayKeyId + ":" + razorpayKeySecret);
+=======
+>>>>>>> origin/staging
   try {
-    const [qrResponse, paymentsResponse] = await Promise.all([
-      fetch("https://api.razorpay.com/v1/payments/qr_codes/" + encodeURIComponent(qrCodeId), { headers: { Authorization: authorization } }),
-      fetch("https://api.razorpay.com/v1/payments/qr_codes/" + encodeURIComponent(qrCodeId) + "/payments?count=100", { headers: { Authorization: authorization } })
-    ]);
-    const [qr, paymentList] = await Promise.all([qrResponse.json(), paymentsResponse.json()]);
-    if (!qrResponse.ok || !paymentsResponse.ok || qr?.type !== "upi_qr") {
-      return json({ verified: false, error: "We couldn't read this payment QR." }, 502);
-    }
+    const found = await fetchQrAndPayments(qrCodeId, pairs);
+    if (!found) return json({ verified: false, error: "We couldn't read this payment QR." }, 502);
+    const { qr, paymentList } = found;
 
     const orderRef = qr.notes?.order_ref;
     if (typeof orderRef !== "string" || !orderRef.startsWith("HK-")) {
