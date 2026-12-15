@@ -41,6 +41,7 @@ async function ensureOrderColumns(db) {
 }
 
 function parseFilters(url) {
+  const category = url.searchParams.get("category") || "";
   const status = url.searchParams.get("status") || "";
   const delivery = url.searchParams.get("delivery") || "";
   const search = (url.searchParams.get("q") || "").trim().slice(0, 100);
@@ -54,7 +55,7 @@ function parseFilters(url) {
     throw new Error("Invalid delivery filter.");
   }
   if (!validDate(from) || !validDate(to)) throw new Error("Dates must use YYYY-MM-DD.");
-  return { status, delivery, search, from, to };
+  return { status, delivery, search, from, to, category };
 }
 
 function whereClause(filters) {
@@ -65,6 +66,13 @@ function whereClause(filters) {
   if (filters.delivery === "undelivered") { clauses.push("status = 'paid' AND COALESCE(delivered, 0) = 0"); }
   if (filters.from) { clauses.push("date(created_at) >= date(?)"); bindings.push(filters.from); }
   if (filters.to) { clauses.push("date(created_at) <= date(?)"); bindings.push(filters.to); }
+  if (filters.category === "keychains") {
+    clauses.push("items_json LIKE ?"); bindings.push('%"id":"kathor-clock"%');
+  } else if (filters.category === "stickers") {
+    clauses.push("items_json LIKE ?"); bindings.push('%"id":"stk-%');
+  } else if (filters.category === "custom") {
+    clauses.push("items_json LIKE ?"); bindings.push('%"id":"custom-sticker-%');
+  }
   if (filters.search) {
     const term = "%" + filters.search + "%";
     clauses.push("(order_ref LIKE ? OR customer_name LIKE ? OR customer_email LIKE ? OR phone LIKE ? OR delivery_address LIKE ?)");
@@ -77,6 +85,29 @@ function csvCell(value) {
   let text = value == null ? "" : String(value);
   if (/^[\\s]*[=+@\\-]/.test(text)) text = "'" + text;
   return '"' + text.replaceAll('"', '""') + '"';
+}
+
+const KEYCHAIN_IDS = new Set([
+  "kathor-clock", "pda", "submit-mode", "clock-it", "coke-paglu", "cooks",
+  "proxy-pass", "baddie", "kathor-land", "nonchalant", "two-friends",
+  "campus-cat-nap", "clinger-cat-club", "same-old-day"
+]);
+
+function orderCategories(itemsJson) {
+  try {
+    const items = JSON.parse(itemsJson || "[]");
+    if (!Array.isArray(items)) return [];
+    const cats = new Set();
+    for (const item of items) {
+      const id = String(item?.id || "");
+      if (id.startsWith("custom-sticker-")) cats.add("custom");
+      else if (KEYCHAIN_IDS.has(id)) cats.add("keychains");
+      else if (id.startsWith("stk-")) cats.add("stickers");
+    }
+    return [...cats];
+  } catch {
+    return [];
+  }
 }
 
 function itemSummary(itemsJson) {
@@ -231,7 +262,8 @@ export async function onRequestGet({ request, env }) {
 
     const orders = (listResult.results || []).map((order) => ({
       ...order,
-      items: itemSummary(order.items_json)
+      items: itemSummary(order.items_json),
+      categories: orderCategories(order.items_json)
     }));
     return json({
       orders,
