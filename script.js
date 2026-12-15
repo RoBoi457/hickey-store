@@ -1471,7 +1471,7 @@ function renderStickers(options = {}) {
     const meta = { subtitle: "Die-cut waterproof vinyl drops.", accent: getPackAccent(pack), paper: PACK_PAPERS[pack] || "#fffdf3" };
     const bannerImage = PACK_BANNER_IMAGES[pack] || "";
     const bannerMarkup = bannerImage
-      ? '<img class="pack-banner-img" src="' + bannerImage + '?v=' + (pack === "Superheroes" ? "ref12-rebuilt" : PACK_BANNER_IMG_VERSION) + '" alt="" width="3873" height="1050" loading="lazy" decoding="async" draggable="false">'
+      ? '<img class="pack-banner-img" src="' + bannerImage + '?v=' + (pack === "Superheroes" ? "ref13-original" : PACK_BANNER_IMG_VERSION) + '" alt="" width="3873" height="1050" loading="lazy" decoding="async" draggable="false">'
       : '<span class="pack-card-name" data-pack="' + escapeHtml(pack) + '">' + escapeHtml(pack) + '</span>';
 
     if (showAsCards) {
