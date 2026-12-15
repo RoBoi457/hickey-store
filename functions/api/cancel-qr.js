@@ -6,7 +6,14 @@ function json(data, status = 200) {
 }
 
 export async function onRequestPost({ request, env }) {
-  if (!env.RAZORPAY_TEST_KEY_ID || !env.RAZORPAY_TEST_KEY_SECRET || !(env.DB || env.DB_STAGING)) {
+  const razorpayPairs = [];
+  const liveId = typeof env.RAZORPAY_KEY_ID === "string" ? env.RAZORPAY_KEY_ID.trim() : "";
+  const liveSecret = typeof env.RAZORPAY_KEY_SECRET === "string" ? env.RAZORPAY_KEY_SECRET.trim() : "";
+  const testId = typeof env.RAZORPAY_TEST_KEY_ID === "string" ? env.RAZORPAY_TEST_KEY_ID.trim() : "";
+  const testSecret = typeof env.RAZORPAY_TEST_KEY_SECRET === "string" ? env.RAZORPAY_TEST_KEY_SECRET.trim() : "";
+  if (liveId && liveSecret) razorpayPairs.push([liveId, liveSecret]);
+  if (testId && testSecret && !(liveId === testId && liveSecret === testSecret)) razorpayPairs.push([testId, testSecret]);
+  if (!razorpayPairs.length || !(env.DB || env.DB_STAGING)) {
     return json({ cancelled: false, error: "Payment services are not configured." }, 503);
   }
   let body;
@@ -16,7 +23,8 @@ export async function onRequestPost({ request, env }) {
     return json({ cancelled: false, error: "This payment QR is invalid." }, 400);
   }
 
-  const authorization = "Basic " + btoa(env.RAZORPAY_TEST_KEY_ID + ":" + env.RAZORPAY_TEST_KEY_SECRET);
+  const [razorpayKeyId, razorpayKeySecret] = razorpayPairs[0];
+  const authorization = "Basic " + btoa(razorpayKeyId + ":" + razorpayKeySecret);
   try {
     const qrResponse = await fetch("https://api.razorpay.com/v1/payments/qr_codes/" + encodeURIComponent(qrCodeId), { headers: { Authorization: authorization } });
     const qr = await qrResponse.json();

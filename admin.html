@@ -96,7 +96,16 @@
     :root[data-theme="dark"] #close-email-modal {
       color: #e2e8f0;
     }
-  </style>
+  
+    .desk-nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+    .desk-nav button{border:1px solid var(--line);border-radius:999px;padding:10px 18px;background:rgba(255,255,255,.6);color:var(--ink);font-weight:750;box-shadow:0 6px 20px rgba(41,58,89,.05)}
+    .desk-nav button.is-active{background:var(--ink);color:#fff;border-color:transparent}
+    :root[data-theme="dark"] .desk-nav button{background:rgba(255,255,255,.06);color:#f0f4fc}
+    :root[data-theme="dark"] .desk-nav button.is-active{background:var(--red);color:#fff}
+    .desk-section[hidden]{display:none!important}
+    .section-title{font:22px Georgia,serif;margin:4px 0 2px}
+    .section-sub{color:var(--muted);font-size:12.5px;margin:0 0 14px}
+</style>
 </head>
 <body>
   <main class="shell">
@@ -115,6 +124,14 @@
         <div><p class="kicker">The small business command center</p><div class="brand">Hickey <span>order desk</span></div><p class="sub">Orders, payments and shipping details in one place.</p></div>
         <div class="top-right"><button id="theme-toggle" class="button" aria-label="Toggle dark mode" title="Toggle dark/light mode">🌙 Dark</button><button id="send-pending-followup" class="button">⏳ Pending reminders</button><button id="send-nudge" class="button">✉ Send nudge</button><button id="refresh" class="button">↻ Refresh</button><button id="logout" class="button">Lock desk</button></div>
       </header>
+      <nav class="desk-nav" id="desk-nav" aria-label="Order desk sections">
+        <button type="button" data-desk-tab="overview" class="is-active">Overview</button>
+        <button type="button" data-desk-tab="keychains">Keychains</button>
+        <button type="button" data-desk-tab="stickers">Stickers</button>
+        <button type="button" data-desk-tab="inbox">Inbox</button>
+        <button type="button" data-desk-tab="customers">Customers</button>
+      </nav>
+      <section class="desk-section" id="desk-overview">
       <div class="stats" style="grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));">
         <article class="stat glass"><div class="stat-label">Gross paid</div><div id="revenue" class="stat-value">—</div><div class="stat-note">Captured UPI orders</div></article>
         <article class="stat glass"><div class="stat-label">Keychains sold</div><div id="units-sold" class="stat-value">—</div><div class="stat-note">Paid pieces total</div></article>
@@ -128,14 +145,22 @@
         <div id="chart" class="chart" aria-label="Daily paid revenue chart"></div>
         <div id="chart-labels" class="chart-labels"></div>
       </section>
-
       <section id="low-stock-alert" class="glass hidden" style="margin-bottom: 16px; padding: 16px 22px; border: 1px solid rgba(243,38,73,.35); background: rgba(243,38,73,.09); border-radius: 20px;">
         <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
           <strong style="color: var(--red); font-size: 14px;">⚠️ Low Stock Alert (≤ 5 left):</strong>
           <span id="low-stock-list" style="font-size: 13px; font-weight: 600;"></span>
         </div>
       </section>
-
+    </section>
+<section class="desk-section" id="desk-keychains" hidden>
+      <div class="section-title">Keychains</div><p class="section-sub">Stock per design and keychain orders.</p>
+      <section id="low-stock-alert" class="glass hidden" style="margin-bottom: 16px; padding: 16px 22px; border: 1px solid rgba(243,38,73,.35); background: rgba(243,38,73,.09); border-radius: 20px;">
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <strong style="color: var(--red); font-size: 14px;">⚠️ Low Stock Alert (≤ 5 left):</strong>
+          <span id="low-stock-list" style="font-size: 13px; font-weight: 600;"></span>
+        </div>
+      </section>
+      <div id="orders-slot-keychains"></div>
       <section class="chart-card glass" style="margin-bottom: 16px;">
         <div class="chart-head" style="margin-bottom: 14px;">
           <div>
@@ -159,15 +184,14 @@
           <div id="designs-empty" class="empty hidden">No paid design orders yet.</div>
         </div>
       </section>
-
-      <section class="customers glass" style="margin-bottom:16px">
-        <div class="toolbar" style="justify-content:space-between">
-          <strong>Customer accounts</strong><span id="customer-count" style="color:var(--muted);font-size:12px"></span>
-        </div>
-        <p id="customer-error" class="error" style="padding:0 18px"></p>
-        <div class="table-wrap"><table style="min-width:690px"><thead><tr><th>Email</th><th>Account created</th><th>Orders</th><th>Last nudge</th></tr></thead><tbody id="customer-rows"></tbody></table><div id="customers-empty" class="empty hidden">No customer accounts yet.</div></div>
-      </section>
-            <!-- Customer messages & feedback inbox -->
+    </section>
+<section class="desk-section" id="desk-stickers" hidden>
+      <div class="section-title">Stickers</div><p class="section-sub">Sticker &amp; custom-sticker orders with uploaded artwork attached.</p>
+      <div id="orders-slot-stickers"></div>
+    </section>
+<section class="desk-section" id="desk-inbox" hidden>
+      <div class="section-title">Inbox</div><p class="section-sub">Messages, suggestions, feedback and custom design requests.</p>
+      <!-- Customer messages & feedback inbox -->
       <section class="chart-card glass" style="margin-bottom: 24px;">
         <div class="chart-head" style="margin-bottom: 14px;">
           <div>
@@ -192,8 +216,18 @@
           <div id="messages-empty" class="empty">No customer messages yet. When customers use the chat/feedback option on your site, their notes appear right here.</div>
         </div>
       </section>
-
-      <section class="orders glass">
+    </section>
+<section class="desk-section" id="desk-customers" hidden>
+      <div class="section-title">Customers</div><p class="section-sub">Accounts, order history and follow-up nudges.</p>
+      <section class="customers glass" style="margin-bottom:16px">
+        <div class="toolbar" style="justify-content:space-between">
+          <strong>Customer accounts</strong><span id="customer-count" style="color:var(--muted);font-size:12px"></span>
+        </div>
+        <p id="customer-error" class="error" style="padding:0 18px"></p>
+        <div class="table-wrap"><table style="min-width:690px"><thead><tr><th>Email</th><th>Account created</th><th>Orders</th><th>Last nudge</th></tr></thead><tbody id="customer-rows"></tbody></table><div id="customers-empty" class="empty hidden">No customer accounts yet.</div></div>
+      </section>
+    </section>
+<section class="orders glass">
         <div class="toolbar">
           <input id="search" class="input search" type="search" placeholder="Search name, email, phone, address or order ref">
           <select id="status-filter" class="input" aria-label="Filter by payment status"><option value="">Every status</option><option value="paid">Paid</option><option value="pending">Pending</option><option value="cancelled">Cancelled</option><option value="expired">Expired</option></select>
@@ -201,12 +235,14 @@
           <input id="from" class="input" type="date" aria-label="From date">
           <input id="to" class="input" type="date" aria-label="To date">
           <button id="apply" class="button">Filter</button>
+          <select id="category-filter" class="input" aria-label="Filter by category"><option value="">All categories</option><option value="keychains">Keychains</option><option value="stickers">Stickers</option><option value="custom">Custom stickers</option></select>
           <button id="export" class="button primary">Download CSV</button>
         </div>
         <p id="app-error" class="error" style="padding:0 18px"></p>
         <div class="table-wrap"><table><thead><tr><th>Order</th><th>Customer & shipping</th><th>Items</th><th>Amount</th><th>Status</th><th>Delivered</th><th>Email confirmation</th><th>Payment reference</th></tr></thead><tbody id="rows"></tbody></table><div id="empty" class="empty hidden">No orders match these filters.</div></div>
         <div class="pager"><span id="page-label">—</span><div><button id="prev" class="button">← Previous</button> <button id="next" class="button">Next →</button></div></div>
       </section>
+
     </section>
   
     <!-- Sent Email Modal -->
@@ -254,7 +290,18 @@
         const tr=document.createElement("tr");
         const ref=cell("td",order.order_ref,"ref");ref.append(cell("small",new Date(order.created_at+"Z").toLocaleString("en-IN")));
         const who=cell("td",order.customer_name);if(order.customer_email)who.append(cell("small",order.customer_email));who.append(cell("small",order.phone));who.append(cell("small",order.delivery_address));
-        const items=cell("td",order.items);items.style.maxWidth="260px";
+        const items=cell("td",order.items);items.style.maxWidth="300px";
+        const cats=order.categories||[];
+        if(cats.length){
+          const badgeRow=document.createElement("div"); badgeRow.style.cssText="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:5px;";
+          cats.forEach((c)=>{
+            const b=document.createElement("span");
+            b.textContent=c==="keychains"?"KEYCHAIN":(c==="custom"?"★ CUSTOM":"STICKER");
+            b.style.cssText="padding:2px 8px;border-radius:999px;font-size:9.5px;font-weight:800;letter-spacing:.06em;"+(c==="custom"?"background:#7c3aed;color:#fff;":c==="keychains"?"background:#ffe9f2;color:#b5179e;":"background:#e3f2fd;color:#1565c0;");
+            badgeRow.append(b);
+          });
+          items.prepend(badgeRow);
+        }
         let artworkFiles=[];
         try{ artworkFiles=JSON.parse(order.artwork_json||"[]"); }catch(_){}
         if(Array.isArray(artworkFiles)&&artworkFiles.length){
@@ -521,7 +568,28 @@
       }catch(error){$("app-error").textContent=error.message;if(error.message==="Admin access required.")lock();}
       finally{$("app").classList.remove("loading");}
     }
-    function applyFilters(){activeFilters={q:$("search").value.trim(),status:$("status-filter").value,delivery:$("delivery-filter").value,from:$("from").value,to:$("to").value};page=1;load();}
+    function applyFilters(){activeFilters={q:$("search").value.trim(),status:$("status-filter").value,delivery:$("delivery-filter").value,category:$("category-filter")?.value||"",from:$("from").value,to:$("to").value};page=1;load();}
+    let activeDeskTab="overview";
+    function showDeskSection(tab){
+      activeDeskTab=tab;
+      document.querySelectorAll("[data-desk-tab]").forEach(b=>b.classList.toggle("is-active",b.dataset.deskTab===tab));
+      ["overview","keychains","stickers","inbox","customers"].forEach(name=>{
+        const el=document.getElementById("desk-"+name);
+        if(el) el.hidden = name!==tab;
+      });
+      const ordersEl=document.querySelector(".orders");
+      const slotKey=document.getElementById("orders-slot-keychains");
+      const slotStickers=document.getElementById("orders-slot-stickers");
+      if(ordersEl){
+        if(tab==="keychains"&&slotKey) slotKey.prepend(ordersEl);
+        else if(tab==="stickers"&&slotStickers) slotStickers.prepend(ordersEl);
+        else if(tab==="overview"&&slotKey) slotKey.prepend(ordersEl);
+      }
+      if(tab==="keychains"&&$("category-filter")){ $("category-filter").value="keychains"; applyFilters(); }
+      else if(tab==="stickers"&&$("category-filter")){ $("category-filter").value="stickers"; applyFilters(); }
+    }
+    document.querySelectorAll("[data-desk-tab]").forEach(b=>b.addEventListener("click",()=>showDeskSection(b.dataset.deskTab)));
+    $("category-filter")?.addEventListener("change",applyFilters);
     function unlock(value){token=value;sessionStorage.setItem("hickey-admin-token",token);$("login").classList.add("hidden");$("app").classList.remove("hidden");load();}
     function lock(){token="";sessionStorage.removeItem("hickey-admin-token");$("app").classList.add("hidden");$("login").classList.remove("hidden");$("token").value="";}
     $("login-form").addEventListener("submit",async e=>{e.preventDefault();const value=$("token").value.trim();token=value;try{await request("/api/admin/orders?page=1");sessionStorage.setItem("hickey-admin-token",token);$("login").classList.add("hidden");$("app").classList.remove("hidden");load();}catch(error){token="";$("login-error").textContent=error.message;}});
