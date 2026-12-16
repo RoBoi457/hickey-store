@@ -1,4 +1,5 @@
 import { ensureAuthSchema } from "../../_auth.js";
+import { isAdminAuthorized } from "../../_security.js";
 
 const SUPPORT_EMAIL = "support.hickey@gmail.com";
 const SUPPORT_CONTACTS = "Prabhu: +91 89564 42297 | Chaitanya: +91 87073 12125 | Rohan: +91 86608 50435 | Naman Navlani: +91 87707 94490 | Harjaap: +91 70153 38429 | support.hickey@gmail.com";
@@ -14,18 +15,6 @@ function json(data, status = 200) {
   });
 }
 
-function isAuthorized(request, env) {
-  const expected = typeof env.ADMIN_TOKEN === "string" ? env.ADMIN_TOKEN : "";
-  const supplied = request.headers.get("Authorization") || "";
-  const prefix = "Bearer ";
-  if (expected.length < 32 || !supplied.startsWith(prefix)) return false;
-  const actual = supplied.slice(prefix.length);
-  let difference = expected.length ^ actual.length;
-  for (let i = 0; i < Math.max(expected.length, actual.length); i += 1) {
-    difference |= (expected.charCodeAt(i) || 0) ^ (actual.charCodeAt(i) || 0);
-  }
-  return difference === 0;
-}
 
 function buildNudgeEmail(hasCart) {
   const waiting = hasCart ? "Your hickey has been sitting here waiting for you. (We all saw that 🫣)" : "Your hickeys have been sitting here waiting for you. (We all saw that 🫣)";
@@ -63,7 +52,7 @@ async function sendNudge(env, recipient, message) {
 }
 
 export async function onRequestPost({ request, env }) {
-  if (!isAuthorized(request, env)) return json({ error: "Admin access required." }, 401);
+  if (!isAdminAuthorized(request, env)) return json({ error: "Admin access required." }, 401);
   if (!(env.DB || env.DB_STAGING)) return json({ error: "The account database is not connected." }, 503);
   try {
     await ensureAuthSchema(env);

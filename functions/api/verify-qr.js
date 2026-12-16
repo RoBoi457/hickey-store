@@ -1,39 +1,24 @@
+import { getAuthenticatedUser, sameOriginRequest } from "../_auth.js";
+import { razorpayCredentialPairs, verifyQrPayment } from "../_security.js";
+
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
     status,
-    headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" }
+    headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store, private", "X-Content-Type-Options": "nosniff" }
   });
 }
 
-function credentialPairs(env) {
-  const pairs = [];
-  const liveId = typeof env.RAZORPAY_KEY_ID === "string" ? env.RAZORPAY_KEY_ID.trim() : "";
-  const liveSecret = typeof env.RAZORPAY_KEY_SECRET === "string" ? env.RAZORPAY_KEY_SECRET.trim() : "";
-  const testId = typeof env.RAZORPAY_TEST_KEY_ID === "string" ? env.RAZORPAY_TEST_KEY_ID.trim() : "";
-  const testSecret = typeof env.RAZORPAY_TEST_KEY_SECRET === "string" ? env.RAZORPAY_TEST_KEY_SECRET.trim() : "";
-  if (liveId && liveSecret) pairs.push([liveId, liveSecret]);
-  if (testId && testSecret && !(liveId === testId && liveSecret === testSecret)) pairs.push([testId, testSecret]);
-  return pairs;
-}
-
-async function fetchQrAndPayments(qrCodeId, pairs) {
-  for (const [keyId, keySecret] of pairs) {
-    const authorization = "Basic " + btoa(keyId + ":" + keySecret);
-    const [qrResponse, paymentsResponse] = await Promise.all([
-      fetch("https://api.razorpay.com/v1/payments/qr_codes/" + encodeURIComponent(qrCodeId), { headers: { Authorization: authorization } }),
-      fetch("https://api.razorpay.com/v1/payments/qr_codes/" + encodeURIComponent(qrCodeId) + "/payments?count=100", { headers: { Authorization: authorization } })
-    ]);
-    const [qr, paymentList] = await Promise.all([qrResponse.json().catch(() => null), paymentsResponse.json().catch(() => null)]);
-    if (qrResponse.ok && paymentsResponse.ok && qr?.type === "upi_qr") {
-      return { qr, paymentList, authorization };
-    }
-  }
-  return null;
-}
-
 export async function onRequestPost({ request, env }) {
-  const pairs = credentialPairs(env);
-  if (!pairs.length || !(env.DB || env.DB_STAGING)) {
+  if (!sameOriginRequest(request)) return json({ verified: false, error: "Request origin could not be verified." }, 403);
+  if (!(env.DB || env.DB_STAGING)) {
+    return json({ verified: false, error: "Payment verification is not configured." }, 503);
+  }
+  let user;
+  try { user = await getAuthenticatedUser(request, env); }
+  catch { return json({ verified: false, error: "Account storage is not ready. Apply migration 0004_customer_accounts.sql." }, 503); }
+  if (!user) return json({ verified: false, error: "Sign in to confirm this payment." }, 401);
+  const pairs = razorpayCredentialPairs(env);
+  if (!pairs.length) {
     return json({ verified: false, error: "Payment verification is not configured." }, 503);
   }
 
@@ -49,7 +34,7 @@ export async function onRequestPost({ request, env }) {
   }
 
   try {
-    const found = await fetchQrAndPayments(qrCodeId, pairs);
+    const found = await verifyQrPayment(env, qrCodeId);
     if (!found) return json({ verified: false, error: "We couldn't read this payment QR." }, 502);
     const { qr, paymentList } = found;
 
@@ -57,9 +42,12 @@ export async function onRequestPost({ request, env }) {
     if (typeof orderRef !== "string" || !orderRef.startsWith("HK-")) {
       return json({ verified: false, error: "This QR is not attached to a Hickey order." }, 400);
     }
-    const storedOrder = await (env.DB || env.DB_STAGING).prepare("SELECT order_ref, amount_rupees, status FROM orders WHERE order_ref = ? AND payment_method = 'upi'")
+    const storedOrder = await (env.DB || env.DB_STAGING).prepare("SELECT order_ref, amount_rupees, status, user_id FROM orders WHERE order_ref = ? AND payment_method = 'upi'")
       .bind(orderRef)
       .first();
+    if (storedOrder && storedOrder.user_id && storedOrder.user_id !== user.id) {
+      return json({ verified: false, error: "This order belongs to a different account." }, 403);
+    }
     if (!storedOrder || storedOrder.amount_rupees * 100 !== qr.payment_amount) {
       return json({ verified: false, error: "The QR amount does not match the Hickey order." }, 400);
     }

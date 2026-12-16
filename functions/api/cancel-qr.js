@@ -1,24 +1,24 @@
+import { getAuthenticatedUser, sameOriginRequest } from "../_auth.js";
+import { razorpayCredentialPairs, verifyQrPayment } from "../_security.js";
+
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
     status,
-    headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" }
+    headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store, private", "X-Content-Type-Options": "nosniff" }
   });
 }
 
-function credentialPairs(env) {
-  const pairs = [];
-  const liveId = typeof env.RAZORPAY_KEY_ID === "string" ? env.RAZORPAY_KEY_ID.trim() : "";
-  const liveSecret = typeof env.RAZORPAY_KEY_SECRET === "string" ? env.RAZORPAY_KEY_SECRET.trim() : "";
-  const testId = typeof env.RAZORPAY_TEST_KEY_ID === "string" ? env.RAZORPAY_TEST_KEY_ID.trim() : "";
-  const testSecret = typeof env.RAZORPAY_TEST_KEY_SECRET === "string" ? env.RAZORPAY_TEST_KEY_SECRET.trim() : "";
-  if (liveId && liveSecret) pairs.push([liveId, liveSecret]);
-  if (testId && testSecret && !(liveId === testId && liveSecret === testSecret)) pairs.push([testId, testSecret]);
-  return pairs;
-}
-
 export async function onRequestPost({ request, env }) {
-  const pairs = credentialPairs(env);
-  if (!pairs.length || !(env.DB || env.DB_STAGING)) {
+  if (!sameOriginRequest(request)) return json({ cancelled: false, error: "Request origin could not be verified." }, 403);
+  if (!(env.DB || env.DB_STAGING)) {
+    return json({ cancelled: false, error: "Payment services are not configured." }, 503);
+  }
+  let user;
+  try { user = await getAuthenticatedUser(request, env); }
+  catch { return json({ cancelled: false, error: "Account storage is not ready. Apply migration 0004_customer_accounts.sql." }, 503); }
+  if (!user) return json({ cancelled: false, error: "Sign in to cancel this payment." }, 401);
+  const pairs = razorpayCredentialPairs(env);
+  if (!pairs.length) {
     return json({ cancelled: false, error: "Payment services are not configured." }, 503);
   }
   let body;
@@ -29,21 +29,18 @@ export async function onRequestPost({ request, env }) {
   }
 
   try {
-    let qr = null;
-    let authorization = null;
-    for (const [keyId, keySecret] of pairs) {
-      const auth = "Basic " + btoa(keyId + ":" + keySecret);
-      const qrResponse = await fetch("https://api.razorpay.com/v1/payments/qr_codes/" + encodeURIComponent(qrCodeId), { headers: { Authorization: auth } });
-      const candidate = await qrResponse.json().catch(() => null);
-      if (qrResponse.ok && candidate?.type === "upi_qr") { qr = candidate; authorization = auth; break; }
-    }
-    if (!qr || !authorization) return json({ cancelled: false, error: "We couldn't identify this payment QR." }, 400);
+    const found = await verifyQrPayment(env, qrCodeId);
+    if (!found) return json({ cancelled: false, error: "We couldn't identify this payment QR." }, 400);
+    const { qr, authorization } = found;
 
     const orderRef = qr.notes?.order_ref;
     if (typeof orderRef !== "string") return json({ cancelled: false, error: "We couldn't identify this payment QR." }, 400);
-    const storedOrder = await (env.DB || env.DB_STAGING).prepare("SELECT order_ref, status FROM orders WHERE order_ref = ? AND payment_method = 'upi'")
+    const storedOrder = await (env.DB || env.DB_STAGING).prepare("SELECT order_ref, status, user_id FROM orders WHERE order_ref = ? AND payment_method = 'upi'")
       .bind(orderRef)
       .first();
+    if (storedOrder && storedOrder.user_id && storedOrder.user_id !== user.id) {
+      return json({ cancelled: false, error: "This order belongs to a different account." }, 403);
+    }
     if (!storedOrder) return json({ cancelled: false, error: "This QR is not attached to a Hickey order." }, 404);
     if (storedOrder.status === "paid") return json({ cancelled: false, paid: true, orderRef });
     if (storedOrder.status !== "pending") return json({ cancelled: true });

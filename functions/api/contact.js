@@ -1,4 +1,4 @@
-import { ensureAuthSchema, getAuthenticatedUser, jsonResponse, normalizeEmail, sameOriginRequest } from "../_auth.js";
+import { claimRateLimit, ensureAuthSchema, getAuthenticatedUser, jsonResponse, normalizeEmail, requestIp, sameOriginRequest } from "../_auth.js";
 
 export async function onRequestPost({ request, env }) {
   if (!sameOriginRequest(request)) return jsonResponse({ error: "Request origin could not be verified." }, 403);
@@ -6,9 +6,15 @@ export async function onRequestPost({ request, env }) {
 
   let body;
   try {
+    if (Number(request.headers.get("Content-Length") || 0) > 3200000) return jsonResponse({ error: "Request is too large." }, 413);
     body = await request.json();
   } catch {
     return jsonResponse({ error: "Please enter your message." }, 400);
+  }
+
+  const ip = requestIp(request);
+  if (ip && !(await claimRateLimit(env.DB || env.DB_STAGING, "contact:" + ip, 10, 3600))) {
+    return jsonResponse({ error: "Too many messages from this network. Please try again later." }, 429);
   }
 
   const message = typeof body?.message === "string" ? body.message.trim() : "";
@@ -26,14 +32,20 @@ export async function onRequestPost({ request, env }) {
   const type = typeof body?.type === "string" ? body.type.slice(0, 40) : "suggestion";
   const quantity = typeof body?.quantity === "string" ? body.quantity.trim().slice(0, 50) : "";
   const context = ["stickers", "keychains"].includes(body?.context) ? body.context : "";
+  const allowedImageTypes = new Set(["image/jpeg", "image/png", "image/webp"]);
   const attachments = (Array.isArray(body?.attachments) ? body.attachments : [])
     .slice(0, 4)
-    .filter((a) => a && typeof a.dataUrl === "string" && a.dataUrl.startsWith("data:image/") && a.dataUrl.length <= 700000)
-    .map((a) => ({
-      name: typeof a.name === "string" ? a.name.slice(0, 100) : "image.jpg",
-      type: typeof a.type === "string" ? a.type.slice(0, 40) : "image/jpeg",
-      dataUrl: a.dataUrl
-    }));
+    .filter((a) => a && typeof a.dataUrl === "string" && a.dataUrl.length <= 700000 &&
+      /^data:(image\/(?:jpeg|png|webp));base64,[a-z0-9+/=\s]+$/i.test(a.dataUrl) &&
+      allowedImageTypes.has(String(a.type || "").toLowerCase()))
+    .map((a) => {
+      const mime = a.dataUrl.slice(5, a.dataUrl.indexOf(";")).toLowerCase();
+      return {
+        name: typeof a.name === "string" ? a.name.slice(0, 100) : "image.jpg",
+        type: mime,
+        dataUrl: a.dataUrl
+      };
+    });
   const storedMessage = context ? `${message}\n[via ${context} custom]` : message;
 
   try {

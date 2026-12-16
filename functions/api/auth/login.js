@@ -1,6 +1,6 @@
 import {
-  ensureAuthSchema, hashPassword, issueSession, jsonResponse,
-  normalizeEmail, PASSWORD_ITERATIONS, sameOriginRequest, equalHex
+  claimRateLimit, ensureAuthSchema, hashPassword, issueSession, jsonResponse,
+  normalizeEmail, PASSWORD_ITERATIONS, requestIp, sameOriginRequest, equalHex
 } from "../../_auth.js";
 
 const DUMMY_SALT = "1a2b3c4d5e6f708192a3b4c5d6e7f809";
@@ -17,7 +17,14 @@ export async function onRequestPost({ request, env }) {
     return jsonResponse({ error: "Enter your email or username and password." }, 400);
   }
 
+  const ip = requestIp(request);
+  if (ip && !(await claimRateLimit(env.DB || env.DB_STAGING, "login-ip:" + ip, 20, 900))) {
+    return jsonResponse({ error: "Too many sign-in attempts from this network. Please try again later." }, 429);
+  }
   const identifier = normalizeEmail(body?.email || body?.identifier || "");
+  if (identifier && !(await claimRateLimit(env.DB || env.DB_STAGING, "login-account:" + identifier, 10, 900))) {
+    return jsonResponse({ error: "Too many sign-in attempts for this account. Please try again later." }, 429);
+  }
   const password = typeof body?.password === "string" ? body.password : "";
   if (identifier.length < 2 || identifier.length > 254 || password.length < 1 || password.length > 128) {
     return jsonResponse({ error: "Email/username or password is incorrect." }, 401);

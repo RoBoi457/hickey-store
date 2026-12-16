@@ -185,8 +185,12 @@ export async function deleteUserByEmail(db, email) {
 
 export function sameOriginRequest(request) {
   const origin = request.headers.get("Origin");
-  if (!origin) return true;
-  return origin === new URL(request.url).origin;
+  if (!origin) return false;
+  try {
+    return origin === new URL(request.url).origin;
+  } catch {
+    return false;
+  }
 }
 
 export function randomHex(byteLength) {
