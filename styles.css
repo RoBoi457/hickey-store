@@ -4204,9 +4204,26 @@ html.motion-ready .sticker-category-group.st-category-visible .sticker-card {
   .promo-tile { min-height: 292px; padding: 18px 18px 14px; }
 }
 @media (max-width: 760px) {
-  .promo-tiles { grid-template-columns: 1fr; gap: 14px; }
-  .promo-tile { min-height: 272px; }
-  .promo-title { font-size: 30px; }
+  .promo-tiles {
+    display: flex;
+    gap: 12px;
+    margin-inline: -18px;
+    padding: 2px 18px 10px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: 18px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .promo-tiles::-webkit-scrollbar { display: none; }
+  .promo-tile {
+    flex: 0 0 84%;
+    scroll-snap-align: start;
+    min-height: 252px;
+    padding: 18px 18px 14px;
+  }
+  .promo-title { font-size: 28px; }
+  .promo-visual { min-height: 104px; }
 }
 
 /* Smart search */
@@ -4558,6 +4575,7 @@ html.motion-ready .sticker-category-group.st-category-visible .sticker-card {
     max-width: calc(100vw - 252px);
   }
   .sticky-pack-bar.is-visible { transform: none; }
+  .sticky-pack-bar.is-visible.is-nav-hidden { opacity: 0; visibility: hidden; transform: translateY(-8px); pointer-events: none; }
   .sticky-pack-filters { max-width: 100%; width: 100%; justify-content: flex-start; padding: 4px; gap: 4px; }
   .sticky-pack-filters .pack-pill { min-height: 30px; padding: 0 9px; font-size: 11.5px; gap: 4px; }
   .sticky-pack-filters .pack-pill span { min-width: 19px; height: 17px; padding: 0 4px; font-size: 9.5px; }

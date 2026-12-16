@@ -1989,9 +1989,11 @@ window.addEventListener("scroll", () => {
     if (current < 40 || current < lastScrollY - 6) {
       nav.classList.remove("nav-away");
       document.getElementById("theme-housing")?.classList.remove("nav-away");
+      document.getElementById("sticky-pack-bar")?.classList.remove("is-nav-hidden");
     } else if (current > lastScrollY + 8 && current > 150) {
       nav.classList.add("nav-away");
       document.getElementById("theme-housing")?.classList.add("nav-away");
+      document.getElementById("sticky-pack-bar")?.classList.add("is-nav-hidden");
     }
     lastScrollY = current;
     updateCloudParallax();
