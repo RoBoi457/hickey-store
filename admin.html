@@ -224,7 +224,7 @@
           <strong>Customer accounts</strong><span id="customer-count" style="color:var(--muted);font-size:12px"></span>
         </div>
         <p id="customer-error" class="error" style="padding:0 18px"></p>
-        <div class="table-wrap"><table style="min-width:690px"><thead><tr><th>Email</th><th>Account created</th><th>Orders</th><th>Last nudge</th></tr></thead><tbody id="customer-rows"></tbody></table><div id="customers-empty" class="empty hidden">No customer accounts yet.</div></div>
+        <div class="table-wrap"><table style="min-width:690px"><thead><tr><th>Email</th><th>Account created</th><th>Orders</th><th>Last nudge</th><th></th></tr></thead><tbody id="customer-rows"></tbody></table><div id="customers-empty" class="empty hidden">No customer accounts yet.</div></div>
       </section>
     </section>
 <section class="orders glass">
@@ -438,7 +438,23 @@
         const nudge = cell("td", customer.last_nudged_at ? kind + " · " + new Date(customer.last_nudged_at + "Z").toLocaleString("en-IN") : "—");
         nudge.style.color = customer.last_nudged_at ? "var(--muted)" : "var(--muted)";
         nudge.style.fontSize = "12px";
-        for (const value of [email, created, orders, nudge]) tr.append(value);
+        const action = cell("td", "");
+        const delBtn = document.createElement("button");
+        delBtn.type = "button"; delBtn.className = "button"; delBtn.textContent = "Delete";
+        delBtn.style.cssText = "padding:6px 12px;font-size:11.5px;color:#c81e3a;border-color:rgba(200,30,58,.35);";
+        delBtn.addEventListener("click", async () => {
+          if (!confirm("Delete account " + customer.email + "? This removes the account, their sessions and saved basket. Orders are kept.")) return;
+          delBtn.disabled = true; delBtn.textContent = "Deleting…";
+          try {
+            await request("/api/admin/users", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: customer.email }) });
+            tr.remove();
+          } catch (err) {
+            $("customer-error").textContent = err.message;
+            delBtn.disabled = false; delBtn.textContent = "Delete";
+          }
+        });
+        action.append(delBtn);
+        for (const value of [email, created, orders, nudge, action]) tr.append(value);
         rows.append(tr);
       }
     }

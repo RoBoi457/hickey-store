@@ -134,6 +134,55 @@ export function validEmail(value) {
     /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 }
 
+const DISPOSABLE_EMAIL_DOMAINS = new Set([
+  "example.com", "example.org", "example.net", "test.com", "test.org",
+  "mailinator.com", "guerrillamail.com", "10minutemail.com", "tempmail.com", "yopmail.com"
+]);
+
+export function isDisposableEmail(email) {
+  const normalized = normalizeEmail(email);
+  const domain = normalized.split("@")[1] || "";
+  if (DISPOSABLE_EMAIL_DOMAINS.has(domain)) return true;
+  const local = normalized.split("@")[0] || "";
+  return /probe|bot|qa\.|test\.|hickey$/.test(local) && domain !== "iimrohtak.ac.in";
+}
+
+export function requestIp(request) {
+  return (request.headers.get("CF-Connecting-IP") || request.headers.get("x-forwarded-for") || "").split(",")[0].trim();
+}
+
+export async function claimRateLimit(db, key, limit, windowSeconds) {
+  if (!db || !key) return true;
+  const now = Math.floor(Date.now() / 1000);
+  const windowStart = now - (now % windowSeconds);
+  try {
+    await db.prepare(
+      "CREATE TABLE IF NOT EXISTS rate_limits (rate_key TEXT PRIMARY KEY, window_start INTEGER NOT NULL, count INTEGER NOT NULL)"
+    ).run();
+    const row = await db.prepare("SELECT count FROM rate_limits WHERE rate_key = ? AND window_start = ?")
+      .bind(key, windowStart).first();
+    const count = Number(row?.count || 0);
+    if (count >= limit) return false;
+    await db.prepare(
+      "INSERT INTO rate_limits (rate_key, window_start, count) VALUES (?, ?, 1) " +
+      "ON CONFLICT(rate_key) DO UPDATE SET count = count + 1, window_start = excluded.window_start"
+    ).bind(key, windowStart).run();
+    return true;
+  } catch {
+    return true;
+  }
+}
+
+export async function deleteUserByEmail(db, email) {
+  const normalized = normalizeEmail(email);
+  const user = await db.prepare("SELECT id FROM users WHERE email = ?").bind(normalized).first();
+  if (!user) return false;
+  await db.prepare("DELETE FROM cart_items WHERE user_id = ?").bind(user.id).run();
+  await db.prepare("DELETE FROM sessions WHERE user_id = ?").bind(user.id).run();
+  await db.prepare("DELETE FROM users WHERE id = ?").bind(user.id).run();
+  return true;
+}
+
 export function sameOriginRequest(request) {
   const origin = request.headers.get("Origin");
   if (!origin) return true;

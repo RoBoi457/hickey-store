@@ -1,6 +1,6 @@
 import {
-  ensureAuthSchema, hashPassword, issueSession, jsonResponse,
-  normalizeEmail, PASSWORD_ITERATIONS, randomHex, sameOriginRequest, validEmail
+  claimRateLimit, ensureAuthSchema, hashPassword, isDisposableEmail, issueSession, jsonResponse,
+  normalizeEmail, PASSWORD_ITERATIONS, randomHex, requestIp, sameOriginRequest, validEmail
 } from "../../_auth.js";
 
 export async function onRequestPost({ request, env }) {
@@ -19,6 +19,13 @@ export async function onRequestPost({ request, env }) {
   const email = normalizeEmail(body?.email);
   const password = typeof body?.password === "string" ? body.password : "";
   if (!validEmail(email)) return jsonResponse({ error: "Enter a valid email address." }, 400);
+  if (isDisposableEmail(email)) {
+    return jsonResponse({ error: "Enter a real email address to create your account." }, 400);
+  }
+  const ip = requestIp(request);
+  if (ip && !(await claimRateLimit(env.DB || env.DB_STAGING, "register:" + ip, 5, 3600))) {
+    return jsonResponse({ error: "Too many account attempts from this network. Please try again in an hour." }, 429);
+  }
   const name = rawName.length >= 2 ? rawName.slice(0, 100) : email.split("@")[0];
   if (password.length < 6 || password.length > 128) {
     return jsonResponse({ error: "Use a password between 6 and 128 characters." }, 400);
