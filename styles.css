@@ -2714,17 +2714,13 @@ html.motion-ready .sticker-category-group.st-category-visible .sticker-card {
 
 @media (max-width: 760px) {
   .collection-bar-wrap {
-    display: block;
+    display: flex;
+    justify-content: center;
     width: 100%;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    margin-right: -18px;
-    padding-right: 18px;
+    overflow: visible;
   }
-  .collection-bar-wrap::-webkit-scrollbar { display: none; }
-  .collection-bar { width: max-content; min-width: 100%; justify-content: flex-start; }
-  .collection-tab { flex: 0 0 auto; min-width: 126px; }
+  .collection-bar { width: 100%; justify-content: space-between; }
+  .collection-tab { flex: 1 1 0; min-width: 0; }
 
   .custom-pack-head { align-items: flex-start; }
   .custom-pack-head p { margin-top: 6px; }
@@ -2764,7 +2760,7 @@ html.motion-ready .sticker-category-group.st-category-visible .sticker-card {
   .sticker-add-menu button small { font-size: 10px; line-height: 1.2; }
 }
 @media (max-width: 380px) {
-  .collection-tab { min-width: 118px; }
+  .collection-tab { min-width: 0; }
   .custom-pack-slot { flex-basis: 68px; min-height: 68px; }
   .featured-pack-card { flex-basis: min(84vw, 230px); }
 }
