@@ -1,3 +1,4 @@
+import { isAdminAuthorized } from "../../_security.js";
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
     status,
@@ -9,19 +10,6 @@ function json(data, status = 200) {
   });
 }
 
-function isAuthorized(request, env) {
-  const expected = typeof env.ADMIN_TOKEN === "string" ? env.ADMIN_TOKEN : "";
-  const supplied = request.headers.get("Authorization") || "";
-  const prefix = "Bearer ";
-  if (expected.length < 32 || !supplied.startsWith(prefix)) return false;
-  const actual = supplied.slice(prefix.length);
-  let difference = expected.length ^ actual.length;
-  const max = Math.max(expected.length, actual.length);
-  for (let i = 0; i < max; i += 1) {
-    difference |= (expected.charCodeAt(i) || 0) ^ (actual.charCodeAt(i) || 0);
-  }
-  return difference === 0;
-}
 
 async function ensureOrderColumns(db) {
   const alters = [
@@ -122,7 +110,7 @@ function itemSummary(itemsJson) {
 }
 
 export async function onRequestGet({ request, env }) {
-  if (!isAuthorized(request, env)) return json({ error: "Admin access required." }, 401);
+  if (!isAdminAuthorized(request, env)) return json({ error: "Admin access required." }, 401);
   if (!(env.DB || env.DB_STAGING)) return json({ error: "The orders database is not connected." }, 503);
 
   let filters;
@@ -287,7 +275,7 @@ export async function onRequestGet({ request, env }) {
 }
 
 export async function onRequestPatch({ request, env }) {
-  if (!isAuthorized(request, env)) return json({ error: "Admin access required." }, 401);
+  if (!isAdminAuthorized(request, env)) return json({ error: "Admin access required." }, 401);
   if (!(env.DB || env.DB_STAGING)) return json({ error: "The orders database is not connected." }, 503);
 
   let body;

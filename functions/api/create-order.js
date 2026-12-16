@@ -1,4 +1,4 @@
-import { getAuthenticatedUser, sameOriginRequest } from "../_auth.js";
+import { claimRateLimit, getAuthenticatedUser, requestIp, sameOriginRequest } from "../_auth.js";
 import { CATALOG as catalog, FEATURED_PACK_DESIGNS, stickerUnitPrice } from "../_catalog.js";
 import { computeInventory } from "../_inventory.js";
 
@@ -7,7 +7,8 @@ const soldOutProductIds = new Set(["kathor-clock", "cooks", "proxy-pass"]);
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
     status,
-    headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" }
+    headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store, private",
+    "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer", "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=()", "X-Frame-Options": "DENY", "Strict-Transport-Security": "max-age=31536000; includeSubDomains" }
   });
 }
 
@@ -20,6 +21,13 @@ export async function onRequestPost({ request, env }) {
   try { user = await getAuthenticatedUser(request, env); }
   catch { return json({ error: "Account storage is not ready. Apply migration 0004_customer_accounts.sql." }, 503); }
   if (!user) return json({ error: "Sign in before placing an order." }, 401);
+  if (!(await claimRateLimit(env.DB || env.DB_STAGING, "create-order:user:" + user.id, 10, 3600))) {
+    return json({ error: "Too many checkout attempts. Please try again later." }, 429);
+  }
+  const ip = requestIp(request);
+  if (ip && !(await claimRateLimit(env.DB || env.DB_STAGING, "create-order:ip:" + ip, 20, 3600))) {
+    return json({ error: "Too many checkout attempts from this network. Please try again later." }, 429);
+  }
 
   const razorpayKeyId = (typeof env.RAZORPAY_KEY_ID === "string" && env.RAZORPAY_KEY_ID.trim()) ? env.RAZORPAY_KEY_ID.trim() : (typeof env.RAZORPAY_TEST_KEY_ID === "string" ? env.RAZORPAY_TEST_KEY_ID.trim() : "");
   const razorpayKeySecret = (typeof env.RAZORPAY_KEY_SECRET === "string" && env.RAZORPAY_KEY_SECRET.trim()) ? env.RAZORPAY_KEY_SECRET.trim() : (typeof env.RAZORPAY_TEST_KEY_SECRET === "string" ? env.RAZORPAY_TEST_KEY_SECRET.trim() : "");
@@ -47,7 +55,7 @@ export async function onRequestPost({ request, env }) {
     return json({ error: "Your basket is empty or has too many line items." }, 400);
   }
 
-  const { byId: stockById } = await computeInventory((env.DB || env.DB_STAGING) || (env.DB || env.DB_STAGING));
+  const { byId: stockById } = await computeInventory(env.DB || env.DB_STAGING);
   const lineItems = [];
   let singleStickerCount = 0;
   let totalRupees = 0;

@@ -1,4 +1,5 @@
 import { sendOrderEmail } from "../../_email.js";
+import { isAdminAuthorized, razorpayAuthorization, razorpayCredentialPairs } from "../../_security.js";
 
 const SUPPORT_EMAIL = "support.hickey@gmail.com";
 
@@ -13,18 +14,6 @@ function json(data, status = 200) {
   });
 }
 
-function isAuthorized(request, env) {
-  const expected = typeof env.ADMIN_TOKEN === "string" ? env.ADMIN_TOKEN : "";
-  const supplied = request.headers.get("Authorization") || "";
-  const prefix = "Bearer ";
-  if (expected.length < 32 || !supplied.startsWith(prefix)) return false;
-  const actual = supplied.slice(prefix.length);
-  let difference = expected.length ^ actual.length;
-  for (let i = 0; i < Math.max(expected.length, actual.length); i += 1) {
-    difference |= (expected.charCodeAt(i) || 0) ^ (actual.charCodeAt(i) || 0);
-  }
-  return difference === 0;
-}
 
 function escapeHtml(text) {
   return String(text || "")
@@ -79,7 +68,7 @@ gethickey.in`;
 }
 
 export async function onRequestPost({ request, env }) {
-  if (!isAuthorized(request, env)) return json({ error: "Admin access required." }, 401);
+  if (!isAdminAuthorized(request, env)) return json({ error: "Admin access required." }, 401);
   if (!(env.DB || env.DB_STAGING)) return json({ error: "Database not connected." }, 503);
 
   const resendKey = typeof env.RESEND_API_KEY === "string" ? env.RESEND_API_KEY.trim() : "";
@@ -105,9 +94,7 @@ export async function onRequestPost({ request, env }) {
     }
   }
 
-  const keyId = typeof env.RAZORPAY_KEY_ID === "string" ? env.RAZORPAY_KEY_ID.trim() : "";
-  const keySecret = typeof env.RAZORPAY_KEY_SECRET === "string" ? env.RAZORPAY_KEY_SECRET.trim() : "";
-  const rzpAuth = keyId && keySecret ? "Basic " + btoa(keyId + ":" + keySecret) : "";
+  const rzpPairs = razorpayCredentialPairs(env);
 
   const targetOrderRef = typeof body?.orderRef === "string" ? body.orderRef.trim() : "";
 
@@ -143,16 +130,21 @@ export async function onRequestPost({ request, env }) {
     if (!email || seenEmails.has(email)) continue;
 
     // Verify with Razorpay first so we never send a pending reminder if payment actually captured
-    if (rzpAuth && order.razorpay_order_id) {
+    if (rzpPairs.length && order.razorpay_order_id) {
       try {
-        const rzpRes = await fetch("https://api.razorpay.com/v1/orders/" + encodeURIComponent(order.razorpay_order_id) + "/payments", {
-          headers: { Authorization: rzpAuth, Accept: "application/json" }
-        });
-        if (rzpRes.ok) {
+        let captured = null;
+        for (const pair of rzpPairs) {
+          const rzpRes = await fetch("https://api.razorpay.com/v1/orders/" + encodeURIComponent(order.razorpay_order_id) + "/payments", {
+            headers: { Authorization: razorpayAuthorization(pair), Accept: "application/json" }
+          });
+          if (!rzpRes.ok) continue;
           const rzpData = await rzpRes.json().catch(() => null);
           const payments = Array.isArray(rzpData?.items) ? rzpData.items : [];
           const expectedPaise = Number(order.amount_rupees) * 100;
-          const captured = payments.find((p) => p?.status === "captured" && Number(p?.amount) === expectedPaise);
+          captured = payments.find((p) => p?.status === "captured" && Number(p?.amount) === expectedPaise);
+          if (captured) break;
+        }
+        if (captured) {
           if (captured) {
             await (env.DB || env.DB_STAGING).prepare(
               "UPDATE orders SET status = 'paid', payment_method = 'razorpay', razorpay_payment_id = ? WHERE id = ?"
