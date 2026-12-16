@@ -1388,8 +1388,8 @@ html.motion-ready .faq-item.snap-tile.is-snapped {
 .collection-bar {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px;
+  gap: 8px;
+  padding: 8px;
   border: 1px solid rgba(255,255,255,.78);
   border-radius: 999px;
   background: linear-gradient(145deg, rgba(255,255,255,.52), rgba(240,247,255,.28));
@@ -1400,15 +1400,15 @@ html.motion-ready .faq-item.snap-tile.is-snapped {
 .collection-tab {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 0 22px;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 30px;
   border: 0;
   border-radius: 999px;
   background: transparent;
   color: #5a6270;
-  font-size: 14.5px;
-  font-weight: 600;
+  font-size: 16.5px;
+  font-weight: 700;
   cursor: pointer;
   transition: background .24s ease, color .24s ease, box-shadow .24s ease, transform .2s ease;
 }
@@ -1420,16 +1420,16 @@ html.motion-ready .faq-item.snap-tile.is-snapped {
 }
 .collection-tab .tab-count {
   display: inline-grid;
-  min-width: 24px;
-  height: 22px;
+  min-width: 28px;
+  height: 25px;
   place-items: center;
   padding: 0 7px;
   border-radius: 999px;
   background: rgba(18,26,43,.07);
   color: inherit;
   font-style: normal;
-  font-size: 11px;
-  font-weight: 700;
+  font-size: 12px;
+  font-weight: 800;
 }
 .collection-tab.is-active .tab-count { background: rgba(255,255,255,.18); color: #fff; }
 .tab-new-dot {
@@ -2181,8 +2181,8 @@ html.motion-ready .sticker-category-group.st-category-visible .sticker-card {
 @media (max-width: 760px) {
   .collection-bar-wrap { margin-bottom: 22px; }
   .collection-bar { width: 100%; justify-content: space-between; padding: 4px; gap: 4px; }
-  .collection-tab { flex: 1; justify-content: center; min-height: 40px; padding: 0 10px; gap: 5px; font-size: 12.5px; }
-  .collection-tab .tab-count { min-width: 20px; height: 18px; padding: 0 5px; font-size: 10px; }
+  .collection-tab { flex: 1; justify-content: center; min-height: 46px; padding: 0 12px; gap: 7px; font-size: 14px; }
+  .collection-tab .tab-count { min-width: 23px; height: 20px; padding: 0 6px; font-size: 11px; }
   .tab-new-dot { display: none; }
   .collection-subhead { margin-bottom: 16px; padding-bottom: 12px; }
   .stickers-toolbar { gap: 10px; margin-bottom: 20px; }
@@ -2724,7 +2724,7 @@ html.motion-ready .sticker-category-group.st-category-visible .sticker-card {
   }
   .collection-bar-wrap::-webkit-scrollbar { display: none; }
   .collection-bar { width: max-content; min-width: 100%; justify-content: flex-start; }
-  .collection-tab { flex: 0 0 auto; min-width: 116px; }
+  .collection-tab { flex: 0 0 auto; min-width: 126px; }
 
   .custom-pack-head { align-items: flex-start; }
   .custom-pack-head p { margin-top: 6px; }
@@ -2764,7 +2764,7 @@ html.motion-ready .sticker-category-group.st-category-visible .sticker-card {
   .sticker-add-menu button small { font-size: 10px; line-height: 1.2; }
 }
 @media (max-width: 380px) {
-  .collection-tab { min-width: 108px; }
+  .collection-tab { min-width: 118px; }
   .custom-pack-slot { flex-basis: 68px; min-height: 68px; }
   .featured-pack-card { flex-basis: min(84vw, 230px); }
 }
@@ -4550,9 +4550,21 @@ html.motion-ready .sticker-category-group.st-category-visible .sticker-card {
 :root[data-theme="dark"] .sticky-pack-filters .pack-pill[data-pack="All"].is-active span { border-color: rgba(18,26,43,.12); background: rgba(18,26,43,.12); color: #121a2b; }
 :root[data-theme="dark"] .sticky-pack-filters .pack-pill[data-pill-tone="dark"].is-active span { border-color: rgba(18,26,43,.12); background: rgba(18,26,43,.14); color: #121a2b; }
 @media (max-width: 1100px) {
-  .sticky-pack-bar { top: 84px; left: 12px; right: 12px; transform: translateY(-8px); }
+  .sticky-pack-bar {
+    top: calc(14px + env(safe-area-inset-top, 0px));
+    left: auto;
+    right: 236px;
+    transform: translateY(-8px);
+    max-width: calc(100vw - 252px);
+  }
   .sticky-pack-bar.is-visible { transform: none; }
-  .sticky-pack-filters { max-width: none; width: 100%; justify-content: flex-start; }
+  .sticky-pack-filters { max-width: 100%; width: 100%; justify-content: flex-start; padding: 4px; gap: 4px; }
+  .sticky-pack-filters .pack-pill { min-height: 30px; padding: 0 9px; font-size: 11.5px; gap: 4px; }
+  .sticky-pack-filters .pack-pill span { min-width: 19px; height: 17px; padding: 0 4px; font-size: 9.5px; }
+}
+@media (max-width: 760px) {
+  .sticky-pack-bar { right: 204px; max-width: calc(100vw - 220px); }
+  .sticky-pack-filters .pack-pill { min-height: 28px; padding: 0 8px; font-size: 11px; }
 }
 
 /* Basket line price breakdown */
