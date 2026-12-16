@@ -837,6 +837,22 @@ function setBusy(isBusy) {
   else updateCheckoutSummary();
 }
 
+let razorpayLoadPromise = null;
+function ensureRazorpayLoaded() {
+  if (window.Razorpay) return Promise.resolve();
+  if (!razorpayLoadPromise) {
+    razorpayLoadPromise = new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = "https://checkout.razorpay.com/v1/checkout.js";
+      script.defer = true;
+      script.onload = () => resolve();
+      script.onerror = () => { razorpayLoadPromise = null; reject(new Error("Razorpay Checkout did not load. Check your connection and try again.")); };
+      document.head.appendChild(script);
+    });
+  }
+  return razorpayLoadPromise;
+}
+
 async function startRazorpayCheckout(formData) {
   const message = document.getElementById("payment-message");
   message.textContent = "";
@@ -858,6 +874,7 @@ async function startRazorpayCheckout(formData) {
     if (!orderResponse.ok) {
       throw new Error(orderData?.error || "We couldn't create your payment order. Please try again.");
     }
+    await ensureRazorpayLoaded();
     if (!window.Razorpay) {
       throw new Error("Razorpay Checkout did not load. Check your connection and try again.");
     }
@@ -1259,7 +1276,7 @@ const PACK_BANNER_IMAGES = {
   "Pre-made Packs": "assets/banners/pre-made-packs.webp"
 };
 
-let activeCollection = "keychains";
+let activeCollection = "stickers";
 let activeStickerPack = "All";
 let shuffledPackOrder = [];
 let shuffledByPack = new Map();
@@ -1322,7 +1339,7 @@ function getOrderedFilterPacks() {
 function setActiveCollection(nextCollection, options = {}) {
   const valid = ["keychains", "stickers", "all"];
   const previous = activeCollection;
-  activeCollection = valid.includes(nextCollection) ? nextCollection : "keychains";
+  activeCollection = valid.includes(nextCollection) ? nextCollection : "stickers";
   const keychainsPanel = document.getElementById("panel-keychains");
   const stickersPanel = document.getElementById("panel-stickers");
   if (keychainsPanel) keychainsPanel.hidden = activeCollection === "stickers";
@@ -1481,7 +1498,7 @@ function renderStickers(options = {}) {
         '</button>' +
         '<div class="pack-card-reveal" id="pack-grid-' + groupIndex + '">' +
           '<div class="pack-card-reveal-inner">' +
-            '<div class="sticker-grid">' + items.map((item, idx) => renderStickerCardMarkup(item, idx)).join("") + '</div>' +
+            '<div class="sticker-grid" data-lazy-grid="' + escapeHtml(pack) + '"></div>' +
           '</div>' +
         '</div>' +
       '</section>';
@@ -1529,6 +1546,37 @@ function renderStickers(options = {}) {
   renderProductControls();
   paintCardPanelsIn(showcase);
   observeStickerCategories(showcase);
+  scheduleLazyStickerGrids(showcase);
+}
+
+let lazyGridObserver = null;
+function buildLazyGrid(grid) {
+  if (!grid || grid.dataset.built === "1") return;
+  const pack = grid.dataset.lazyGrid;
+  const items = shuffledByPack.get(pack) || [];
+  grid.innerHTML = items.map((item, idx) => renderStickerCardMarkup(item, idx)).join("");
+  grid.dataset.built = "1";
+  renderProductControls();
+  paintCardPanelsIn(grid);
+}
+function scheduleLazyStickerGrids(scope) {
+  const grids = [...scope.querySelectorAll("[data-lazy-grid]")].filter((grid) => grid.dataset.built !== "1");
+  if (!grids.length) return;
+  // First visible pack is built synchronously via the observer's initial callback; the rest wait until approached.
+  if ("IntersectionObserver" in window) {
+    lazyGridObserver?.disconnect();
+    lazyGridObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          buildLazyGrid(entry.target);
+          lazyGridObserver.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: "900px 0px" });
+    grids.forEach((grid) => lazyGridObserver.observe(grid));
+  } else {
+    grids.forEach(buildLazyGrid);
+  }
 }
 
 document.addEventListener("click", (event) => {
@@ -1624,6 +1672,10 @@ function syncDynamicCatalogCounts() {
 randomizeStickerOrder();
 syncDynamicCatalogCounts();
 renderStickerPackFilters();
+if (activeCollection === "stickers" || activeCollection === "all") {
+  renderStickers({ direction: "up" });
+  positionPackIndicator(false);
+}
 
 function applyHashRoute() {
   const hash = location.hash.replace(/^#/, "");

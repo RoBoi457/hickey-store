@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Titan+One&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=1797281677">
+    <link rel="stylesheet" href="styles.css?v=1797442514">
     <script>
       try {
         if (localStorage.getItem("hickey-theme") === "dark") {
@@ -19,12 +19,12 @@
       } catch (_) {}
     </script>
 
-    <script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
+    <link rel="preconnect" href="https://checkout.razorpay.com">
     <script src="https://accounts.google.com/gsi/client" async defer></script>
     <script src="stickers-catalog.js?v=1797274572" defer></script>
     <script src="product-gallery.js?v=1797274522" defer></script>
     <script src="auth-client.js?v=1796090000" defer></script>
-    <script src="script.js?v=1797329647" defer></script>
+    <script src="script.js?v=1797442514" defer></script>
   <!-- Google Analytics (runs on main site only, skipped on staging) -->
 <script>
   if (["gethickey.in", "www.gethickey.in", "hickey-store.pages.dev"].includes(location.hostname)) {
@@ -123,10 +123,10 @@
 
         <div class="collection-bar-wrap" id="collection-bar-wrap">
           <div class="collection-bar" role="tablist" aria-label="Shop categories">
-            <button class="collection-tab is-active" type="button" role="tab" aria-selected="true" data-collection-tab="keychains" data-switch-collection="keychains">
+            <button class="collection-tab" type="button" role="tab" aria-selected="false" data-collection-tab="keychains" data-switch-collection="keychains">
               <span>Keychains</span><em class="tab-count">14</em>
             </button>
-            <button class="collection-tab" type="button" role="tab" aria-selected="false" data-collection-tab="stickers" data-switch-collection="stickers">
+            <button class="collection-tab is-active" type="button" role="tab" aria-selected="true" data-collection-tab="stickers" data-switch-collection="stickers">
               <span>Stickers</span><em class="tab-count">147</em><i class="tab-new-dot">NEW</i>
             </button>
             <button class="collection-tab" type="button" role="tab" aria-selected="false" data-collection-tab="all" data-switch-collection="all">
@@ -171,7 +171,7 @@
             </a>
           </div>
 
-        <div class="collection-panel" id="panel-keychains" data-collection-panel="keychains">
+        <div class="collection-panel" id="panel-keychains" data-collection-panel="keychains" hidden>
           <div class="collection-subhead" id="keychains">
             <div>
               <span class="collection-kicker">ACRYLIC KEYCHAINS</span>
@@ -239,7 +239,7 @@
         </div>
         </div>
 
-        <div class="collection-panel" id="panel-stickers" data-collection-panel="stickers" hidden>
+        <div class="collection-panel" id="panel-stickers" data-collection-panel="stickers">
           <div class="collection-subhead" id="stickers">
             <div>
                             <h3>Campus Stickers</h3>
