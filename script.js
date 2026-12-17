@@ -2026,6 +2026,17 @@ window.addEventListener("scroll", () => {
   });
 }, { passive: true });
 window.addEventListener("resize", () => { updateCloudParallax(); updateMarquee(false); }, { passive: true });
+
+// Never allow accidental horizontal page shift (trackpad/wheel drift, click-drag, focus scrolls):
+// the document must always sit at scrollX === 0; inner scrollers (tiles/pills) are unaffected.
+(function guardHorizontalScroll() {
+  const enforce = () => {
+    if (window.scrollX !== 0) window.scrollTo(0, window.scrollY);
+  };
+  window.addEventListener("scroll", enforce, { passive: true });
+  window.addEventListener("resize", enforce, { passive: true });
+  enforce();
+})();
 updateCloudParallax();
 updateMarquee(false);
 
