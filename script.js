@@ -1473,6 +1473,26 @@ function observeStickerCategories(showcase) {
   stickerRevealFrame = requestAnimationFrame(revealPassed);
 }
 
+let packCardsDesktop = !window.matchMedia("(max-width: 1100px)").matches;
+function setPackOpen(group, open) {
+  if (!group) return;
+  const grid = group.querySelector("[data-lazy-grid]");
+  if (open && grid && grid.dataset.built !== "1") buildLazyGrid(grid);
+  group.classList.toggle("is-open", open);
+  if (open) {
+    group.classList.add("is-revealed", "st-category-visible");
+  }
+  const hit = group.querySelector("[data-expand-pack]");
+  if (hit) hit.setAttribute("aria-expanded", String(open));
+  const reveal = group.querySelector(".pack-card-reveal");
+  if (reveal) {
+    reveal.style.transition = "none";
+    reveal.style.maxHeight = open ? reveal.scrollHeight + "px" : "0px";
+    void reveal.offsetHeight;
+    reveal.style.transition = "";
+  }
+}
+
 function renderStickers(options = {}) {
   const showcase = document.getElementById("sticker-showcase");
   if (!showcase || !shuffledPackOrder.length) return;
@@ -1528,15 +1548,19 @@ function renderStickers(options = {}) {
     '</section>');
 
   if (showAsCards) {
+    const startExpanded = !window.matchMedia("(max-width: 1100px)").matches;
     showcase.querySelectorAll(".sticker-pack-card").forEach((group) => {
-      group.classList.add("is-open");
+      if (startExpanded) {
+        group.classList.add("is-open", "is-revealed", "st-category-visible");
+      } else {
+        group.classList.remove("is-open", "is-revealed", "st-category-visible");
+      }
       const hit = group.querySelector("[data-expand-pack]");
-      if (hit) hit.setAttribute("aria-expanded", "true");
+      if (hit) hit.setAttribute("aria-expanded", String(startExpanded));
       const reveal = group.querySelector(".pack-card-reveal");
       if (reveal) {
-        // Default-open must paint instantly, not animate in from collapsed.
         reveal.style.transition = "none";
-        reveal.style.maxHeight = reveal.scrollHeight + "px";
+        reveal.style.maxHeight = startExpanded ? reveal.scrollHeight + "px" : "0px";
         void reveal.offsetHeight;
         reveal.style.transition = "";
       }
@@ -1558,6 +1582,11 @@ function buildLazyGrid(grid) {
   grid.dataset.built = "1";
   renderProductControls();
   paintCardPanelsIn(grid);
+  const group = grid.closest(".sticker-category-group");
+  const reveal = group?.querySelector(".pack-card-reveal");
+  if (group?.classList.contains("is-open") && reveal) {
+    reveal.style.maxHeight = reveal.scrollHeight + "px";
+  }
 }
 function scheduleLazyStickerGrids(scope) {
   const grids = [...scope.querySelectorAll("[data-lazy-grid]")].filter((grid) => grid.dataset.built !== "1");
@@ -1601,19 +1630,7 @@ document.addEventListener("click", (event) => {
   const expandPack = event.target.closest("[data-expand-pack]");
   if (expandPack) {
     const group = expandPack.closest(".sticker-category-group");
-    const isOpen = group?.classList.toggle("is-open");
-    expandPack.setAttribute("aria-expanded", String(!!isOpen));
-    if (isOpen) {
-      // reveal the grid cards inside immediately so the fall animation plays
-      group.classList.add("st-category-visible");
-      requestAnimationFrame(() => {
-        const reveal = group.querySelector(".pack-card-reveal");
-        if (reveal) reveal.style.maxHeight = reveal.scrollHeight + "px";
-      });
-    } else {
-      const reveal = group?.querySelector(".pack-card-reveal");
-      if (reveal) reveal.style.maxHeight = "0px";
-    }
+    if (group) setPackOpen(group, !group.classList.contains("is-open"));
     return;
   }
   const packBtn = event.target.closest("[data-pack]");
@@ -1656,7 +1673,14 @@ document.addEventListener("click", (event) => {
     ?.scrollIntoView({ behavior: "smooth", block: "start" });
 });
 
-window.addEventListener("resize", () => positionPackIndicator(false), { passive: true });
+window.addEventListener("resize", () => {
+  positionPackIndicator(false);
+  const isDesktop = !window.matchMedia("(max-width: 1100px)").matches;
+  if (isDesktop !== packCardsDesktop) {
+    packCardsDesktop = isDesktop;
+    document.querySelectorAll(".sticker-pack-card").forEach((group) => setPackOpen(group, isDesktop));
+  }
+}, { passive: true });
 
 function syncDynamicCatalogCounts() {
   const stickerCount = (window.HickeyStickers?.items || []).length;
@@ -2327,6 +2351,10 @@ function flashSearchCard(card) {
   card.classList.add("search-flash");
   setTimeout(() => card.classList.remove("search-flash"), 3600);
 }
+function expandPackGroup(group) {
+  setPackOpen(group, true);
+}
+
 function findSearchTargetCard(item) {
   const cssId = typeof CSS !== "undefined" && CSS.escape ? CSS.escape(item.id) : item.id;
   const panelSelector = item.type === "sticker" ? "#panel-stickers" : "#panel-keychains";
@@ -2347,19 +2375,26 @@ function navigateToSearchItem(item) {
   if (item.type === "sticker") {
     setActiveCollection("stickers", { scroll: false });
     const pill = document.querySelector(`#sticker-pack-filters .pack-pill[data-pack="${item.pack}"]`);
-    if (pill) pill.click();
-    setTimeout(() => {
+    if (pill && !pill.classList.contains("is-active")) pill.click();
+    requestAnimationFrame(() => requestAnimationFrame(() => {
       const card = findSearchTargetCard(item);
-      if (card) { card.scrollIntoView({ behavior: "smooth", block: "center" }); flashSearchCard(card); }
-      else document.getElementById("treasury")?.scrollIntoView({ behavior: "smooth" });
-    }, 450);
+      if (card) {
+        expandPackGroup(card.closest(".sticker-category-group"));
+        requestAnimationFrame(() => {
+          card.scrollIntoView({ behavior: "smooth", block: "center" });
+          flashSearchCard(card);
+        });
+      } else {
+        document.getElementById("treasury")?.scrollIntoView({ behavior: "smooth" });
+      }
+    }));
   } else {
     setActiveCollection("keychains", { scroll: false });
-    setTimeout(() => {
+    requestAnimationFrame(() => requestAnimationFrame(() => {
       const card = findSearchTargetCard(item);
       if (card) { card.scrollIntoView({ behavior: "smooth", block: "center" }); flashSearchCard(card); }
       else document.getElementById("treasury")?.scrollIntoView({ behavior: "smooth" });
-    }, 350);
+    }));
   }
 }
 function submitSmartSearch() {
@@ -2506,7 +2541,8 @@ applyCommissionContext();
         row.className = "search-suggest-item";
         row.setAttribute("role", "option");
         row.innerHTML = `<img src="${escapeHtml(item.img)}" alt=""><span><span class="search-suggest-name">${escapeHtml(item.name)}</span><span class="search-suggest-meta">${escapeHtml(item.pack)}${item.price ? " · " + escapeHtml(item.price) : ""}</span></span><span class="search-type${item.type === "keychain" ? " is-keychain" : ""}">${item.type === "keychain" ? "Keychain" : "Sticker"}</span>`;
-        row.addEventListener("click", () => { closeSearch(); navigateToSearchItem(item); });
+        row.addEventListener("pointerdown", (e) => { e.preventDefault(); closeSearch(); navigateToSearchItem(item); });
+        row.addEventListener("click", () => { if (panel.classList.contains("is-open")) { closeSearch(); navigateToSearchItem(item); } });
         suggest.append(row);
       });
     }
