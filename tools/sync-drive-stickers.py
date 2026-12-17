@@ -465,6 +465,8 @@ def build_catalogs(root_dir: Path, sticker_price: int, pack_price: int) -> None:
         is_pre_made_folder = normalized_cat in {"pre-made packs", "premade packs", "pre made packs"}
         if is_pre_made_folder:
             continue
+        if normalized_cat == "music" and design_dirs:
+            design_dirs = [d for d in design_dirs if d.name.strip().lower() != "ac-dc"]
         cat_slug = slugify(cat_name)
 
         design_dirs = sorted(

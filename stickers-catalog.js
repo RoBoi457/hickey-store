@@ -1766,27 +1766,6 @@
     ]
   },
   {
-    "id": "stk-music-ac-dc",
-    "title": "AC DC",
-    "name": "AC DC Sticker",
-    "price": 15,
-    "pack": "Music",
-    "description": "Die-cut waterproof matte vinyl sticker.",
-    "badge": "",
-    "category": "sticker",
-    "image": "assets/stickers/music/ac-dc/01-01-1sv367-1gemini-generated-image-6ka8di6ka8di6ka8-1.webp",
-    "specs": [
-      {
-        "label": "Material",
-        "value": "Waterproof matte vinyl"
-      },
-      {
-        "label": "Category",
-        "value": "Music"
-      }
-    ]
-  },
-  {
     "id": "stk-music-arijit-singh",
     "title": "Arijit Singh",
     "name": "Arijit Singh Sticker",
