@@ -1180,20 +1180,6 @@ window.HICKEY_GALLERIES = {
       "label": "In a pack"
     }
   ],
-  "stk-music-ac-dc": [
-    {
-      "src": "assets/stickers/music/ac-dc/01-01-1sv367-1gemini-generated-image-6ka8di6ka8di6ka8-1.webp",
-      "label": "Sticker"
-    },
-    {
-      "src": "assets/stickers/music/ac-dc/02-02-1wjbq1-ac-dc-sticker-size-demo-on-laptop.webp",
-      "label": "On a product"
-    },
-    {
-      "src": "assets/stickers/music/ac-dc/03-03-1uii3f-zz.webp",
-      "label": "In a pack"
-    }
-  ],
   "stk-music-arijit-singh": [
     {
       "src": "assets/stickers/music/arijit-singh/01-01-1hhqgy-file-00000000c9a4821198e66c865b957fbf.webp",

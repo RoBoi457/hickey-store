@@ -2327,23 +2327,36 @@ function flashSearchCard(card) {
   card.classList.add("search-flash");
   setTimeout(() => card.classList.remove("search-flash"), 3600);
 }
+function findSearchTargetCard(item) {
+  const cssId = typeof CSS !== "undefined" && CSS.escape ? CSS.escape(item.id) : item.id;
+  const panelSelector = item.type === "sticker" ? "#panel-stickers" : "#panel-keychains";
+  let card = document.querySelector(`${panelSelector} [data-product-id="${cssId}"]`);
+  if (card) return card;
+  if (item.type === "sticker") {
+    const builds = [...document.querySelectorAll("[data-lazy-grid]")].filter((g) => g.dataset.built !== "1");
+    builds.forEach((g) => { if (typeof buildLazyGrid === "function") buildLazyGrid(g); });
+    card = document.querySelector(`${panelSelector} [data-product-id="${cssId}"]`);
+  }
+  return card;
+}
+
 function navigateToSearchItem(item) {
   hideSearchSuggest();
   if (searchResultsEl) searchResultsEl.hidden = true;
   if (!item) return;
   if (item.type === "sticker") {
     setActiveCollection("stickers", { scroll: false });
-    const pill = document.querySelector(`.pack-pill[data-pack="${item.pack}"]`);
+    const pill = document.querySelector(`#sticker-pack-filters .pack-pill[data-pack="${item.pack}"]`);
     if (pill) pill.click();
     setTimeout(() => {
-      const card = document.querySelector(`#panel-stickers [data-product-id="${item.id}"]`);
+      const card = findSearchTargetCard(item);
       if (card) { card.scrollIntoView({ behavior: "smooth", block: "center" }); flashSearchCard(card); }
       else document.getElementById("treasury")?.scrollIntoView({ behavior: "smooth" });
     }, 450);
   } else {
     setActiveCollection("keychains", { scroll: false });
     setTimeout(() => {
-      const card = document.querySelector(`#panel-keychains [data-product-id="${item.id}"]`);
+      const card = findSearchTargetCard(item);
       if (card) { card.scrollIntoView({ behavior: "smooth", block: "center" }); flashSearchCard(card); }
       else document.getElementById("treasury")?.scrollIntoView({ behavior: "smooth" });
     }, 350);
