@@ -4486,7 +4486,7 @@ html.motion-ready .sticker-category-group.st-category-visible .sticker-card {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity .3s ease, transform .35s cubic-bezier(.2,.8,.2,1), visibility .35s, left .35s cubic-bezier(.2,.8,.2,1);
+  transition: opacity .3s ease, transform .35s cubic-bezier(.2,.8,.2,1), visibility .35s, left .65s cubic-bezier(.22,1,.36,1);
 }
 .sticky-pack-bar.is-visible {
   opacity: 1;

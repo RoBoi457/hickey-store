@@ -2512,14 +2512,14 @@ applyCommissionContext();
   function openSearch(pin) {
     panel.classList.add("is-open");
     housing.classList.add("is-open");
-    if (typeof updateStickyPackBar === "function") setTimeout(updateStickyPackBar, 60);
+    if (typeof scheduleStickyPackLayout === "function") scheduleStickyPackLayout(700);
     btn.setAttribute("aria-expanded", "true");
     if (pin) pinned = true;
   }
   function closeSearch() {
     panel.classList.remove("is-open");
     housing.classList.remove("is-open");
-    if (typeof updateStickyPackBar === "function") setTimeout(updateStickyPackBar, 60);
+    if (typeof scheduleStickyPackLayout === "function") scheduleStickyPackLayout(700);
     pinned = false;
     btn.setAttribute("aria-expanded", "false");
     suggest.hidden = true;
@@ -2822,9 +2822,25 @@ function layoutStickyPackBar() {
   const center = (leftBound + rightBound) / 2;
   bar.style.left = Math.max(leftBound + 8, center - barW / 2) + "px";
 }
+let stickyLayoutFrame = null;
+let stickyLayoutUntil = 0;
+function scheduleStickyPackLayout(durationMs = 700) {
+  const start = performance.now();
+  stickyLayoutUntil = Math.max(stickyLayoutUntil, start + durationMs);
+  const frame = () => {
+    layoutStickyPackBar();
+    if (performance.now() < stickyLayoutUntil) {
+      stickyLayoutFrame = requestAnimationFrame(frame);
+    } else {
+      stickyLayoutFrame = null;
+      layoutStickyPackBar();
+    }
+  };
+  if (!stickyLayoutFrame) stickyLayoutFrame = requestAnimationFrame(frame);
+}
+
 function updateStickyPackBar() {
   const bar = document.getElementById("sticky-pack-bar");
-  window.addEventListener("resize", updateStickyPackBar, { passive: true });
   const toolbar = document.querySelector(".stickers-toolbar");
   const panel = document.getElementById("panel-stickers");
   if (!bar || !toolbar || !panel) return;
@@ -2850,5 +2866,6 @@ function updateStickyPackBar() {
   if (toolbar && "IntersectionObserver" in window) {
     new IntersectionObserver(updateStickyPackBar, { threshold: 0 }).observe(toolbar);
   }
+  window.addEventListener("resize", updateStickyPackBar, { passive: true });
   updateStickyPackBar();
 })();
