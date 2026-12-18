@@ -73,7 +73,8 @@ export async function ensureAuthSchema(env) {
         "email_sent INTEGER NOT NULL DEFAULT 0, " +
         "email_sent_at TEXT, " +
         "email_body TEXT, " +
-        "artwork_json TEXT DEFAULT '')"
+        "artwork_json TEXT DEFAULT '', " +
+        "artwork_message_id TEXT DEFAULT '')"
       ).run();
       try {
         await (env.DB || env.DB_STAGING).prepare("CREATE INDEX IF NOT EXISTS orders_created_at_idx ON orders (created_at DESC)").run();
@@ -89,6 +90,9 @@ export async function ensureAuthSchema(env) {
       } catch {}
       try {
         await (env.DB || env.DB_STAGING).prepare("ALTER TABLE orders ADD COLUMN artwork_json TEXT DEFAULT ''").run();
+      } catch {}
+      try {
+        await (env.DB || env.DB_STAGING).prepare("ALTER TABLE orders ADD COLUMN artwork_message_id TEXT DEFAULT ''").run();
       } catch {}
       try {
         await (env.DB || env.DB_STAGING).prepare("CREATE INDEX IF NOT EXISTS orders_user_created_idx ON orders (user_id, created_at DESC)").run();

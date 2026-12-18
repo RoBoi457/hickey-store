@@ -14,7 +14,7 @@
   Strict-Transport-Security: max-age=31536000; includeSubDomains
 
 /admin
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-MRxz+hVgjBKPLDlyGYMENcXD2/ZxrXoTQKFeMKUtXfU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-16hETKARktSAxJNN1GHHuv60FIIKeQMGAm91gLtq7uo='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()

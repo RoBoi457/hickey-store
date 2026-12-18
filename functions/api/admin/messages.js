@@ -42,7 +42,22 @@ export async function onRequestGet({ request, env }) {
       "ORDER BY created_at DESC LIMIT 200"
     ).all();
 
-    return json({ messages: result.results || [] });
+    const messages = (result.results || []).map((msg) => {
+      let attachments = [];
+      try {
+        const parsed = JSON.parse(msg.attachments || "[]");
+        if (Array.isArray(parsed)) {
+          attachments = parsed.slice(0, 4).map((att) => ({
+            name: typeof att?.name === "string" ? att.name : "image.jpg",
+            type: typeof att?.type === "string" ? att.type : "image/jpeg",
+            messageId: msg.id
+          }));
+        }
+      } catch (_) { attachments = []; }
+      const { attachments: _hiddenAttachments, ...publicMsg } = msg;
+      return { ...publicMsg, attachment_files: attachments, attachment_count: attachments.length };
+    });
+    return json({ messages });
   } catch (err) {
     return json({ error: "Could not load messages." }, 500);
   }

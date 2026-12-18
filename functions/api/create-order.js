@@ -148,37 +148,67 @@ export async function onRequestPost({ request, env }) {
   }
 
   let artworkJson = "";
+  let artworkMessageId = "";
   if (lineItems.some(({ id }) => String(id).startsWith("custom-sticker-"))) {
     try {
       const db = env.DB || env.DB_STAGING;
       try { await db.prepare("ALTER TABLE orders ADD COLUMN artwork_json TEXT DEFAULT ''").run(); } catch (_) {}
-      const res = await db.prepare(
-        "SELECT id, attachments FROM customer_messages WHERE type = 'custom' AND attachments IS NOT NULL AND attachments <> '' " +
-        "AND (user_id = ? OR (? <> '' AND LOWER(email) = LOWER(?))) " +
-        "AND datetime(created_at) >= datetime('now', '-7 days') ORDER BY created_at DESC LIMIT 3"
-      ).bind(user.id, user.email || "", user.email || "").all();
-      const files = [];
-      for (const row of res.results || []) {
-        try {
-          const arr = JSON.parse(row.attachments || "[]");
-          if (Array.isArray(arr)) for (const a of arr) {
-            if (a && typeof a.dataUrl === "string" && a.dataUrl.startsWith("data:image/")) {
-              files.push({ name: a.name, type: a.type, dataUrl: a.dataUrl, messageId: row.id });
+      try { await db.prepare("ALTER TABLE orders ADD COLUMN artwork_message_id TEXT DEFAULT ''").run(); } catch (_) {}
+
+      const collectFiles = (rows) => {
+        const files = [];
+        for (const row of rows || []) {
+          try {
+            const arr = JSON.parse(row.attachments || "[]");
+            if (Array.isArray(arr)) for (const a of arr) {
+              if (a && typeof a.dataUrl === "string" && a.dataUrl.startsWith("data:image/")) {
+                files.push({ name: a.name, type: a.type, dataUrl: a.dataUrl, messageId: row.id });
+              }
             }
-          }
-        } catch (_) {}
+          } catch (_) {}
+        }
+        return files.slice(0, 8);
+      };
+
+      const requestedId = typeof body.artworkMessageId === "string" ? body.artworkMessageId.trim().slice(0, 120) : "";
+      if (requestedId) {
+        // New flow: the browser supplies the exact upload id returned by /api/contact.
+        // Only link it when it belongs to this signed-in customer (user or email match).
+        const exact = await db.prepare(
+          "SELECT id, attachments FROM customer_messages WHERE id = ? AND type = 'custom' AND attachments IS NOT NULL AND attachments <> '' " +
+          "AND (user_id = ? OR (? <> '' AND LOWER(email) = LOWER(?)))"
+        ).bind(requestedId, user.id, user.email || "", user.email || "").all();
+        const files = collectFiles(exact.results || []);
+        if (files.length) {
+          artworkJson = JSON.stringify(files);
+          artworkMessageId = requestedId;
+        }
       }
-      if (files.length) artworkJson = JSON.stringify(files.slice(0, 8));
+      if (!artworkJson) {
+        // Legacy orders/custom orders uploaded before this linkage existed.
+        const res = await db.prepare(
+          "SELECT id, attachments FROM customer_messages WHERE type = 'custom' AND attachments IS NOT NULL AND attachments <> '' " +
+          "AND (user_id = ? OR (? <> '' AND LOWER(email) = LOWER(?))) " +
+          "AND datetime(created_at) >= datetime('now', '-7 days') ORDER BY created_at DESC LIMIT 3"
+        ).bind(user.id, user.email || "", user.email || "").all();
+        const rows = res.results || [];
+        const files = collectFiles(rows);
+        if (files.length) {
+          artworkJson = JSON.stringify(files);
+          artworkMessageId = String(files[0].messageId || rows[0]?.id || "");
+        }
+      }
     } catch (_) {}
   }
 
   try {
+    try { await (env.DB || env.DB_STAGING).prepare("ALTER TABLE orders ADD COLUMN artwork_message_id TEXT DEFAULT ''").run(); } catch (_) {}
     await (env.DB || env.DB_STAGING).prepare(
-      "INSERT INTO orders (order_ref, items_json, amount_rupees, customer_name, customer_email, user_id, delivery_address, phone, payment_method, status, razorpay_order_id, artwork_json) " +
-      "VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'pending', 'pending', ?, ?)"
+      "INSERT INTO orders (order_ref, items_json, amount_rupees, customer_name, customer_email, user_id, delivery_address, phone, payment_method, status, razorpay_order_id, artwork_json, artwork_message_id) " +
+      "VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'pending', 'pending', ?, ?, ?)"
     ).bind(
       receipt, JSON.stringify(savedItems), totalRupees, customerName, user.email, user.id,
-      address, phone, razorpayOrder.id, artworkJson
+      address, phone, razorpayOrder.id, artworkJson, artworkMessageId
     ).run();
   } catch {
     return json({ error: "The order could not be saved. Ensure migration 0004_customer_accounts.sql has been applied." }, 500);

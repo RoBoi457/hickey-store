@@ -867,7 +867,8 @@ async function startRazorpayCheckout(formData) {
         items: Object.entries(basket).map(([id, quantity]) => ({ id, quantity })),
         customerName,
         address: formData.address,
-        phone: formData.phone
+        phone: formData.phone,
+        artworkMessageId: pendingCustomArtworkMessageId
       })
     });
     const orderData = await orderResponse.json().catch(() => null);
@@ -2177,12 +2178,13 @@ function addContactFiles(fileList) {
   }
   renderContactAttachments();
 }
+let pendingCustomArtworkMessageId = "";
 function compressOneContactImage(file) {
   return new Promise((resolve, reject) => {
     const url = URL.createObjectURL(file);
     const img = new Image();
     img.onload = () => {
-      const maxDim = 1000;
+      const maxDim = 1600;
       const scale = Math.min(1, maxDim / Math.max(img.naturalWidth || 1, img.naturalHeight || 1));
       const canvas = document.createElement("canvas");
       canvas.width = Math.max(1, Math.round((img.naturalWidth || 1) * scale));
@@ -2626,6 +2628,7 @@ function showCustomStep(step) {
   if (uploadStep) uploadStep.hidden = step !== "upload";
 }
 function clearCustomUploads() {
+  pendingCustomArtworkMessageId = "";
   customUploadFiles.forEach((entry) => URL.revokeObjectURL(entry.url));
   customUploadFiles = [];
   const input = document.getElementById("custom-upload-input");
@@ -2709,7 +2712,9 @@ async function finishCustomOrder(withArtwork) {
     try {
       const atts = [];
       for (const entry of customUploadFiles) atts.push(await compressOneContactImage(entry.file));
-      await fetch("/api/contact", {
+      const savedAttachments = atts.filter(Boolean);
+      if (!savedAttachments.length) throw new Error("Your artwork image could not be read.");
+      const uploadResponse = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -2719,10 +2724,17 @@ async function finishCustomOrder(withArtwork) {
           email: user?.email || "",
           quantity: "1",
           context: "stickers",
-          attachments: atts.filter(Boolean)
+          attachments: savedAttachments
         })
       });
-    } catch (err) {}
+      const uploadData = await uploadResponse.json().catch(() => null);
+      if (!uploadResponse.ok) throw new Error(uploadData?.error || "Your artwork could not be saved. Please try again before checkout.");
+      pendingCustomArtworkMessageId = String(uploadData?.messageId || uploadData?.id || "");
+    } catch (err) {
+      const note = document.getElementById("custom-upload-note");
+      if (note) note.textContent = err?.message || "Your artwork could not be saved. Please try again.";
+      return;
+    }
   }
   closeCustomSizeModal();
   addToBasket(id);

@@ -276,6 +276,78 @@
       if (!response.ok) throw new Error(data.error || "Could not load orders.");
       return { response, data };
     }
+    async function fetchArtworkResponse(params) {
+      const qs = new URLSearchParams(params);
+      const response = await fetch("/api/admin/artwork?" + qs.toString(), { headers: { Authorization: "Bearer " + token }, cache: "no-store" });
+      if (!response.ok) {
+        const data = await response.clone().json().catch(() => ({}));
+        throw new Error(data.error || "Could not load artwork.");
+      }
+      return response;
+    }
+    async function fetchArtworkBlobURL(params) {
+      const response = await fetchArtworkResponse(params);
+      const blob = await response.blob();
+      return URL.createObjectURL(blob);
+    }
+    async function downloadArtwork(params, fallbackName) {
+      try {
+        const qs = new URLSearchParams({ ...params, download: "1" });
+        const response = await fetchArtworkResponse(qs);
+        const blob = await response.blob();
+        const disposition = response.headers.get("Content-Disposition") || "";
+        const match = disposition.match(/filename="([^"]+)"/i);
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = match?.[1] || fallbackName || "custom-artwork.jpg";
+        document.body.append(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(link.href), 5000);
+      } catch (error) {
+        $("app-error").textContent = error.message || "Could not download artwork.";
+      }
+    }
+    async function openArtwork(params) {
+      const win = window.open("", "_blank");
+      try {
+        const objectUrl = await fetchArtworkBlobURL(params);
+        if (win) { win.location.href = objectUrl; }
+        else { await downloadArtwork(params); }
+        setTimeout(() => URL.revokeObjectURL(objectUrl), 60000);
+      } catch (error) {
+        if (win) win.close();
+        $("app-error").textContent = error.message || "Could not open artwork.";
+      }
+    }
+    function artworkThumb(params, name, size, label) {
+      const wrap = document.createElement("span");
+      wrap.style.cssText = "display:inline-flex;flex-direction:column;gap:4px;align-items:flex-start;";
+      const view = document.createElement("button");
+      view.type = "button";
+      view.title = (name || "Custom artwork") + " — click to view full size";
+      view.setAttribute("aria-label", "View " + (name || "custom artwork") + " full size");
+      view.style.cssText = "padding:0;border:0;background:none;cursor:zoom-in;line-height:0;";
+      const img = document.createElement("img");
+      img.alt = name || "Custom artwork";
+      img.style.cssText = "width:" + size + "px;height:" + size + "px;object-fit:cover;border-radius:8px;border:1px solid #d8dee9;display:block;background:#eef2f8;";
+      view.append(img);
+      view.addEventListener("click", () => openArtwork(params));
+      const download = document.createElement("button");
+      download.type = "button";
+      download.textContent = label || "Download";
+      download.style.cssText = "border:1px solid #d8dee9;background:#fff;color:#24304d;border-radius:999px;padding:4px 8px;font-size:11px;font-weight:700;cursor:pointer;";
+      download.addEventListener("click", () => downloadArtwork(params, name));
+      wrap.append(view, download);
+      // Load the authenticated preview without embedding dataURLs in list JSON.
+      fetchArtworkBlobURL(params).then((url) => {
+        img.src = url;
+        img.dataset.objectUrl = url;
+      }).catch(() => {
+        img.alt = (name || "Custom artwork") + " (preview unavailable)";
+      });
+      return wrap;
+    }
     function drawChart(days) {
       const chart=$("chart"), labels=$("chart-labels"); chart.replaceChildren(); labels.replaceChildren();
       const list=Array.from({length:14},(_,i)=>{const date=new Date();date.setDate(date.getDate()-13+i);const key=date.toISOString().slice(0,10);return {day:key,revenue:0};});
@@ -285,7 +357,7 @@
       labels.innerHTML="<span>"+new Date(list[0].day+"T00:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short"})+"</span><span>"+new Date(list[13].day+"T00:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short"})+"</span>";
     }
     function drawOrders(orders,total) {
-      const rows=$("rows"); rows.replaceChildren(); $("empty").classList.toggle("hidden",orders.length>0);
+      const rows=$("rows"); rows.querySelectorAll("img[data-object-url]").forEach((im)=>URL.revokeObjectURL(im.dataset.objectUrl)); rows.replaceChildren(); $("empty").classList.toggle("hidden",orders.length>0);
       for(const order of orders){
         const tr=document.createElement("tr");
         const ref=cell("td",order.order_ref,"ref");ref.append(cell("small",new Date(order.created_at+"Z").toLocaleString("en-IN")));
@@ -302,20 +374,16 @@
           });
           items.prepend(badgeRow);
         }
-        let artworkFiles=[];
-        try{ artworkFiles=JSON.parse(order.artwork_json||"[]"); }catch(_){}
-        if(Array.isArray(artworkFiles)&&artworkFiles.length){
+        const artworkFiles = Array.isArray(order.artwork_files) ? order.artwork_files : [];
+        if(artworkFiles.length){
           const strip=document.createElement("div");
-          strip.style.cssText="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center;";
-          const lab=document.createElement("span"); lab.textContent="Custom artwork:"; lab.style.cssText="font-size:11px;font-weight:700;color:var(--red);"; strip.append(lab);
-          artworkFiles.slice(0,8).forEach((att)=>{
-            if(!att||typeof att.dataUrl!=="string"||!att.dataUrl.startsWith("data:image/")) return;
-            const link=document.createElement("a"); link.href=att.dataUrl; link.target="_blank"; link.rel="noopener"; link.title=att.name||"Custom artwork";
-            const img=document.createElement("img"); img.src=att.dataUrl; img.alt=att.name||"Custom artwork";
-            img.style.cssText="width:56px;height:56px;object-fit:cover;border-radius:8px;border:1px solid #d8dee9;display:block;";
-            link.append(img); strip.append(link);
+          strip.style.cssText="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:flex-start;";
+          const lab=document.createElement("span"); lab.textContent="Custom artwork:"; lab.style.cssText="flex-basis:100%;font-size:11px;font-weight:700;color:var(--red);"; strip.append(lab);
+          artworkFiles.slice(0,8).forEach((att,idx)=>{
+            const params = { orderRef: order.order_ref, i: String(idx) };
+            strip.append(artworkThumb(params, att.name || "Custom artwork", 64, "Download"));
           });
-          if(strip.children.length>1) items.append(strip);
+          items.append(strip);
         }
         const amount=cell("td",money(order.amount_rupees));amount.style.fontWeight="800";
         const state=cell("td","","");state.append(cell("span",order.status,"status "+order.status));
@@ -501,7 +569,7 @@
       }
     }
     function drawMessages(messages) {
-      const rows = $("message-rows"); rows.replaceChildren();
+      const rows = $("message-rows"); rows.querySelectorAll("img[data-object-url]").forEach((im)=>URL.revokeObjectURL(im.dataset.objectUrl)); rows.replaceChildren();
       $("messages-empty").classList.toggle("hidden", messages.length > 0);
       $("messages-label").textContent = messages.length + " notes received";
       if ($("msg-count")) $("msg-count").textContent = messages.length;
@@ -523,26 +591,19 @@
         content.style.whiteSpace = "pre-wrap";
         content.style.lineHeight = "1.5";
         content.style.fontSize = "13px";
-        let attachments = [];
-        try { attachments = JSON.parse(msg.attachments || "[]"); } catch (_) {}
-        if (Array.isArray(attachments) && attachments.length) {
+        const attachments = Array.isArray(msg.attachment_files) ? msg.attachment_files : [];
+        if (attachments.length) {
           const strip = document.createElement("div");
-          strip.style.cssText = "display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;";
-          attachments.slice(0, 4).forEach((att) => {
-            if (!att || typeof att.dataUrl !== "string" || !att.dataUrl.startsWith("data:image/")) return;
-            const link = document.createElement("a");
-            link.href = att.dataUrl;
-            link.target = "_blank";
-            link.rel = "noopener";
-            link.title = att.name || "Attachment";
-            const img = document.createElement("img");
-            img.src = att.dataUrl;
-            img.alt = att.name || "Customer attachment";
-            img.style.cssText = "width:88px;height:88px;object-fit:cover;border-radius:10px;border:1px solid #d8dee9;display:block;";
-            link.append(img);
-            strip.append(link);
+          strip.style.cssText = "display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:flex-start;";
+          const lab = document.createElement("span");
+          lab.textContent = "Attached artwork:";
+          lab.style.cssText = "flex-basis:100%;font-size:11px;font-weight:700;color:var(--red);";
+          strip.append(lab);
+          attachments.slice(0, 4).forEach((att, idx) => {
+            const params = { messageId: att.messageId || msg.id, i: String(idx) };
+            strip.append(artworkThumb(params, att.name || "Customer attachment", 88, "Download"));
           });
-          if (strip.children.length) content.append(strip);
+          content.append(strip);
         }
 
         const extra = cell("td", msg.quantity ? "Pieces: " + msg.quantity : "—", "");

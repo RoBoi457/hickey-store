@@ -21,7 +21,8 @@ async function ensureOrderColumns(db) {
     "ALTER TABLE orders ADD COLUMN pending_followup_sent_at TEXT",
     "ALTER TABLE orders ADD COLUMN delivered INTEGER NOT NULL DEFAULT 0",
     "ALTER TABLE orders ADD COLUMN delivered_at TEXT",
-    "ALTER TABLE orders ADD COLUMN artwork_json TEXT DEFAULT ''"
+    "ALTER TABLE orders ADD COLUMN artwork_json TEXT DEFAULT ''",
+    "ALTER TABLE orders ADD COLUMN artwork_message_id TEXT DEFAULT ''"
   ];
   for (const sql of alters) {
     try { await db.prepare(sql).run(); } catch (_) {}
@@ -170,7 +171,7 @@ export async function onRequestGet({ request, env }) {
     const [countResult, listResult, summary, daily, paidItemsResult] = await Promise.all([
       (env.DB || env.DB_STAGING).prepare("SELECT COUNT(*) AS total FROM orders" + where).bind(...bindings).first(),
       (env.DB || env.DB_STAGING).prepare(
-        "SELECT order_ref, created_at, customer_name, customer_email, phone, delivery_address, items_json, amount_rupees, status, COALESCE(delivered, 0) AS delivered, delivered_at, razorpay_payment_id, email_sent, email_sent_at, email_body, artwork_json, pending_followup_sent, pending_followup_sent_at FROM orders" +
+        "SELECT order_ref, created_at, customer_name, customer_email, phone, delivery_address, items_json, amount_rupees, status, COALESCE(delivered, 0) AS delivered, delivered_at, razorpay_payment_id, email_sent, email_sent_at, email_body, artwork_json, artwork_message_id, pending_followup_sent, pending_followup_sent_at FROM orders" +
         where + " ORDER BY created_at DESC LIMIT ? OFFSET ?"
       ).bind(...bindings, pageSize, offset).all(),
       (env.DB || env.DB_STAGING).prepare(
@@ -248,11 +249,27 @@ export async function onRequestGet({ request, env }) {
       })
       .sort((a, b) => b.unitsOrdered - a.unitsOrdered || a.name.localeCompare(b.name));
 
-    const orders = (listResult.results || []).map((order) => ({
-      ...order,
-      items: itemSummary(order.items_json),
-      categories: orderCategories(order.items_json)
-    }));
+    const orders = (listResult.results || []).map((order) => {
+      let artworkFiles = [];
+      try {
+        const parsed = JSON.parse(order.artwork_json || "[]");
+        if (Array.isArray(parsed)) {
+          artworkFiles = parsed.slice(0, 8).map((att) => ({
+            name: typeof att?.name === "string" ? att.name : "custom-artwork.jpg",
+            type: typeof att?.type === "string" ? att.type : "image/jpeg",
+            messageId: typeof att?.messageId === "string" ? att.messageId : (order.artwork_message_id || "")
+          }));
+        }
+      } catch (_) { artworkFiles = []; }
+      const { artwork_json: _hiddenArtwork, ...publicOrder } = order;
+      return {
+        ...publicOrder,
+        items: itemSummary(order.items_json),
+        categories: orderCategories(order.items_json),
+        artwork_files: artworkFiles,
+        artwork_count: artworkFiles.length
+      };
+    });
     return json({
       orders,
       page,

@@ -35,7 +35,7 @@ export async function onRequestPost({ request, env }) {
   const allowedImageTypes = new Set(["image/jpeg", "image/png", "image/webp"]);
   const attachments = (Array.isArray(body?.attachments) ? body.attachments : [])
     .slice(0, 4)
-    .filter((a) => a && typeof a.dataUrl === "string" && a.dataUrl.length <= 700000 &&
+    .filter((a) => a && typeof a.dataUrl === "string" && a.dataUrl.length <= 1800000 &&
       /^data:(image\/(?:jpeg|png|webp));base64,[a-z0-9+/=\s]+$/i.test(a.dataUrl) &&
       allowedImageTypes.has(String(a.type || "").toLowerCase()))
     .map((a) => {
@@ -58,7 +58,7 @@ export async function onRequestPost({ request, env }) {
       "INSERT INTO customer_messages (id, user_id, name, email, type, message, quantity, attachments) VALUES (?, ?, ?, ?, ?, ?, ?, ?)"
     ).bind(id, user?.id || null, name, email, type, storedMessage, quantity, attachments.length ? JSON.stringify(attachments) : "").run();
 
-    return jsonResponse({ ok: true, message: "Thank you! Your note has been received directly by our team." });
+    return jsonResponse({ ok: true, id, messageId: id, message: "Thank you! Your note has been received directly by our team." });
   } catch (err) {
     return jsonResponse({ error: "Could not save your message right now. Please try again." }, 500);
   }
