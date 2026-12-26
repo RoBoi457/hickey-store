@@ -2,7 +2,7 @@ import { ensureAuthSchema } from "../../_auth.js";
 import { isAdminAuthorized } from "../../_security.js";
 
 const SUPPORT_EMAIL = "support.hickey@gmail.com";
-const SUPPORT_CONTACTS = "Prabhu: +91 89564 42297 | Chaitanya: +91 87073 12125 | Rohan: +91 86608 50435 | Naman Navlani: +91 87707 94490 | Harjaap: +91 70153 38429 | support.hickey@gmail.com";
+const SUPPORT_CONTACTS = "Chaitanya Agarwal: +91 87073 12125 | Harjaap Singh: +91 70153 38429 | Naman Navlani: +91 87707 94490 | Prabhu Agrawal: +91 89564 42297 | Rohan Ranjit: +91 86608 50435 | support.hickey@gmail.com";
 
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
