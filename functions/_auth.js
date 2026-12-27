@@ -3,12 +3,11 @@ const SESSION_COOKIE = "hickey_session";
 const SESSION_TTL_SECONDS = 60 * 60 * 24 * 30;
 export const PASSWORD_ITERATIONS = 100000;
 
-let schemaReadyPromise = null;
+let schemaReady = false;
 
 export async function ensureAuthSchema(env) {
+  if (schemaReady) return;
   if (!(env?.DB || env?.DB_STAGING)) return;
-  if (!schemaReadyPromise) {
-    schemaReadyPromise = (async () => {
       await (env.DB || env.DB_STAGING).prepare(
         "CREATE TABLE IF NOT EXISTS users (" +
         "id TEXT PRIMARY KEY, " +
@@ -111,12 +110,7 @@ export async function ensureAuthSchema(env) {
           "created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)"
         ).run();
       } catch {}
-    })().catch((err) => {
-      schemaReadyPromise = null;
-      throw err;
-    });
-  }
-  return schemaReadyPromise;
+  schemaReady = true;
 }
 
 export function jsonResponse(data, status = 200, extraHeaders = {}) {
